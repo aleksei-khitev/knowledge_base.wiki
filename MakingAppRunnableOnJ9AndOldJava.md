@@ -1,6 +1,6 @@
 ## Обеспечение запуска на Java 9 и на предыдущих
 ### В чем проблема?
-
+Из-за введенной модульности в java 9, многие пакеты могут стать недоступны в runtime.
 
 ### Добавление файлов module-info.java
 В первую очередь, нужно добавить в проект файлы описания модулей `module-info.java`.<br/>
@@ -70,3 +70,5 @@ module organizer.business.logic {
 ```xml
 <j2se version="1.6+" java-vm-args="--add-opens=java.base/java.lang=ALL-UNNAMED" initial-heap-size="60M" max-heap-size="512M"/>
 ```
+
+[Домой](Home)
