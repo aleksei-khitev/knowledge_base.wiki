@@ -5,4 +5,4 @@ grep -rl --exclude-dir="*.git" "import org.apache.logging.log4j.Logger;" . | xar
  org.apache.logging.log4j.LogManager;"^g
 ```
 
-[Домой](Home)
+[Назад к Tech Skills](TechSkills)
