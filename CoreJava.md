@@ -5,4 +5,4 @@
 * [Управление доступом](AccessControlling)
 * [Повторное использование классов](RepeatableUsageOfClasses)
 
-[Домой](Home)
+[Назад к Tech Skills](TechSkills)
