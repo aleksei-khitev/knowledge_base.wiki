@@ -71,4 +71,4 @@ module organizer.business.logic {
 <j2se version="1.6+" java-vm-args="--add-opens=java.base/java.lang=ALL-UNNAMED" initial-heap-size="60M" max-heap-size="512M"/>
 ```
 
-[Домой](Home)
+[Назад к Tech Skills](TechSkills)
