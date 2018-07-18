@@ -4,7 +4,8 @@
 grep -rl --exclude-dir="*.git" "import org.apache.logging.log4j.Logger;" . | xargs sed -i s^"import org.apache.logging.log4j.Logger;"^"import org.apache.logging.log4j.Logger;\nimport
  org.apache.logging.log4j.LogManager;"^g
 ```
-Из `man grep`
+### Из man grep
+
 ```
 GREP(1)                                                                                                 General Commands Manual                                                                                                 GREP(1)
 
@@ -27,7 +28,8 @@ DESCRIPTION
 --exclude-dir=DIR
   Exclude directories matching the pattern DIR from recursive searches.
 ```
-Из `man xarg`
+### Из man xarg
+
 ```
 XARGS(1)                                                                                                General Commands Manual                                                                                                XARGS(1)
 
@@ -53,7 +55,8 @@ DESCRIPTION
 
        If any invocation of the command exits with a status of 255, xargs will stop immediately without reading any further input.  An error message is issued on stderr when this happens.
 ```
-Из `man sed`
+### Из man sed
+
 ```
 SED(1)                                                                                                       User Commands                                                                                                       SED(1)
 
