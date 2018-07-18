@@ -71,4 +71,47 @@ module organizer.business.logic {
 <j2se version="1.6+" java-vm-args="--add-opens=java.base/java.lang=ALL-UNNAMED" initial-heap-size="60M" max-heap-size="512M"/>
 ```
 
+### Если необходимо включить --add-exports в компиляцию
+Проблема состоит в том, что `--add-exports` нельзя использовать совместно с `<release>`<br/>
+Ее можно обойти путем замены `<release>9</release>` на `<source>9</source<target>9</target>`<br/>
+В итоге, конфигурация выглядит так:
+```xml
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-compiler-plugin</artifactId>
+    <version>3.7.0</version>
+    <executions>
+        <execution>
+            <id>default-compile</id>
+            <configuration>
+            <source>9</source>
+            <target>9</target>
+            <fork>true</fork>
+            <compilerArgs>
+                <arg>--add-exports=java.desktop/sun.swing=common,common.module</arg>
+            </compilerArgs>
+        </configuration>
+        </execution>
+        <execution>
+            <id>base-compile</id>
+            <goals>
+                <goal>compile</goal>
+            </goals>
+            <configuration>
+                <excludes>
+                    <exclude>module-info.java</exclude>
+                </excludes>
+            </configuration>
+        </execution>
+    </executions>
+    <configuration>
+        <jdkToolchain>
+            <version>9</version>
+        </jdkToolchain>
+        <source>1.8</source>
+        <target>1.8</target>
+    </configuration>
+</plugin>
+```
+
 [Назад к Java 9](Java9)
