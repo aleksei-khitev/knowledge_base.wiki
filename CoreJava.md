@@ -1,4 +1,4 @@
-# Core Java
+# Java 6 (Core Java)
 * [Операторы](Operators)
 * [Управляющие конструкции](ControlStructures)
 * [Инициализация и завершение](InitializationAndTermination)
