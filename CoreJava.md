@@ -4,5 +4,6 @@
 * [Инициализация и завершение](InitializationAndTermination)
 * [Управление доступом](AccessControlling)
 * [Повторное использование классов](RepeatableUsageOfClasses)
+* [Интерфейсы](Interfaces)
 
 [Назад к Tech Skills](TechSkills)
