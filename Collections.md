@@ -1,3 +1,57 @@
 # Коллекции
 
+## Generic в коллекциях и компиляция
+Использование обобщенных типов предотвращает помещение неверного типа объекта в коллекцию на **стадии компиляции**<br/>
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 325_
+
+## Сравнение Arrays.asList() и Collections.addAll()
+`Arrays.asList(...)` принимает массив или список элементов, разделенных запятыми и преобразует их в объект `List`
+```java
+Collection<Integer> collection = new ArrayList<Integer>(Arrays.asList(1, 2, 3, 4, 5));
+Integer[] someArray = {9, 10, 11, 12};
+List<integer> list = Arrays.asList(someArray);
+```
+`Collections.addAll(collection, ...)` получает объект `Collection` и массив (или список элементов, разделенных запятыми) и добавляет элементы в полученный объект `Collection`
+```java
+Collection<Integer> collection = ...;
+Collections.addAll(collection, 11, 12, 13, 14);
+Integer[] someArray = {9, 10, 8, 7};
+Collections.addAll(collection, someArray);
+```
+* `Collections.addAll` работает **намного быстрее!**<br/>
+* `Collections.addAll` работает с коллекцией, а `Arrays.asList` возвращает `List`
+* `Arrays.asList` делает `List`, в основе которого массив, не поддерживающий **изменение размера**
+* У `Arrays.asList` есть проблема каста, которой нет у `Collections.addAll`
+
+Подробней о проблеме каста. У Arrays.asList может возникнуть такая проблема
+```java
+class Snow {}
+class Powder extends Snow {}
+class Light extends Powder {}
+class Heavy extends Powder {}
+class Crusty extends Snow {}
+class Slush extends Snow {}
+...
+List<Snow> snow1 = Arrays.asList(new Crusty(), new Slush(), new Powder()); //Ok
+List<Snow> snow2 = Arrays.asList(new Light(), new Heavy()); //Exception. требуется List<Snow>, а полечено List<Powder>
+```
+Решить проблему можно через явное указание типа
+```java
+List<Snow> snow3 = Arrays.<Snow>asList(new Light(), new Heavy());
+```
+В Collections.addAll нет такой проблемы
+```java
+List<Snow> snow4 = new ArrayList<Snow>();
+Collections.addAll(snow4, new Light(), new Heavy());
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 329-330_
+
+## Явное указание типа у Arrays.asList
+```java
+Arrays.<SomeClass>asList
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 330_
+
+
+
 [Назад к Java 6](CoreJava)
