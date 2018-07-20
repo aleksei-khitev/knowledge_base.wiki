@@ -5,5 +5,6 @@
 * [Управление доступом](AccessControlling)
 * [Повторное использование классов](RepeatableUsageOfClasses)
 * [Интерфейсы](Interfaces)
+* [Коллекции](Collections)
 
 [Назад к Tech Skills](TechSkills)
