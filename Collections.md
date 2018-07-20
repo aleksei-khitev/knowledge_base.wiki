@@ -7,7 +7,7 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 325
 ## Сравнение Arrays.asList() и Collections.addAll()
 `Arrays.asList(...)` принимает массив или список элементов, разделенных запятыми и преобразует их в объект `List`
 ```java
-Collection<Integer> collection = new ArrayList<Integer>(Arrays.asList(1, 2, 3, 4, 5));
+Collection<Integer> collection = new ArrayList<Integer>(Arrays.asList(1, 2, 3, 4));
 Integer[] someArray = {9, 10, 11, 12};
 List<integer> list = Arrays.asList(someArray);
 ```
@@ -33,7 +33,8 @@ class Crusty extends Snow {}
 class Slush extends Snow {}
 ...
 List<Snow> snow1 = Arrays.asList(new Crusty(), new Slush(), new Powder()); //Ok
-List<Snow> snow2 = Arrays.asList(new Light(), new Heavy()); //Exception. требуется List<Snow>, а полечено List<Powder>
+List<Snow> snow2 = Arrays.asList(new Light(), new Heavy()); //Exception
+// требуется List<Snow>, а полечено List<Powder>
 ```
 Решить проблему можно через явное указание типа
 ```java
