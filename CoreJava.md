@@ -6,5 +6,6 @@
 * [Повторное использование классов](RepeatableUsageOfClasses)
 * [Интерфейсы](Interfaces)
 * [Коллекции](Collections)
+* [Исключения](Exceptions)
 
 [Назад к Tech Skills](TechSkills)
