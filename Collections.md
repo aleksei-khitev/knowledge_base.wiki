@@ -245,4 +245,8 @@ public static void main(String[] args) {
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 358_
 
+## Упращенная схема коллекций
+![Упращенная схема коллекций](https://github.com/aleksei-khitev/knowledge_base/blob/master/ThinkingJavaCollectionScheme.png)
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 362_
+
 [Назад к Java 6](CoreJava)
