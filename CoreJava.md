@@ -7,6 +7,7 @@
 * [Интерфейсы](Interfaces)
 * [Коллекции](Collections)
 * [Исключения](Exceptions)
+* [Строки](String)
 * [Безопасность](Security)
 
 [Назад к Tech Skills](TechSkills)
