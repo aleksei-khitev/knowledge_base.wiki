@@ -8,6 +8,6 @@
 * [Коллекции](Collections)
 * [Исключения](Exceptions)
 * [Строки](String)
-* [Безопасность](Security)
+* [Безопасность в Java](Security)
 
 [Назад к Tech Skills](TechSkills)
