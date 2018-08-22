@@ -5,6 +5,7 @@
 * [Управление доступом](AccessControlling)
 * [Повторное использование классов](RepeatableUsageOfClasses)
 * [Интерфейсы](Interfaces)
+* [Внутренние классы](InnerNestedClasses)
 * [Коллекции](Collections)
 * [Исключения](Exceptions)
 * [Строки](String)
