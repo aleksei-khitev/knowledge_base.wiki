@@ -12,4 +12,91 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 416
 В случае `someStringbuilder.append(a + ":" + b)`, компилятор сгенерирует **еще один** `StringBuilder`
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 418_
 
+## Методы StringBuilder
+* `append`
+* `insert`
+* `replace`
+* `substring`
+* `delete`
+* `reverse`
+
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 418_
+
+## Методы String
+* `length`
+* `equals`, `equalsIgnoreCase`
+* `getChars`, `getBytes`
+* `charAt`
+* `toCharArray`
+* `contains`
+* `contentEquals` (точное совпадение с аргументом), `equalsIgnoreCase`
+* `indexOf`, `lastIndexOf`
+* `startsWith`, `endsWith`
+* `replace`
+* `toLowerCase`, `toUpperCase`
+* `trim`
+* `valueOf`
+
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 420_
+
+## Форматированный System.out с format и printf
+```java
+int x = 5;
+douable y = 5.334;
+System.out.format("Row 1: [%d %f]", x, y);
+System.out.printf("Row 1: [%d %f]", x, y);
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 422_
+
+## Formatter
+`Formatter` приводит строку к нужному виду<br/>
+В конструктор задается куда выводить `Formatter` (`OutputStream`, `PrintStream`, 'File'...)<br/>
+При вызове `format` происходит форматирование
+```java
+Formatter formatter = new Formatter(System.out);
+formatter.format("%s The Ship is at (%d,%d)", "Imperial Star Destroyer", 4, 8);
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 422_
+
+## Форматные спецификаторы
+`%[аргумент_индекс][флаги][ширина][.точность]преобразование`<br/>
+* ширина - минимальный размер поля. Дополняется пробелами, если надо. 
+* флаги - По умолчанию, выравнивание справа. Но включив `-`, можно это переопределить
+* точность - задает максимальное максимальное значение
+* * для `String` задает максимальное количество символов
+* * для вещественных чисел задает количество выводимых знаков с округлением или добавлением нулей (по умолчанию, 6)
+* * для целых чисел применять точность **нельзя**. У них нет дробной части и при попытки применить точность, будет возбуждено _исключение_
+
+```java
+Formatter formatter = new Formatter(System.out);
+formatter.format("%-15s %5s %10s\n", "Item", "Qty", "Price");
+formatter.format("%-15s %5s %10s\n", "----", "---", "-----");
+formatter.format("%-15.15s %5d %10.2f\n", "Jack's Magic Beans", 4, 4.25);
+formatter.format("%-15.15s %5d %10.2f\n", "Princess Peas", 3, 5.1);
+```
+```
+Item              Qty      Price
+----              ---      -----
+Jack's Magic Be     4       4,25
+Princess Peas       3       5,10
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 423-424_
+
+## Преобразования Formatter
+* d - целое число (десятичное)
+
+Символ | Расшифровка
+-------|------------
+d | Целое число (десятичное)
+c | Символ Unicode
+b | Логическое значение
+s | Строка
+f | Вещественное число (в десятичной записи)
+e | Вещественное число (в экспоненциальной записи)
+x | Целое число (в шестнадцатеричной записи)
+h | Хэш-код (в шестнадцатеричной записи)
+% | Литерал %
+
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 425_
+
 [Назад к Java 6](CoreJava)
