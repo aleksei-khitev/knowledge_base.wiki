@@ -1,4 +1,7 @@
 # Docker
+## Увидеть информацию о контейнерах
+`docker ps -a`
+
 ## Compose
 ### build
 sudo docker-compose build --no-cache
