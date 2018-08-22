@@ -30,4 +30,5 @@ public class Sequence {
 }
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 291_
+
 [Назад (Core Java)](CoreJava)
