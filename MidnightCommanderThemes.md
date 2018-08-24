@@ -1,5 +1,21 @@
 # Смена темы Midnight Commander
+## Список тем
+`/usr/share/mc/skins`
+
+## Запустить с темой
 `mc -S darkfar`<br/>
-_Подробней тут http://gearmobile.github.io/linux/linux-mc-skins/_
+
+## Задать тему в конфигурации
+`~/.config/mc/ini`<br/>
+```sh
+editor_filesize_threshold=64M
+mcview_eof=
+ignore_ftp_chattr_errors=true
+skin=modarin256
+
+[Layout]
+message_visible=1
+keybar_visible=1
+```
 
 [Назад к Linux](Linux)
