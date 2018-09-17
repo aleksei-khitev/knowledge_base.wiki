@@ -1,8 +1,8 @@
 # Nano
 ## Перейти к строке
-*Ctrl* + *Shift* + *-*
+**Ctrl** + **Shift** + **-**
 
 ## Удалить строку
-*Ctrl* + *K*
+**Ctrl** + **K**
 
 [Назад к Linux](linux)
