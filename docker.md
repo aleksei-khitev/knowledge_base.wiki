@@ -3,6 +3,7 @@
 ``` yaml
 version: '2'
 services:
+  # имена сервисов могут быть произвольными
   nginx:
     # Имя образа из docker hub
     image: nginx
