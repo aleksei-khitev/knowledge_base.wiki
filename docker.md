@@ -1,6 +1,6 @@
 # Docker Compose
 ## Строение docker-compose
-```
+``` yaml
 version: '2'
 services:
   nginx:
