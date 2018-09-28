@@ -8,7 +8,7 @@ services:
     image: nginx
     # Подключаемые файлы и папки. Можно использовать переменные среды. Имена могут отличаться.
     volumes:
-        - $SYSBIO_CONF_ROOT/some_project-conf/local/docker/nginx/nginx_snapshot.conf:/etc/nginx/nginx.conf:ro
+        - $PROJECT_CONF_ROOT/some_project-conf/local/docker/nginx/nginx_snapshot.conf:/etc/nginx/nginx.conf:ro
     # Команда, которая должна быть выполнена по завершении загрузки
     command: nginx -g "daemon off;"
     container_name: proxy
