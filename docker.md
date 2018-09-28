@@ -67,19 +67,29 @@ services:
 ```
 
 ## Увидеть информацию о контейнерах
-`docker ps -a`
+``` sh
+docker ps -a
+```
 
 ## Compose
 ### build
+``` sh
 sudo docker-compose build --no-cache
+```
 
 ### start
+``` sh
 sudo docker-compose up -d
+```
 
 ### stop
+``` sh
 sudo docker-compose down
+```
 
 ## Shell inside container
+``` sh
 sudo docker exec -t -i container_name /bin/bash
+```
 
 [Назад к Tech Skills](TechSkills)
