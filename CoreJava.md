@@ -11,4 +11,9 @@
 * [Строки](String)
 * [Безопасность в Java](Security)
 
+***
+
+* [Запуск класса из jar с зависимостями и дебагом из консоли](JavaClassFromJarWithDependenciesFromConsoleWithDebuggingLaunching)
+
+
 [Назад к Tech Skills](TechSkills)
