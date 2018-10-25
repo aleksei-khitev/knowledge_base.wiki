@@ -1,7 +1,7 @@
 # Tech Skills
 * [Java 6](CoreJava)
 * [Java 9](Java9)
-* [Средства профилирования, работы с дампами](HeapThreadDumpAnalyzersProfilers)
+* [Средства профилирования, снятия и анализа heap/thread dump Java](HeapThreadDumpAnalyzersProfilers)
 * [Linux](linux)
 * [Docker](docker)
 
