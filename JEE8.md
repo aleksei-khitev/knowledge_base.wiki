@@ -34,4 +34,25 @@
 ```
 _Дашнер С. Изучаем Java EE. Современное программирование для больших предприятий. - СПб.: Питер, 2018. Стр. 42_
 
+# Минимальная настройка Gradle build.gradle для JEE8
+```groovy
+plugins {
+    id 'war'
+}
+
+group 'ru.akhitev.raspberry.media'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    providedCompile 'javax:javaee-api:8.0'
+}
+```
+_Дашнер С. Изучаем Java EE. Современное программирование для больших предприятий. - СПб.: Питер, 2018. Стр. 44_
+
+
+
 [Назад к TechSkills](TechSkills)
