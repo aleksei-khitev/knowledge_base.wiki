@@ -1,5 +1,6 @@
 # Java Entreprise Edition 8
 ## Минимальная настройка Maven pom.xml для JEE8
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -31,5 +32,6 @@
     </properties>
 </project>
 ```
+_Дашнер С. Изучаем Java EE. Современное программирование для больших предприятий. - СПб.: Питер, 2018. Стр. 42_
 
 [Назад к TechSkills](TechSkills)
