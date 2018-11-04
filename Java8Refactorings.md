@@ -4,10 +4,13 @@
 * В лямбдах получится использовать `method reference`
 * проще дебажить
 * понятное название
-https://www.youtube.com/watch?v=2xOtyGUTpQU&t=1405s
+
+[Refactoring to Java 8 by Trisha Gee](https://www.youtube.com/watch?v=2xOtyGUTpQU&t=1405s)
+[Applying Java 8 Idioms to Existing Code by Trisha Gee](http://trishagee.github.io/presentation/refactoring_to_java_8/)
 
 ### Абстрактные классы с одни методом в функциональные интерфейсы
-https://www.youtube.com/watch?v=2xOtyGUTpQU&t=1405s
+[Refactoring to Java 8 by Trisha Gee](https://www.youtube.com/watch?v=2xOtyGUTpQU&t=1405s)
+[Applying Java 8 Idioms to Existing Code by Trisha Gee](http://trishagee.github.io/presentation/refactoring_to_java_8/)
 
 ### Цикл for each (в стиле java 6) в forEach
 ```java
@@ -17,4 +20,5 @@ for (SomeClass someclass : someCollection) {...}
 ```java
 someCollection.forEach(...);
 ```
-https://www.youtube.com/watch?v=2xOtyGUTpQU&t=1405s
+[Refactoring to Java 8 by Trisha Gee](https://www.youtube.com/watch?v=2xOtyGUTpQU&t=1405s)
+[Applying Java 8 Idioms to Existing Code by Trisha Gee](http://trishagee.github.io/presentation/refactoring_to_java_8/)
