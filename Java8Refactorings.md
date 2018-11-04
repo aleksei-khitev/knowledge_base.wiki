@@ -5,11 +5,11 @@
 * проще дебажить
 * понятное название
 
-[Refactoring to Java 8 by Trisha Gee](https://www.youtube.com/watch?v=2xOtyGUTpQU&t=1405s)
+[Refactoring to Java 8 by Trisha Gee](https://www.youtube.com/watch?v=2xOtyGUTpQU&t=1405s)<br/>
 [Applying Java 8 Idioms to Existing Code by Trisha Gee](http://trishagee.github.io/presentation/refactoring_to_java_8/)
 
 ### Абстрактные классы с одни методом в функциональные интерфейсы
-[Refactoring to Java 8 by Trisha Gee](https://www.youtube.com/watch?v=2xOtyGUTpQU&t=1405s)
+[Refactoring to Java 8 by Trisha Gee](https://www.youtube.com/watch?v=2xOtyGUTpQU&t=1405s)<br/>
 [Applying Java 8 Idioms to Existing Code by Trisha Gee](http://trishagee.github.io/presentation/refactoring_to_java_8/)
 
 ### Цикл for each (в стиле java 6) в forEach
@@ -20,5 +20,5 @@ for (SomeClass someclass : someCollection) {...}
 ```java
 someCollection.forEach(...);
 ```
-[Refactoring to Java 8 by Trisha Gee](https://www.youtube.com/watch?v=2xOtyGUTpQU&t=1405s)
+[Refactoring to Java 8 by Trisha Gee](https://www.youtube.com/watch?v=2xOtyGUTpQU&t=1405s)<br/>
 [Applying Java 8 Idioms to Existing Code by Trisha Gee](http://trishagee.github.io/presentation/refactoring_to_java_8/)
