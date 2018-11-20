@@ -88,10 +88,6 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 294
 ## Класс внутри метода
 ```java
 public class SomeClass {
-    private class SomeInnerClass implements Calculatable {
-        double calculate(double someThisng, double anotherThing) { ... }
-    }
-    
     public Calculatable getCalculator() {
         class SomeClassInsideTheMethod implements Calculatable {
             double calculate(double someThisng, double anotherThing) { ... }
@@ -105,5 +101,24 @@ interface Calculatable {
 }
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 296_
+
+## Аргументы, передаваемые во внутренний класс должны быть final
+```java
+public class SomeClass {
+    public Calculatable getCalculator(final double additionalMultiplicatorArgument) {
+        return new Calculatable() {
+            private double additionalMultiplicator = additionalMultiplicatorArgument;
+            double calculate(double someThisng, double anotherThing) { ... }
+        }
+        return new SomeClassInsideTheMethod();
+    } 
+}
+
+interface Calculatable {
+    double calculate(double someThisng, double anotherThing);
+}
+```
+Если не определить, как `final`, компилятор выдаст ошибку<br/>
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 299_
 
 [Назад (Core Java)](CoreJava)
