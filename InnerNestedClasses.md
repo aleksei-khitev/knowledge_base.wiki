@@ -61,4 +61,28 @@ public static void main(String[] args) {
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 293_
 
+## Закрытый внутренний класс можно возвращать по интерфейсу, скрывая детали реализации
+```java
+public class SomeOuterClass {
+    private class SomeInnerClass implements Calculatable {
+        double calculate(double someThisng, double anotherThing) { ... }
+    }
+    
+    public Calculatable getCalculator() {
+        return new SomeInnerClass();
+    } 
+}
+
+interface Calculatable {
+    double calculate(double someThisng, double anotherThing);
+}
+...
+public static void main(String[] args) {
+    ...
+    Calculatable calculator =  outerClass.getCalculator();
+    calculator.calculate(...);
+}
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 294_
+
 [Назад (Core Java)](CoreJava)
