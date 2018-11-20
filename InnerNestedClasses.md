@@ -131,4 +131,22 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 301
 Вложенные классы - могут<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 304_
 
+## Классы внутри интерфейсов
+Вложенный класс может быть помещен в интерфейс.<br/>
+Такой класс автоматически становится `public` и `static`
+```java
+public interface SomeInterface {
+    void greetings();
+    SomeClass implements SomeInterface {
+        double greetings() { System.out.println("Hey there"); }
+        public static void main(String[] args) {
+            SomeInterface realization = new SomeClass();
+            realization.greetings();
+        }
+    }
+}
+// При запуске выведет 'hey there'
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 305_
+
 [Назад (Core Java)](CoreJava)
