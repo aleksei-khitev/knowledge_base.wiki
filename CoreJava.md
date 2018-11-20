@@ -9,6 +9,7 @@
 * [Коллекции](Collections)
 * [Исключения](Exceptions)
 * [Строки](String)
+* [Информация о типах](TypeInformation)
 * [Безопасность в Java](Security)
 
 ***
