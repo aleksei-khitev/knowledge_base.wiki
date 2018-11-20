@@ -85,4 +85,25 @@ public static void main(String[] args) {
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 294_
 
+## Класс внутри метода
+```java
+public class SomeClass {
+    private class SomeInnerClass implements Calculatable {
+        double calculate(double someThisng, double anotherThing) { ... }
+    }
+    
+    public Calculatable getCalculator() {
+        class SomeClassInsideTheMethod implements Calculatable {
+            double calculate(double someThisng, double anotherThing) { ... }
+        }
+        return new SomeClassInsideTheMethod();
+    } 
+}
+
+interface Calculatable {
+    double calculate(double someThisng, double anotherThing);
+}
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 296_
+
 [Назад (Core Java)](CoreJava)
