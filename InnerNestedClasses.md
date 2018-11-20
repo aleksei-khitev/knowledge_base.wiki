@@ -137,7 +137,7 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 304
 ```java
 public interface SomeInterface {
     void greetings();
-    SomeClass implements SomeInterface {
+    class SomeClass implements SomeInterface {
         double greetings() { System.out.println("Hey there"); }
         public static void main(String[] args) {
             SomeInterface realization = new SomeClass();
@@ -147,6 +147,11 @@ public interface SomeInterface {
 }
 // При запуске выведет 'hey there'
 ```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 305_
+
+## Файл вложенного класса после компиляции
+При компиляции, для вложенного класса создается файл `SomeOuterClass$SomeNestedClass`<br/>
+Для запуска вложенного класса нужно воспользоваться командой `java SomeOuterClass$SomeNestedClass`<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 305_
 
 [Назад (Core Java)](CoreJava)
