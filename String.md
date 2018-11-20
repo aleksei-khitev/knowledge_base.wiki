@@ -104,4 +104,36 @@ h | Хэш-код (в шестнадцатеричной записи)
 
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 425_
 
+## Сканирование ввода до Java5 через StringReader
+```java
+BufferedReader input new BufferedReader(new String reader("Sir Robin\n22"));
+System.out.println("What is your name?");
+System.out.println(input.readLine());
+System.out.println("How old are yyou?");
+System.out.println(input.readLine());
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 446_
+
+## Сканирование ввода c Java5 с использованием Scanner
+```java
+Scanner scanner = new Scanner(new BufferedReader(new String reader("Sir Robin\n22")));
+System.out.println("What is your name?");
+System.out.println(scanner.nextLine());
+System.out.println("How old are yyou?");
+System.out.println(scanner.nextInt());
+```
+Конструктор `Scanner` может получать практически любые входные объекты, включая `File`, `InputStream`, `String`, `Readable`.<br/>
+Разбивка на лексемы удобно разбивается по разным видам методов `next`. Просто `next` возвращает следующую лексему `String`.<br/>
+Существуют еще вариации `next` для всех примитивных типов (кроме `char`), `BigDecimal`, `BigInteger`.<br/>
+Существует метод `hasNext()`, который возвращает `true`, если следующая лексема правильного типа.<br/>
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 447-448_
+
+## Свои ограничители в Scanner
+По умолчанию, сканер разбивает по пропускам, но можно добавить свои ограничители в форме регулярных выражений, по которым он будет разбивать
+```java
+Scanner scanner = new Scanner("1, 2, 3, 4, 5");
+scanner.useDelimiter("\\s*", "\\s*");
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 448-449_
+
 [Назад к Java 6](CoreJava)
