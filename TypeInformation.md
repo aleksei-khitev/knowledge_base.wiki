@@ -50,6 +50,19 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 457
 Кроме того, не вызывается лишний метод, а значит этот подход эффективнее<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 459_
 
+## Ссылки на классы примитивов
+Литерал | Ссылка на объект Class
+------------ | -------------
+boolean.class | Boolean.TYPE
+char.class | Character.TYPE
+byte.class | Byte.TYPE
+short.class | Short.TYPE
+int.class | Integer.TYPE
+long.class | Long.TYPE
+float.class | Float.TYPE
+double.class | Double.TYPE
+void.class | Void.TYPE
 
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 459_
 
 [Java 6](CoreJava)
