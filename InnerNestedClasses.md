@@ -46,7 +46,19 @@ public class SomeOuterClass {
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 292_
 
 ## Создание объекта внутреннего класса через объект внешнего класса и .new
-
+Для создания объекта внутреннего класса во вне, нужно не имя внешнего класса, а его объект
+```java
+public class SomeOuterClass {
+    public class SomeInnerClass {
+        ...
+    }
+}
+...
+public static void main(String[] args) {
+    SomeOuterClass outerClass = new SomeOuterClass();
+    SomeOuterClass.SomeInnerClass innerClass = SomeOuterClass.new SomeInnerClass();
+}
+```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 293_
 
 [Назад (Core Java)](CoreJava)
