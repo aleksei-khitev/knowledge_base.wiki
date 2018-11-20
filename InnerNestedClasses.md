@@ -151,7 +151,24 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 305
 
 ## Файл вложенного класса после компиляции
 При компиляции, для вложенного класса создается файл `SomeOuterClass$SomeNestedClass`<br/>
-Для запуска вложенного класса нужно воспользоваться командой `java SomeOuterClass$SomeNestedClass`<br/>
+Для запуска вложенного класса нужно воспользоваться командой<br/>`java SomeOuterClass$SomeNestedClass`<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 305_
+
+## Доступность внутреннему классу всех членов классов, в которые он встроен на всех уровнях
+```java
+class A {
+    private void operationA() {...}
+    class B {
+        private void operationB() {...}
+        class C {
+            void operationC() {
+                operationA();
+                operationB();
+            }
+        }
+    }
+}
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 306_
 
 [Назад (Core Java)](CoreJava)
