@@ -10,6 +10,7 @@
 * [Исключения](Exceptions)
 * [Строки](String)
 * [Информация о типах](TypeInformation)
+* [Обобщенные типы](Generics)
 * [Безопасность в Java](Security)
 
 ***
