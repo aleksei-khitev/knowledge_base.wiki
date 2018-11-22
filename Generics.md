@@ -78,4 +78,14 @@ public <T> List<T> makeList(T... args) {
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 515-516_
 
+## Обобщения можно использовать во внутренних классах и анонимных внутренних классах
+```java
+public static Generator<Customer> generator() {
+    return new Generator<Customer>() {
+        public Customer next() { return new Customer(); }
+    };
+}
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 522_
+
 [Назад к Java 6](CoreJava)
