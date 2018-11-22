@@ -112,7 +112,23 @@ bounded = Number.class;
 Параметризация была добавлена для проверки на этапе компиляции<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 462_
 
-## Class<? super SomeClass>
+## Метод .cast(...)
+Метод `cast(...)` получает на входе объект и преобразует его к типу ссылки на `Class`
+```java
+Building b = new House();
+Class<House> houseType = House.class;
+House h = houseType.cast(b);
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 464_
 
-_Эккель Б. Философия Java. 4-е полное изд. Стр. 463_
+## Class.isInstance()
+Метод `isInstance()` помогает избавиться от необходимости использовать громоздкие цепочки `instanceOf`
+```java
+public void someMathod(Pet pet) {
+    for (Map<Class<? extends Pet>, Integer> pair : entrySet()) {
+        if (pair.getKey().isInstance(pet)) ...
+    } ...
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 472_
+
 [Java 6](CoreJava)
