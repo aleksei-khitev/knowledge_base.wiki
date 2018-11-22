@@ -16,4 +16,53 @@ public class Ship<T> {
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 504_
 
+## Кортеж
+Группа объектов, завернутых в один объект, называется *кортежем (tuple)*<br/>
+```java
+public class SomeClass<A,B> {
+    public final A fisrt;
+    public final B second;
+    public SomeClass(A a, B b) {first = a; second = b }
+    public String toString() {
+        return "(" + first + " " + second + ")";
+    }
+}
+```
+Кортежи могут быть любой длинны
+```java
+public class ThreeTuple<A,B,C> { ...
+public class FourpleTuple<A,B,C,D> extends ThreeTurple<A,B,C> { ...
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 504-506_
+
+## Обощенные методы
+Класс может содержать обощенные методы. При этом, он *не обязан* быть обощенным
+```java
+public class SomeClass {
+    public <T> void genericMethod(T x) {
+        System.out.println(x.getClass().getName());
+    }
+}
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 512_
+
+## Автоматическое определение аргументов-типов только при присваивании
+```java
+public class SomeClass {
+    public static <K,V> Map<K,V> map() {
+        return new HashMap<K,v>();
+    }
+    public static void someMethod(Map<Person, List<? extends Pet>> petPeople) { ... }
+
+    public static void main(String[] args) {
+        // someMethod(SomeClass.map());// Не компилируется
+        someMethod(SomeClass.<Person, List<Pet>>map());
+    }
+}
+```
+Если передать результат вызова метода в аргументе другого метода, компилятор не попытается вычислить тип, посчитает, что значение присваивается переменной типа `Object`<br/>
+Тип для обощенных методов можно задать явно.<br/>
+При вызове метода из того же класса, перед точкой нужно поставить `this`<br/>
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 515_
+
 [Назад к Java 6](CoreJava)
