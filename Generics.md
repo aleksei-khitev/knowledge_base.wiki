@@ -86,6 +86,8 @@ public static Generator<Customer> generator() {
     };
 }
 ```
-_Эккель Б. Философия Java. 4-е полное изд. Стр. 522_
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 523_
+
+
 
 [Назад к Java 6](CoreJava)
