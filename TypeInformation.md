@@ -86,7 +86,33 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 459
 static final int compileTimeConst = 47; // Константа времени компиляции
 static final int notCompileTimeConst = nextInt(1000); // Константа времени компиляции
 ```
-_Эккель Б. Философия Java. 4-е полное изд. Стр. 459_
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 460_
 
+## Обобщенный Class
+С Java5 можно ограничить тип объекта Class, на который указывает ссылка при помощи обощения.
+```java
+Class intClass = int.class;
+Class<Integer> genericIntClass = int.class;
+genericIntClass = Integer.class; // то же
+intClass = double.class;
+// Недопустимо
+// genericIntClass = double.class;
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 461_
 
+## Ослабление ограничений обощений у Class
+Ослабить ограничение у `Class<Integer>` заменив его на `Class<Number>` *не получится*, так как это объект `Class` для `Integer` не является субклассом объекта `Class` для `Number`<br/>
+Для ослабления можно восползоваться записью `Class<?>`, что является эквивалентом `Class`, но является предпочтительным<br/>
+Чтобы создать ссылку, ограниченную *типом или его подтипами*, нужно использоваться запись `Class<? extends SomeSuperClass>`
+```java
+Class<? extends Number> bounded = int.class;
+bounded = double.class;
+bounded = Number.class;
+```
+Параметризация была добавлена для проверки на этапе компиляции<br/>
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 462_
+
+## Class<? super SomeClass>
+
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 463_
 [Java 6](CoreJava)
