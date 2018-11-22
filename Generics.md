@@ -65,4 +65,17 @@ public class SomeClass {
 При вызове метода из того же класса, перед точкой нужно поставить `this`<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 515_
 
+## Generic и Vararg
+Обощенные типы и списки переменной длинны нормально сосуществуют<br/>
+```java
+public <T> List<T> makeList(T... args) {
+    List<T> result = new ArrayList<T>();
+    for (T item : args) {
+        result.add(item);
+    }
+    return result;
+}
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 515-516_
+
 [Назад к Java 6](CoreJava)
