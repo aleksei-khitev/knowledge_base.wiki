@@ -50,7 +50,7 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 512
 ```java
 public class SomeClass {
     public static <K,V> Map<K,V> map() {
-        return new HashMap<K,v>();
+        return new HashMap<K,V>();
     }
     public static void someMethod(Map<Person, List<? extends Pet>> petPeople) { ... }
 
@@ -105,5 +105,16 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 527
 Таким образом, `List<String>` и `List<Integer>` являются одним типом во время выполнения. Обе формы _стираются_ до `List`.<br/>
 Главная причина реализации стирания - процесс перехода от необощенного кода к обощенному и возможность встраивания обощений в в существующие библиотеки без нарушения работоспособности.<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 528-531_
+
+## Создание массива обощений
+Для создания массива обощений рекомендуется использовать метод `Array.newInstance()`
+```java
+private Class<T> kind;
+
+T[] create(int size) {
+    return (T[])Array.newInstance(kind, size);
+}
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 533_
 
 [Назад к Java 6](CoreJava)
