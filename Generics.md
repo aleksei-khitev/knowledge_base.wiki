@@ -88,6 +88,16 @@ public static Generator<Customer> generator() {
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 523_
 
+## Информация об обощениях бесполезна из Class.getTypeParameters()
+```java
+List<SomeClass> list = new ArrayList<SomeClass>();
+System.out.println(Arrays.toString(list.getClass().getTypeParameters()));
+// [E]
 
+Map<SomeIdenClass, SomeClass> map = new hashMap<SomeIdenClass, SomeClass>();
+System.out.println(Arrays.toString(map.getClass().getTypeParameters()));
+// [K, V]
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 527_
 
 [Назад к Java 6](CoreJava)
