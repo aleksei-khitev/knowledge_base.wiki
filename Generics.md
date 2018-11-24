@@ -117,4 +117,36 @@ T[] create(int size) {
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 533_
 
+## Ограничения (extends), доступные методы после стирания
+Огранечители сужают диапазон параметров-типов, которые могут использоваться с обобщениями.<br/>
+Стирание удаляет информацию типа для неограничиваемых параметров обощений можно вызывать методы только доступные для `Object`<br/>
+Но при ограничении параметра подмножеством типов можно вызывать методы этого подмножества.<br/>
+```java
+interface HasColor {
+    java.awt.Color getColor();
+}
+
+class Colored<T extends HasColor> {
+    T item;
+    Colored(T item) { this.item = item; }
+    T getItem() {return item; }
+
+    // Ограничение повзволяет вызывать метод подмножества
+    java.awt.Color color() { return item.getColor(); }
+}
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 545_
+
+## Множественные ограничения
+Можно ставить множественные ограничения, но класс должен идти перед интерфейсами<br/>
+Можно указать только один класс, но несколько интерфейсов
+```java
+interface HasColor { java.awt.Color getColor(); }
+interface Weight { int weight(); }
+class ColoredDimension<T extends Dimension & HasColor & Weight>
+// Так не правильно:
+// class ColoredDimension<T extends HasColor & Dimension>
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 545_
+
 [Назад к Java 6](CoreJava)
