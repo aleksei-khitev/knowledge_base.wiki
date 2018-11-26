@@ -1,4 +1,39 @@
 # Шаблоны и примеры
+## Тест DB в Spring Boot
+```java
+import static org.assertj.core.api.Assertions.assertThat;
+
+@RunWith(SpringRunner.class)
+@DataJpaTest
+public class ProjectRepositorySpec {
+    @Inject
+    private ProjectRepository projectRepository;
+
+    @Rule
+    public final ExpectedException exception = ExpectedException.none();
+
+    @Test
+    public void whenGetExistedByIdThenReturnIt() {
+        final Integer id = 0;
+        Project projectEntity = projectRepository.getOne(id);
+        assertThat(projectEntity)
+            .as("When we get by existing id, then we should get not null project.").isNotNull();
+        assertThat(projectEntity.getName())
+            .as("When we get by existing id, then we should get project with concrete name.")
+                .isEqualTo("pro1");
+        assertThat(projectEntity.getLinks().size())
+                .as("When we get by existing id, then we should get correct size of links.")
+                .isEqualTo(2);
+    }
+
+    @Test
+    public void whenRemoveNotExistedByIdThenException() {
+        final Integer id = 2;
+        exception.expect(EmptyResultDataAccessException.class);
+        projectRepository.deleteById(id);
+    }
+}
+```
 ## Aspect (Spring)
 ```java
 @Aspect
