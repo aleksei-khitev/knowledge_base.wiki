@@ -313,4 +313,4 @@ services:
       - "8787:8787"
 ```
 
-(Назад к Tech Skills)[TechSkills]
+[Назад к Tech Skills](TechSkills)
