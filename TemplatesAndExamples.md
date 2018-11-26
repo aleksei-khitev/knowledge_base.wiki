@@ -1,4 +1,81 @@
 # Шаблоны и примеры
+## Пример конфига Spring Boot
+```yaml
+###
+#   Database Settings
+###
+server:
+   port: 9091
+spring:
+  jmx:
+    enabled: false
+  datasource:
+    url: jdbc:h2:file:./data/it-organizer-db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    platform: h2
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        show_sql: true
+        use_sql_comments: true
+format_sql: true
+```
+## Пример точки входа в Spring Boot
+```java
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+
+@SpringBootApplication
+@EnableJpaRepositories
+public class Main {
+    public static void main(String[] args) {
+        SpringApplication.run(Main.class, args);
+    }
+
+}
+```
+## Пример Spring MVC контроллера
+```java
+@Controller
+@RequestMapping(value = "/project/note/")
+public class NoteController extends AbstractController {
+    @Autowired
+    private NoteService noteService;
+
+    @RequestMapping(value = "/new", method = RequestMethod.GET)
+    public String newNote(Model model) {
+        model.addAttribute("note", new NoteForEdit());
+        return EDIT_NOTE_PATH;
+    }
+    @RequestMapping(value = "/edit/{id}", method = RequestMethod.GET)
+    public String editNote(@PathVariable("id") Integer noteID, Model model) {
+        model.addAttribute("note", noteService.giveNoteForEdit(noteID));
+        return EDIT_NOTE_PATH;
+    }
+
+    @RequestMapping(value = "/save", method = RequestMethod.POST)
+    public String saveNote(@ModelAttribute NoteForEdit not, BindingResult bindingResult, Model model) {
+        noteService.saveNote(not);
+        return MAIN_REDIRECT_PATH;
+    }
+...
+```
+## Пример репозитория
+```java
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Set;
+
+public interface ReferenceLinkRepository extends JpaRepository<ReferenceLink, Integer> {
+    Set<ReferenceLink> findByProject(Project project);
+}
+```
 ## Тест DB в Spring Boot
 ```java
 import org.assertj.core.api.Assertions;
