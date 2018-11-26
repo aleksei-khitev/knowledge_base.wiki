@@ -1,5 +1,18 @@
 # Шаблоны и примеры
+## Aspect (Spring)
+```java
+@Aspect
+@Configuration
+public class NavigationPanelAspect {
+    @Autowired
+    private ProjectService projectService;
 
+    @Before("execution(* ru.akhitev.organizer.web.controller.*.*(..))  && args(..,model)")
+    public void beforeImpl(Model model) {
+        ....
+    }
+}
+```
 ## JMS
 ### Properties
 ```
