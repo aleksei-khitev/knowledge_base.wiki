@@ -1,4 +1,6 @@
 # Обобщенные типы
+## Java Generic FAQ
+[faq от Анжелики Лангер](http://www.angelikalanger.com/GenericsFAQ/JavaGenericsFAQ.html)
 ## Простой пример generic'а
 ```java
 public class Ship<T> {
