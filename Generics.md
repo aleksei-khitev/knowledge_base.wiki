@@ -190,4 +190,5 @@ class Orange extends Fruit {}
 List<Fruit> fruits = new ArrayList<Apple>(); // ошибка компиляции про несовместимые типы
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 549_
+
 [Назад к Java 6](CoreJava)
