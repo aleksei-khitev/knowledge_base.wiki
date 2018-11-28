@@ -151,4 +151,43 @@ class ColoredDimension<T extends Dimension & HasColor & Weight>
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 545_
 
+## Проблема с массивом произвольного типа в ссылке на массив базового типа (ArrayStoreException)
+Есть иерархия. Фрукты, включая яблоки и опельсины. Из яблок есть сорт Джонатан
+```java
+class Fruit {}
+class Apple extends Fruit {}
+class Jonathan extends Apple {}
+class Orange extends Fruit {}
+```
+Присваиваем ссылке на массив фруктов массив яблок
+```java
+Fruit[] fuit = new Apple[10];
+```
+Вставляем туда просто яблоки и яблоки джонатан. Все Ок
+```java
+fruit[0] = new Apple();
+fruit[1] = new Jonathan();
+```
+Вставляем фрукты и апельсины.<br/>
+Компилятор не ругается (не видит ничего плохого в том, чтобы в массив фруктов вставить фрукты и их подвид - апельсины)<br/>
+Но по факту, в массив фруктов присвоен массив яблок. Так что в runtime получится исключение
+```java
+fruit[2] = new Fruit(); // ArrayStoreException
+fruit[3] = new Orange(); // ArrayStoreException
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 548_
+
+## У коллекций НЕТ проблемы с коллекцией произвольного типа в ссылке на коллекцию базового типа
+Есть иерархия. Фрукты, включая яблоки и опельсины. Из яблок есть сорт Джонатан
+```java
+class Fruit {}
+class Apple extends Fruit {}
+class Jonathan extends Apple {}
+class Orange extends Fruit {}
+```
+Присваиваем списку фруктов список яблок. На *этапе компиляции* получаем ошибку
+```java
+List<Fruit> fruits = new ArrayList<Apple>(); // ошибка компиляции про несовместимые типы
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 549_
 [Назад к Java 6](CoreJava)
