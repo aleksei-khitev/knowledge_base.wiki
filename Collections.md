@@ -1,4 +1,4 @@
-## Коллекции
+# Коллекции
 
 ## Разница в скорости операций ArrayList и LinkedList
 ArrayList
