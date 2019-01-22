@@ -6,7 +6,7 @@
 * [Повторное использование классов](RepeatableUsageOfClasses)
 * [Интерфейсы](Interfaces)
 * [Внутренние классы](InnerNestedClasses)
-* [Коллекции](Collections)
+* [Массивы и Коллекции](ArraysAndCollections)
 * [Исключения](Exceptions)
 * [Строки](String)
 * [Информация о типах](TypeInformation)
