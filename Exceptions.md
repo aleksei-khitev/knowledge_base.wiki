@@ -34,7 +34,7 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 403
 * `printStackTrace(PrintStream)`
 * `printStackTrace(java.io.PrintWriter)`
 
-[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/java6/src/main/java/ru/akhitev/kb/java6/exceptions/DifferentPrintStackTraces.java)
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/java6/src/main/java/ru/akhitev/kb/java6/exceptions/DifferentPrintStackTraces.java)<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 377_
 
 ## Object.getClass(), getName(), getSimpleName()
