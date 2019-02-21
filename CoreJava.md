@@ -16,6 +16,6 @@
 ***
 
 * [Запуск класса из jar с зависимостями и дебагом из консоли](JavaClassFromJarWithDependenciesFromConsoleWithDebuggingLaunching)
-
+* [Подключение к JNLP  дебагом](debugJNLP)
 
 [Назад к Tech Skills](TechSkills)
