@@ -5,6 +5,7 @@
 * [Java 9](Java9)
 * [Средства профилирования, снятия и анализа heap/thread dump Java](HeapThreadDumpAnalyzersProfilers)
 * [Linux](linux)
+* [WildFly](wildfly)
 * [Docker](docker)
 
 * [Шаблоны и примеры](TemplatesAndExamples)
