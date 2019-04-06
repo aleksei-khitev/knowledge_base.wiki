@@ -17,3 +17,7 @@
 	<any-address/>
 </interface>
 ```
+
+# Добавление пользователя
+`wildfly-8.2.0.Final/bin/add-user.sh`
+
