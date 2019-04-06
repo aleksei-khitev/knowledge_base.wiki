@@ -34,3 +34,18 @@
 </datasource>
 
 ```
+Тогда в приложении достаточно иметь
+```yaml
+spring:
+  datasource:
+    jndi-name: java:jboss/datasources/droidH2DS
+```
+вместо
+```yaml
+spring:
+    url: "jdbc:..."
+    platform: ???
+    username: ???
+    password:
+    driver-class-name: org.h2.Driver
+```
