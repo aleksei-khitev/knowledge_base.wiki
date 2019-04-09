@@ -49,3 +49,13 @@ spring:
     password:
     driver-class-name: org.h2.Driver
 ```
+
+# Сделать сервис для WildFly
+```sh
+sudo cp $WILDFLY_HOME/bin/init.d/wildfly-init-debian.sh /etc/init.d/wildfly
+sudo cp $WILDFLY_HOME/bin/init.d/wildfly.conf /etc/default/wildfly
+sudo adduser --system --group --disabled-login wildfly
+sudo chown -R wildfly:wildfly $WILDFLY_HOME
+sudo update-rc.d wildfly defaults
+```
+Для нужд редактировать `/etc/default/wildfly`
