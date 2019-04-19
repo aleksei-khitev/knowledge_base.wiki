@@ -42,6 +42,11 @@ private Scene createScene() throws IOException {
     return new Scene(mainNode, Color.ALICEBLUE);
 }
 ```
+При этом, нужно убрать определение контроллера из fxml
+```xml
+<VBox minWidth="450" alignment="CENTER" xmlns:fx="http://javafx.com/fxml" >
+...
+```
 Полностью код доступен по ссылкам:
 * [Представление в FXML](https://github.com/aleksei-khitev/knowledge_base/blob/master/javafx/src/main/resources/controller_with_constructor/javafx_view.fxml)
 * [Контроллер JavaFX](https://github.com/aleksei-khitev/knowledge_base/blob/master/javafx/src/main/java/ru/akhitev/kb/javafx/swing/controller_with_constructor/controller/ControllerWithConstructor.java)
@@ -51,6 +56,7 @@ private Scene createScene() throws IOException {
 * [Launcher](https://github.com/aleksei-khitev/knowledge_base/blob/master/javafx/src/main/java/ru/akhitev/kb/javafx/swing/controller_with_constructor/Launcher.java)
 
 # UI тест к прошлому примеру
+Для написания UI тестов можно использовать [TestFX](https://github.com/TestFX/TestFX)
 ```java
 public class ControllerWithConstructorSpec extends ApplicationTest {
     private final String VALUE_FROM_SERVICE = "20190418";
@@ -92,3 +98,62 @@ public class ControllerWithConstructorSpec extends ApplicationTest {
 1. Пишем тесты :)
 
 *Важно:* бесполезно делать mock-и объектов для контроллеров в `@Before`. Метод `start` будет выполнен перед методом с `@Before`<br/>
+
+Код доступен по ссылкам:
+* [Тестовый класс](https://github.com/aleksei-khitev/knowledge_base/blob/master/javafx/src/test/java/ru/akhitev/kb/javafx/swing/controller_with_constructor/controller/ControllerWithConstructorSpec.java)
+* [Gradle](https://github.com/aleksei-khitev/knowledge_base/blob/master/javafx/build.gradle)
+
+# Автоматический resizing при изменении размера JPanel
+### При инициализации JavaFX и внедрении в JPanel
+```java
+final JFXPanel fxPanel = new JFXPanel();
+jPanel.add(fxPanel);
+Platform.runLater(() -> {
+    try {
+        initFX(fxPanel);
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+});
+jPanel.addComponentListener(new ComponentListener() {
+    @Override
+    public void componentResized(ComponentEvent e) {
+        fxPanel.setBounds(jPanel.getBounds());
+    }
+
+    @Override
+    public void componentMoved(ComponentEvent e) {}
+
+    @Override
+    public void componentShown(ComponentEvent e) {}
+
+    @Override
+    public void componentHidden(ComponentEvent e) {}
+});
+```
+### В контроллере
+```java
+@FXML
+public void initialize() {
+    writeTime.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
+        result.setText(LocalDateTime.now().format(DateTimeFormatter.BASIC_ISO_DATE));
+    });
+    mainPane.sceneProperty().addListener((observableScene, oldScene, newScene) -> {
+        if (oldScene == null && newScene != null) {
+            newScene.windowProperty().addListener((observableWindow, oldWindow, newWindow) -> {
+                if (oldWindow == null && newWindow != null) {
+                    mainPane.getScene().getWindow().widthProperty().addListener((obs, oldVal, newVal) -> resizeScene());
+                    mainPane.getScene().getWindow().heightProperty().addListener((obs, oldVal, newVal) -> resizeScene());
+                }
+            });
+        }
+    });
+}
+
+private void resizeScene() {
+    mainPane.setMinHeight(mainPane.getScene().getWindow().getHeight());
+    mainPane.setMaxHeight(mainPane.getScene().getWindow().getHeight());
+    mainPane.setMinWidth(mainPane.getScene().getWindow().getWidth());
+    mainPane.setMaxWidth(mainPane.getScene().getWindow().getWidth());
+}
+```
