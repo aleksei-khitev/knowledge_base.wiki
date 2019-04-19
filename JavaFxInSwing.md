@@ -29,3 +29,66 @@ private Scene createScene() throws IOException {
 * [Приложение на Swing, в которое внедряется JavaFX](https://github.com/aleksei-khitev/knowledge_base/blob/master/javafx/src/main/java/ru/akhitev/kb/javafx/swing/SwingApplication.java)
 * [Consumer, который инициализирует и внедряет JavaFX в приложение на Swing](https://github.com/aleksei-khitev/knowledge_base/blob/master/javafx/src/main/java/ru/akhitev/kb/javafx/swing/simple_inject/JavaFxInSwingExample.java)
 * [Launcher](https://github.com/aleksei-khitev/knowledge_base/blob/master/javafx/src/main/java/ru/akhitev/kb/javafx/swing/simple_inject/Launcher.java)
+
+# Передача объектов в конструкторы контроллеров
+Актуально, чтобы передавать бины *Spring* или *mock*-ов
+```java
+private Scene createScene() throws IOException {
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/controller_with_constructor/javafx_view.fxml"));
+    DateTimeService service = new DateTimeService();
+    ControllerWithConstructor controller = new ControllerWithConstructor(service);
+    loader.setController(controller);
+    Parent mainNode = loader.load();
+    return new Scene(mainNode, Color.ALICEBLUE);
+}
+```
+Полностью код доступен по ссылкам:
+* [Представление в FXML](https://github.com/aleksei-khitev/knowledge_base/blob/master/javafx/src/main/resources/controller_with_constructor/javafx_view.fxml)
+* [Контроллер JavaFX](https://github.com/aleksei-khitev/knowledge_base/blob/master/javafx/src/main/java/ru/akhitev/kb/javafx/swing/controller_with_constructor/controller/ControllerWithConstructor.java)
+* [Простейший сервис](https://github.com/aleksei-khitev/knowledge_base/blob/master/javafx/src/main/java/ru/akhitev/kb/javafx/swing/controller_with_constructor/service/DateTimeService.java)
+* [Приложение на Swing, в которое внедряется JavaFX](https://github.com/aleksei-khitev/knowledge_base/blob/master/javafx/src/main/java/ru/akhitev/kb/javafx/swing/SwingApplication.java)
+* [Consumer, который инициализирует и внедряет JavaFX в приложение на Swing](https://github.com/aleksei-khitev/knowledge_base/blob/master/javafx/src/main/java/ru/akhitev/kb/javafx/swing/controller_with_constructor/JavaFxControllerWithConstructorExample.java)
+* [Launcher](https://github.com/aleksei-khitev/knowledge_base/blob/master/javafx/src/main/java/ru/akhitev/kb/javafx/swing/controller_with_constructor/Launcher.java)
+
+# UI тест к прошлому примеру
+```java
+public class ControllerWithConstructorSpec extends ApplicationTest {
+    private final String VALUE_FROM_SERVICE = "20190418";
+    private ControllerWithConstructor controller;
+
+    @After
+    public void tearDown() throws Exception {
+        FxToolkit.hideStage();
+        release(new KeyCode[]{});
+        release(new MouseButton[]{});
+    }
+
+    @Override
+    public void start(Stage stage) throws Exception {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/controller_with_constructor/javafx_view.fxml"));
+        DateTimeService mockedService = Mockito.mock(DateTimeService.class);
+        Mockito.when(mockedService.getFormattedTime()).thenReturn(VALUE_FROM_SERVICE);
+        controller = new ControllerWithConstructor(mockedService);
+        loader.setController(controller);
+        Parent mainNode = loader.load();
+        stage.setScene(new Scene(mainNode));
+        stage.toFront();
+        stage.show();
+    }
+
+    @Test
+    public void whenButtonClickedThenDateIsShown() {
+        clickOn("Get Date From Service");
+        String result = lookup("#result").queryText().getText();
+        Assertions.assertThat(result)
+                .as("When button clicked then correct date must be returned")
+                .isEqualTo(VALUE_FROM_SERVICE);
+    }
+}
+```
+1. Наследуем тест от `org.testfx.framework.junit.ApplicationTest`.
+1. Определяем метод с аннотацией `@After` для сокрытие сцены и освобождением мыши и клавиатуры
+1. Определяем метод `start`, в котором и описываем создание сцены.
+1. Пишем тесты :)
+
+*Важно:* бесполезно делать mock-и объектов для контроллеров в `@Before`. Метод `start` будет выполнен перед методом с `@Before`<br/>
