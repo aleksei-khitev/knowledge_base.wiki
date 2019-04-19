@@ -157,3 +157,4 @@ private void resizeScene() {
     mainPane.setMaxWidth(mainPane.getScene().getWindow().getWidth());
 }
 ```
+Код доступен в [пакете](https://github.com/aleksei-khitev/knowledge_base/tree/master/javafx/src/main/java/ru/akhitev/kb/javafx/swing/auto_resizing)
