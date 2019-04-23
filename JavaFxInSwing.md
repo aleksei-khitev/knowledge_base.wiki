@@ -145,8 +145,10 @@ public void initialize() {
         if (oldScene == null && newScene != null) {
             newScene.windowProperty().addListener((observableWindow, oldWindow, newWindow) -> {
                 if (oldWindow == null && newWindow != null) {
-                    mainPane.getScene().getWindow().widthProperty().addListener((obs, oldVal, newVal) -> resizeScene());
-                    mainPane.getScene().getWindow().heightProperty().addListener((obs, oldVal, newVal) -> resizeScene());
+                    mainPane.getScene().getWindow().widthProperty()
+                        .addListener((obs, oldVal, newVal) -> resizeScene());
+                    mainPane.getScene().getWindow().heightProperty()    
+                        .addListener((obs, oldVal, newVal) -> resizeScene());
                 }
             });
         }
