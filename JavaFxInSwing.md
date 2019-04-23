@@ -19,7 +19,8 @@ private void initFX(JFXPanel fxPanel) throws IOException {
 }
 
 private Scene createScene() throws IOException {
-    Parent root = FXMLLoader.load(getClass().getResource("/simple_inject/javafx_view.fxml"));
+    Parent root = FXMLLoader.load(getClass()
+        .getResource("/simple_inject/javafx_view.fxml"));
     return new  Scene(root, Color.ALICEBLUE);
 }
 ```
@@ -34,7 +35,8 @@ private Scene createScene() throws IOException {
 Актуально, чтобы передавать бины *Spring* или *mock*-ов
 ```java
 private Scene createScene() throws IOException {
-    FXMLLoader loader = new FXMLLoader(getClass().getResource("/controller_with_constructor/javafx_view.fxml"));
+    FXMLLoader loader = new FXMLLoader(getClass()
+        .getResource("/controller_with_constructor/javafx_view.fxml"));
     DateTimeService service = new DateTimeService();
     ControllerWithConstructor controller = new ControllerWithConstructor(service);
     loader.setController(controller);
@@ -71,7 +73,8 @@ public class ControllerWithConstructorSpec extends ApplicationTest {
 
     @Override
     public void start(Stage stage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/controller_with_constructor/javafx_view.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass()
+            .getResource("/controller_with_constructor/javafx_view.fxml"));
         DateTimeService mockedService = Mockito.mock(DateTimeService.class);
         Mockito.when(mockedService.getFormattedTime()).thenReturn(VALUE_FROM_SERVICE);
         controller = new ControllerWithConstructor(mockedService);
