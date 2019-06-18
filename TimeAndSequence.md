@@ -3,10 +3,10 @@
 | Key word | Additional info | Example |
 | ------------- | ------------- | ------------- |
 | `Before` | most typical | **Before** I went to work I fed the cat. |
-|  | with `-ing` it's formal/written style | **Before** com**ing** here, I was authorized to begin implementing certain changes.<br/>[_Nightwatch in s03e05_] |
-| `prior to` | formal/written style | I was told to report to you **prior to** contacting G'Kar directly.<br/>[_Na'Far to Londo in s03e03 00:29:10_] |
+|  | with `-ing` it's formal/written style | **Before** com**ing** here, I was authorized to begin implementing certain changes.<br/>[_Nightwatch in s03e05 00:29:10_] |
+| `prior to` | formal/written style | I was told to report to you **prior to** contacting G'Kar directly.<br/>[_Na'Far to Londo in s03e03 00:10:02_] |
 | `Previously` | fairly formal | It was nice to be in Venice. *Previously* I'd only been to Rome |
-| `Before that` | more informal than `Previously` | **Before that** happens, someone has to know.<br/>[_Women about shadow wessel on Mars in s03e08_] |
+| `Before that` | more informal than `Previously` | Once I leave here, sooner or later<br/>they'll find me and I'll disappear<br/>**Before that** happens, someone has to know.<br/>[_Women about shadow wessel on Mars in s03e08 00:12:07_] |
 | `earlier on` | before then, fairly informal | I was in the office from 2:30. I was out *earlier on*. |
 | `Formerly` | fairly formal, typically written<br/>used when something has changed in its name, state... | The city is now called Thatcherville. *Formerly* it was Grabtown |
 
