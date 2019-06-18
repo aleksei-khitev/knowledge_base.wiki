@@ -3,7 +3,7 @@
 | Key word | Additional info | Example |
 | ------------- | ------------- | ------------- |
 | `Before` | most typical | **Before** I went to work I fed the cat. |
-|  | with `-ing` it's formal/written style | **Before** go**ing** to work I wrote some letters. |
+|  | with `-ing` it's formal/written style | **Before** com**ing** here, I was authorized to begin implementing certain changes. [_Nightwatch in s03e05_] |
 | `prior to` | formal/written style | I was told to report to you **prior to** contacting G'Kar directly. [_Na'Far to Londo in s03e03_] |
 | `Previously` | fairly formal | It was nice to be in Venice. *Previously* I'd only been to Rome |
 | `Before that` | more informal than  | `Previously` |
