@@ -2,7 +2,7 @@
 ## One thing before another
 | Key word | Additional info | Example |
 | ------------- | ------------- | ------------- |
-| `Before` | most typical | **Before** I went to work I fed the cat. |
+| `Before` | most typical | Your shuttle leaves<br/>for Babylon 5 in two days.<br/>I hope that gives you enough time<br/>to put your affairs in order.<br/>Before you go, you'll be officially<br/>given the title of ambassador.<br/>[_to Molary, s03e06, 00:31:38_] |
 |  | with `-ing` it's formal/written style | **Before** com**ing** here, I was authorized to begin implementing certain changes.<br/>[_Nightwatch in s03e05 00:29:10_] |
 | `prior to` | formal/written style | I was told to report to you **prior to** contacting G'Kar directly.<br/>[_Na'Far to Londo in s03e03 00:10:02_] |
 | `Previously` | fairly formal | It was nice to be in Venice. *Previously* I'd only been to Rome |
