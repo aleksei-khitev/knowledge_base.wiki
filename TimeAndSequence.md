@@ -31,7 +31,7 @@ _Vocabulary in Use Upper-Intermediate, p.44_
 | ------------- | ------------- | ------------- |
 | `While` | 2 actions that need similar period of time | Pat got ready *while* I cooked the dinner. |
 |  | Action with `while` is longer than the other | The accident happened *while* I was on my way to work |
-|  | more *formal* with `-ing` form of verb | While waiting, I read the newspaper |
+|  | more *formal* with `-ing` form of verb | While I was waiting for you,<br/>Ambassador Mollari told me<br/>everything about you.<br/>[_Wife to Vir in s03e12, 00:14:03_] |
 | `as` | Two *short* actions happening at the same time<br/>`As` describes background when something *happens* in the foreground.<br/>*As* cannot be immediately followed by `-ing` | *As* I was driving to work, I saw an accident |
 | `just as` | `just` can be added to emphasis<br/>`just` points to precise moment | I saw him *just as* I came out of the office |
 | `at the very time` /<br/>`at the very moment` | more precise than `as` or `just as` | She was entering *at the very time* I was leaving |
