@@ -21,10 +21,23 @@ _Vocabulary in Use Upper-Intermediate, p.44_
 |  | more *formal* with `-ing` form of verb | While waiting, I read the newspaper |
 | `as` | Two *short* actions happening at the same time<br/>`As` describes background when something *happens* in the foreground.<br/>*As* cannot be immediately followed by `-ing` | *As* I was driving to work, I saw an accident |
 | `just as` | `just` can be added to emphasis<br/>`just` points to precise moment | I saw him *just as* I came out of the office |
-| `at the very time`/`at the very moment` | more precise than `as` or `just as` | She was entering *at the very time* I was leaving |
+| `at the very time` /<br/>`at the very moment` | more precise than `as` or `just as` | She was entering *at the very time* I was leaving |
 | `Whenever` | every time | *Whenever* I watch a sad film, I cry. |
 | `Throughout` | means *from the beginning to the end* of period of time | *Throughout* the war, food was rationed. |
 | `During` | *doesn't specify* how long within period of time | *During* the war, I lived in Dublin |
+
+_Vocabulary in Use Pre-Intermediate & Intermediate, p.80_<br/>
+_Vocabulary in Use Upper-Intermediate, p.44_
+
+## One thing after another
+| Key word | Additional info | Example |
+| ------------- | ------------- | ------------- |
+| `After` |  | *After* I'd locked up, I went to bed. |
+|  | more formal | `After` *locking* up, I went to bed. |
+|  | very formal (we do not usually say) | `After` *having locked* up, I went to bed |
+| `After that` /<br/>`Afterwards` | interchangeable | First we went to theatre. *After that*, we had a meal.<br/>He fell ill and was admitted to hospital. He died soon *afterwards* |
+| `Following` | fairly formal | *Following* my visit to Beijing, I bought several books about China |
+
 
 _Vocabulary in Use Pre-Intermediate & Intermediate, p.80_<br/>
 _Vocabulary in Use Upper-Intermediate, p.44_
