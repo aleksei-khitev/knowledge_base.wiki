@@ -29,7 +29,7 @@ _Vocabulary in Use Upper-Intermediate, p.44_
 ## Things happening in the same time
 | Key word | Additional info | Example |
 | ------------- | ------------- | ------------- |
-| `While` | 2 actions that need similar period of time | Pat got ready *while* I cooked the dinner. |
+| `While` | 2 actions that need similar period of time | We're proceeding to Sector l4.<br/>Report back to the station.<br/>Keep an eye on things **while** we're gone.<br/>[_Sheridan to Garibaldi in s03e16, 00:27:56_] |
 |  | Action with `while` is longer than the other | **While** I was there, I had this flash.<br/>I saw a firefight here on the station.<br/>Something was invading Babylon 5.<br/>[_Sinclar in s03e16, 00:07:09_]|
 |  | more *formal* with `-ing` form of verb | **While** I was waiting for you,<br/>Ambassador Mollari told me<br/>everything about you.<br/>[_Wife to Vir in s03e12, 00:14:03_] |
 | `as` | Two *short* actions happening at the same time<br/>`As` describes background when something *happens* in the foreground.<br/>*As* cannot be immediately followed by `-ing` | *As* I was driving to work, I saw an accident |
