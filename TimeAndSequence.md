@@ -1,6 +1,16 @@
 # Time and Sequence
-## Time when
+## One thing before another
+| Key word | Additional info | Example |
+| ------------- | ------------- | ------------- |
+| `Before` | most typical | *Before* I went to work I fed the cat. |
+|  | with `-ing` it's formal/written style | "Before" go*ing* to work I wrote some letters. |
+| `prior to` | formal/written style | I had written to her *prior to* meeting the committee. |
+| `Previously` | fairly formal | It was nice to be in Venice. *Previously* I'd only been to Rome |
+| `Before that` | more informal than  | `Previously` |
+| `earlier on` | before then, fairly informal | I was in the office from 2:30. I was out *earlier on*. |
+| `Formerly` | fairly formal, typically written<br/>used when something has changed in its name, state... | The city is now called Thatcherville. *Formerly* it was Grabtown |
 
+## Time when
 | Key word | Additional info | Example |
 | ------------- | ------------- | ------------- |
 | `when` | `when` can be followed by the present tense or the present perfect tense, but not `will` | When I'm rich and famous, I'll buy a yacht |
@@ -42,6 +52,17 @@ _Vocabulary in Use Upper-Intermediate, p.44_
 _Vocabulary in Use Pre-Intermediate & Intermediate, p.80_<br/>
 _Vocabulary in Use Upper-Intermediate, p.44_
 
+## Connecting two periods or events
+| Key word | Additional info | Example |
+| ------------- | ------------- | ------------- |
+| `In the meanwhile` | between now and the meal in the example | Dinner will be ready in about an hour. *In the meanwhile*, relax and have a drink |
+| `Till then` |  | The new computers are arriving soon. *Till then*, we'll have to use the old ones. |
+| `Since then` |  | I last met him in 1985. *Since then* I haven't seen him. |
+| `By the time` | *Don't* use `will` | *By the time* I retire, I will have worked here 26 years. |
+
+_Vocabulary in Use Pre-Intermediate & Intermediate, p.80_<br/>
+_Vocabulary in Use Upper-Intermediate, p.44_
+
 ## A sequence of actions
 | Key word | Additional info | Example |
 | ------------- | ------------- | ------------- |
@@ -56,7 +77,7 @@ _Vocabulary in Use Upper-Intermediate, p.44_
 | Key word | Additional info | Example |
 | ------------- | ------------- | ------------- |
 | `Firstly` /<br/>`Secondly` /<br/>`Thirdly` |  | *Firstly* we haven't got enough money. *Secondly* the new models are not available yet. And *thirdly* the once we have will be OK for at least six month |
-| 'For one thing' /<br/>`And for another` | We can start with and follow by this in *spoken English* | Well, *for one thing* it's too big to go in the space. *And for another* it's very noisy |
+| `For one thing` /<br/>`And for another` | We can start with and follow by this in *spoken English* | Well, *for one thing* it's too big to go in the space. *And for another* it's very noisy |
 | `Anyway` | For a second or final reason we can use `anyway` in *spoken English* | We can't go to that club because it's too far. *Anyway*, I'm not a member. |
 
 _Vocabulary in Use Pre-Intermediate & Intermediate, p.80_<br/>
