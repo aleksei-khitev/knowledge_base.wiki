@@ -10,6 +10,9 @@
 | `earlier on` | before then, fairly informal | I was in the office from 2:30. I was out *earlier on*. |
 | `Formerly` | fairly formal, typically written<br/>used when something has changed in its name, state... | The city is now called Thatcherville. *Formerly* it was Grabtown |
 
+_Vocabulary in Use Pre-Intermediate & Intermediate, p.80_<br/>
+_Vocabulary in Use Upper-Intermediate, p.44_
+
 ## Time when
 | Key word | Additional info | Example |
 | ------------- | ------------- | ------------- |
