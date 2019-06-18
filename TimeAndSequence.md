@@ -36,7 +36,7 @@ _Vocabulary in Use Upper-Intermediate, p.44_
 | `just as` | `just` can be added to emphasis<br/>`just` points to precise moment | I saw him *just as* I came out of the office |
 | `at the very time` /<br/>`at the very moment` | more precise than `as` or `just as` | She was entering *at the very time* I was leaving |
 | `Whenever` | every time | *Whenever* I watch a sad film, I cry. |
-| `Throughout` | means *from the beginning to the end* of period of time | And to confirm earlier reports, President Clark has signed a decree today declaring martial law throughout Earth Central citing threats to planetary security.<br/>[ISN, s03e08] |
+| `Throughout` | means *from the beginning to the end* of period of time | And to confirm earlier reports,<br/> President Clark has signed<br/>a decree today declaring martial law<br/>**throughout** Earth Central citing<br/> threats to planetary security.<br/>[ISN, s03e08] |
 | `During` | *doesn't specify* how long within period of time | *During* the war, I lived in Dublin |
 
 _Vocabulary in Use Pre-Intermediate & Intermediate, p.80_<br/>
