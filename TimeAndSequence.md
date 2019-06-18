@@ -35,9 +35,29 @@ _Vocabulary in Use Upper-Intermediate, p.44_
 | `After` |  | *After* I'd locked up, I went to bed. |
 |  | more formal | `After` *locking* up, I went to bed. |
 |  | very formal (we do not usually say) | `After` *having locked* up, I went to bed |
-| `After that` /<br/>`Afterwards` | interchangeable | First we went to theatre. *After that*, we had a meal.<br/>He fell ill and was admitted to hospital. He died soon *afterwards* |
+| `Then` /<br/>`After that` /<br/>`Afterwards` | Mostly interchangeable | First we went to theatre. *After that*, we had a meal.<br/>He fell ill and was admitted to hospital. He died soon *afterwards* |
+| `Afterwards` | especially can be used if one thing happens soon after another | We had a couple of drinks, *afterwards* we went back to the flat |
 | `Following` | fairly formal | *Following* my visit to Beijing, I bought several books about China |
 
+_Vocabulary in Use Pre-Intermediate & Intermediate, p.80_<br/>
+_Vocabulary in Use Upper-Intermediate, p.44_
+
+## A sequence of actions
+| Key word | Additional info | Example |
+| ------------- | ------------- | ------------- |
+| `First of all` |  |  |
+| `Then` /<br/>`After that` /<br/>`afterwards` |  |  |
+| `Finally` /<br/>`In the end` /<br/>`Eventually` | `Eventually` and `In the end` can be used if something happens after a lot of time or problems | The weather was bad and the traffic was awful, but *eventually* we got there. |
+
+_Vocabulary in Use Pre-Intermediate & Intermediate, p.80_<br/>
+_Vocabulary in Use Upper-Intermediate, p.44_
+
+## A sequence of reasons
+| Key word | Additional info | Example |
+| ------------- | ------------- | ------------- |
+| `Firstly` /<br/>`Secondly` /<br/>`Thirdly` |  | *Firstly* we haven't got enough money. *Secondly* the new models are not available yet. And *thirdly* the once we have will be OK for at least six month |
+| 'For one thing' /<br/>`And for another` | We can start with and follow by this in *spoken English* | Well, *for one thing* it's too big to go in the space. *And for another* it's very noisy |
+| `Anyway` | For a second or final reason we can use `anyway` in *spoken English* | We can't go to that club because it's too far. *Anyway*, I'm not a member. |
 
 _Vocabulary in Use Pre-Intermediate & Intermediate, p.80_<br/>
 _Vocabulary in Use Upper-Intermediate, p.44_
