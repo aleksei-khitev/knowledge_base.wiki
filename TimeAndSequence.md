@@ -4,7 +4,7 @@
 | ------------- | ------------- | ------------- |
 | `Before` | most typical | *Before* I went to work I fed the cat. |
 |  | with `-ing` it's formal/written style | "Before" go*ing* to work I wrote some letters. |
-| `prior to` | formal/written style | I had written to her *prior to* meeting the committee. |
+| `prior to` | formal/written style | I was told to report to you prior to contacting G'Kar directly. [_Na'Far to Londo in s03e03_] |
 | `Previously` | fairly formal | It was nice to be in Venice. *Previously* I'd only been to Rome |
 | `Before that` | more informal than  | `Previously` |
 | `earlier on` | before then, fairly informal | I was in the office from 2:30. I was out *earlier on*. |
