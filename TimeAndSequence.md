@@ -37,7 +37,7 @@ _Vocabulary in Use Upper-Intermediate, p.44_
 | `at the very time` /<br/>`at the very moment` | more precise than `as` or `just as` | She was entering *at the very time* I was leaving |
 | `Whenever` | every time | *Whenever* these bizarre and odd things occur, it gives me pain. Right here.<br/>[_G'Kar to Sheridan about strange things before Molari appears in good mood in s02e07, 00:10:27_] |
 | `Throughout` | means *from the beginning to the end* of period of time | And to confirm earlier reports,<br/> President Clark has signed<br/>a decree today declaring martial law<br/>**throughout** Earth Central citing<br/> threats to planetary security.<br/>[_ISN, s03e08 00:42:39_] |
-| `During` | *doesn't specify* how long within period of time | *During* the war, I lived in Dublin |
+| `During` | *doesn't specify* how long within period of time | **During** your little war, you drove away the Shadows. Oh, yes.But you did not think to clean up your mess! There's the legacy of your war.<br/>[_Molari in Future to Sheridan in s03e17, 00:01:23_] |
 
 _Vocabulary in Use Pre-Intermediate & Intermediate, p.80_<br/>
 _Vocabulary in Use Upper-Intermediate, p.44_
