@@ -47,7 +47,7 @@ _Vocabulary in Use Upper-Intermediate, p.44_
 | ------------- | ------------- | ------------- |
 | `After` |  | *After* I'd locked up, I went to bed. |
 |  | more formal | `After` *locking* up, I went to bed. |
-|  | very formal (we do not usually say) | `After` *having locked* up, I went to bed |
+|  | very formal (we do not usually say) | It was I who recommended him for the position after the death of Emperor Cartagia. The Centaurum agreed. **After having** endur**ed** so much pain and suffering, he seemed a safe choice.<br/>[_s05e17, 00:27:21_] |
 | `Then` /<br/>`After that` /<br/>`Afterwards` | Mostly interchangeable | First we went to theatre. *After that*, we had a meal.<br/>He fell ill and was admitted to hospital. He died soon *afterwards* |
 | `Afterwards` | especially can be used if one thing happens soon after another | We had a couple of drinks, *afterwards* we went back to the flat |
 | `Following` | fairly formal | *Following* my visit to Beijing, I bought several books about China |
