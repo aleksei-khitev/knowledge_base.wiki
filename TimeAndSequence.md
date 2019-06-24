@@ -50,7 +50,7 @@ _Vocabulary in Use Upper-Intermediate, p.44_
 |  | very formal (we do not usually say) | It was I who recommended him for the position after the death of Emperor Cartagia. The Centaurum agreed. **After having** endur**ed** so much pain and suffering, he seemed a safe choice.<br/>[_s05e17, 00:27:21_] |
 | `Then` /<br/>`After that` /<br/>`Afterwards` | Mostly interchangeable | First we went to theatre. *After that*, we had a meal.<br/>He fell ill and was admitted to hospital. He died soon *afterwards* |
 | `Afterwards` | especially can be used if one thing happens soon after another | We had a couple of drinks, *afterwards* we went back to the flat |
-| `Following` | fairly formal | *Following* my visit to Beijing, I bought several books about China |
+| `Following` | fairly formal | ...He is personally responsible for the deaths of hundreds of innocent people. **Following** these attacks Orion 7 and Proxima 3 have broken away from the Earth Alliance and declared independence. Babylon 5 now joins with them.<br/>[_Sheridan about B5 independance in s03e10, 00:26:42_] |
 
 _Vocabulary in Use Pre-Intermediate & Intermediate, p.80_<br/>
 _Vocabulary in Use Upper-Intermediate, p.44_
