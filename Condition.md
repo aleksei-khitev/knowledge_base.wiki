@@ -22,11 +22,22 @@ The `-ever` suffix means **it doesn't matter which...**. The stress is normally 
 | `However` |  | **However** you do it, it will cost a lot of money. |
 | `whichever` |  | You'll get to the railway station, **whichever** bus you take<br/><br/>Until we run out of food or he dies of old age, **whichever** comes first.<br/>[SHeridan to Ivanova about Bester in_s03e14, 00:10:44_] |
 | `whoever` |  | **Whoever** wins the General Election, nothing will be really changed.<br/><br/>Whoever's behind this back home doesn't want to give it back.<br/>[women about shadow wessel on Ganimed in _s03e08, 00:15:20_] |
-| `wherever` |  | That box is so big it will be in the way wherever you leave it.<br/><br/>Our job now is to find the traitors among us using whatever means we think are appropriate whoever they are and **wherever** they are. As of this moment Babylon 5 belongs to the Nightwatch.<br/>[_in s03e09, 00:13:22_] |
+| `wherever` |  | That box is so big it will be in the way **wherever** you leave it.<br/><br/>Our job now is to find the traitors among us using whatever means we think are appropriate whoever they are and **wherever** they are. As of this moment Babylon 5 belongs to the Nightwatch.<br/>[_in s03e09, 00:13:22_] |
 
 These can be also expressed using `no matter`. The stress is on the next word.<br/>
 **No matter** _how_ you do it. it will cost a lot of money.<br/>
+You'll get to the railway station, **no matter** _which_ bus you take<br/>
+**No matter** _who_ wins the General Election, nothing will be really changed.<br/>
+That box is so big it will be in the way **no matter** _where_ you leave it.
 
 _Vocabulary in Use Upper-Intermediate, p.46_
 
+## Some nouns which express condition
+| Key word | Additional info | Example |
+| ------------- | ------------- | ------------- |
+| `conditions` | rather formal | Certain **conditions** must be met before the Peace Talks can begin. |
+| `prerequisite` | absolutely necessary<br/>very formal | A good standard of English is a prerequisite for studing at a British university |
+|  |  |  |
+
+_Vocabulary in Use Upper-Intermediate, p.46_
 [Vocabulary Rules](VocabularyRules)
