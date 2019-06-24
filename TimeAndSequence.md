@@ -31,7 +31,7 @@ _Vocabulary in Use Upper-Intermediate, p.44_
 | ------------- | ------------- | ------------- |
 | `While` | 2 actions that need similar period of time | We're proceeding to Sector l4.<br/>Report back to the station.<br/>Keep an eye on things **while** we're gone.<br/>[_Sheridan to Garibaldi in s03e16, 00:27:56_] |
 |  | Action with `while` is longer than the other | **While** I was there, I had this flash.<br/>I saw a firefight here on the station.<br/>Something was invading Babylon 5.<br/>[_Sinclar in s03e16, 00:07:09_]|
-|  | more *formal* with `-ing` form of verb | **While** I was waiting for you,<br/>Ambassador Mollari told me<br/>everything about you.<br/>[_Wife to Vir in s03e12, 00:14:03_] |
+|  | more *formal* with `-ing` form of verb | We'll create a buffer zone between the two sides enforcing the blockade and turning the Centauri around  **while** mak**ing** sure that our guys don't open fire first.<br/>[_During conflict with Centaur in s05e16, 00:30:01_] |
 | `as` | Two *short* actions happening at the same time<br/>`As` describes background when something *happens* in the foreground.<br/>*As* cannot be immediately followed by `-ing` | *As* I was driving to work, I saw an accident |
 | `just as` | `just` can be added to emphasis<br/>`just` points to precise moment | I saw him *just as* I came out of the office |
 | `at the very time` /<br/>`at the very moment` | more precise than `as` or `just as` | She was entering *at the very time* I was leaving |
