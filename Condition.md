@@ -36,8 +36,9 @@ _Vocabulary in Use Upper-Intermediate, p.46_
 | Key word | Additional info | Example |
 | ------------- | ------------- | ------------- |
 | `conditions` | rather formal | Certain **conditions** must be met before the Peace Talks can begin. |
-| `prerequisite` | absolutely necessary<br/>very formal | A good standard of English is a prerequisite for studing at a British university |
-|  |  |  |
+| `prerequisite` | absolutely necessary<br/>very formal | A good standard of English is a **prerequisite** for studing at a British university |
+| `requirements` | official conditions, rather formal | What are the entry **requirements** for doing a diploma in Management at your college? |
+| `under any circumstances` | fairly formal | I would not move to London **under any circumstances** |
 
 _Vocabulary in Use Upper-Intermediate, p.46_
 [Vocabulary Rules](VocabularyRules)
