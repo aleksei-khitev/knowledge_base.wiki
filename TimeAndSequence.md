@@ -60,7 +60,7 @@ _Vocabulary in Use Upper-Intermediate, p.44_
 | ------------- | ------------- | ------------- |
 | `In the meanwhile` | between now and the meal in the example | Dinner will be ready in about an hour. *In the meanwhile*, relax and have a drink |
 | `Till then` |  | The new computers are arriving soon. *Till then*, we'll have to use the old ones. |
-| `Since then` |  | I last met him in 1985. *Since then* I haven't seen him. |
+| `Since then` |  | We were on deep patrol, when the Centauri struck Homeworld. **Since then** we have been fiighting for our lives.<br/>[_Narn captatin in s02e22_] |
 | `By the time` | *Don't* use `will` | Hello, Michael.<br/>**By the time** you get this,<br/>should be long gone.<br/>[_Sinclar, s03e16, 00:35:13_] |
 
 _Vocabulary in Use Pre-Intermediate & Intermediate, p.80_<br/>
