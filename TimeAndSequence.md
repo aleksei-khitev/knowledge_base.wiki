@@ -71,7 +71,7 @@ _Vocabulary in Use Upper-Intermediate, p.44_
 | ------------- | ------------- | ------------- |
 | `First of all` |  |  |
 | `Then` /<br/>`After that` /<br/>`afterwards` |  |  |
-| `Finally` /<br/>`In the end` /<br/>`Eventually` | `Eventually` and `In the end` can be used if something happens after a lot of time or problems | The weather was bad and the traffic was awful, but *eventually* we got there. |
+| `Finally` /<br/>`In the end` /<br/>`Eventually` | `Eventually` and `In the end` can be used if something happens after a lot of time or problems | **Eventually**, they will have to turn their eye toward Narn itself.<br/>[_Franklin to G'Kar in s02e20, 00:15:52_] |
 
 _Vocabulary in Use Pre-Intermediate & Intermediate, p.80_<br/>
 _Vocabulary in Use Upper-Intermediate, p.44_
