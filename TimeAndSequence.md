@@ -17,8 +17,8 @@ _Vocabulary in Use Upper-Intermediate, p.44_
 | Key word | Additional info | Example |
 | ------------- | ------------- | ------------- |
 | `when` | `when` can be followed by the present tense or the present perfect tense, but not `will` | When I'm rich and famous, I'll buy a yacht |
-| `As soon as` | `as soon as` can be followed by the present tense or the present perfect tense, but not `will`<br/>Immediately after | We'll take up position in hyperspace. **As soon as** we hear of a Shadow attack we'll jump out and engage one of their fleet ships. We will attempt to jam it and then destroy it. [_Sheridan before test assail shadow wessel with Lita on board, s03e18_] |
-| `Once` | less specific | *Once* we've finished we can go and have a coffee |
+| `As soon as` | `as soon as` can be followed by the present tense or the present perfect tense, but not `will`<br/>Immediately after | We'll take up position in hyperspace. **As soon as** we hear of a Shadow attack we'll jump out and engage one of their fleet ships. We will attempt to jam it and then destroy it.<br/>[_Sheridan before test assail shadow wessel with Lita on board, s03e18_] |
+| `Once` | less specific | We must place a homing device in the central power core of Babylon 4. **Once** that's done, we can begin moving it through time.<br/>[_Delenn about B4 in s03e17, 00:00:48_] |
 | `The moment`/`the minute` |  | *The moment I saw hi face I knew I'd met him before* |
 | `the time` (`that`) |  | I stayed in the hospital *the time* I broke my leg. |
 | `On that occasion` | more formal | I met Polly at Ken's wedding. *On that occasion* she was with a different man. |
