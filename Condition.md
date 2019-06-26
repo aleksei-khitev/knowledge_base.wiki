@@ -38,7 +38,7 @@ _Vocabulary in Use Upper-Intermediate, p.46_
 | `conditions` | rather formal | Certain **conditions** must be met before the Peace Talks can begin. |
 | `prerequisite` | absolutely necessary<br/>very formal | A good standard of English is a **prerequisite** for studing at a British university |
 | `requirements` | official conditions, rather formal | What are the entry **requirements** for doing a diploma in Management at your college? |
-| `under any circumstances` | fairly formal | I would not move to London **under any circumstances**<br/><br/>Thank you for coming. I wish we could have met under better circumstances. I didn't know Ambassador Kosh as well as I might have wished.<br/>[_Sheridan to new Kosh in s03e18, 00:08:07_] |
+| `under any circumstances` | fairly formal | I would not move to London **under any circumstances**<br/><br/>Thank you for coming. I wish we could have met **under better circumstances**. I didn't know Ambassador Kosh as well as I might have wished.<br/>[_Sheridan to new Kosh in s03e18, 00:08:07_] |
 
 _Vocabulary in Use Upper-Intermediate, p.46_
 
