@@ -7,8 +7,7 @@
 | `In case of` /<br/>`in the event of` | usually seen on notices | **In case of fire**, dial 112<br/><br/>We'll provide fighter support **in case of** trouble.<br/>[_s01e19, 00:17:19_]<br/><br/>Oh, no particular reason. I just thought it would be a good idea in case we needed it for... Well, **in the event of** a crisis or an attack.<br/>[_Franklin about blood supplies in s04e13, 00:19:06_] |
 | `so long as` |  | So he won't move against you so long as she's in custody.<br/>[_nightwhatch about Delenn in s03e11, 00:35:09_] |
 | `as long as` | less formal than `so long as` and less formal and so strong as `on condition that` | You can stay, **as long as** you don;t mind sleeping on the sofa.<br/><br/>No. No, he's our ace in the hole. I want to keep him a secret **as long as** we can. This is our fight, not his.<br/>[_Sheridan about Draal in s03e10, 00:27:38_] |
-| `Providing (that)` /<br/>`Provided (that)` | can be used in situations `on condition` or `as long as` are used.<br/>Less formal and not so strong as `on condition` but stronger and more restrict than `ass long as` | Providing you don't mind cats, you can stay with us.<br/><br/>We will release our trade routes to Sector 119 provided that our ships are allowed
-free use of the Centauri jumpgate.<br/>[_in s01e19, 00:06:11_] |
+| `Providing (that)` /<br/>`Provided (that)` | can be used in situations `on condition` or `as long as` are used.<br/>Less formal and not so strong as `on condition` but stronger and more restrict than `ass long as` | Providing you don't mind cats, you can stay with us.<br/><br/>We will release our trade routes to Sector 119 provided that our ships are allowed free use of the Centauri jumpgate.<br/>[_in s01e19, 00:06:11_] |
 | `supposing` | for possible situations.<br/>usually in spoken language | **Supposing** he doesn't turn up; what shall we do then? |
 | `what if` | for possible situations.<br/>usually in spoken language<br/>more direct then ``supposing | Time doesn't work right in there. So, **what if** this signal is from the future? Our future. When Babylon 4 reappeared two years ago...<br/>[_Garibaldi about signal from B5 Future in s03e16, 00:06:55_] |
 
@@ -29,6 +28,7 @@ These can be also expressed using `no matter`. The stress is on the next word.<b
 You'll get to the railway station, **no matter** _which_ bus you take<br/>
 **No matter** _who_ wins the General Election, nothing will be really changed.<br/>
 That box is so big it will be in the way **no matter** _where_ you leave it.
+Talk to him, Stephen. Tell him what you feel, **no matter how** hard it is. [_to Franklin about his Father s02e10, 00:15:51_]
 
 _Vocabulary in Use Upper-Intermediate, p.46_
 
