@@ -11,4 +11,4 @@
 | ----- | -----| 
 | abou~t~<br/>an~d~ so<br/>kin~d~ of<br/>wante~d~ to do | I s~u~ppose<br/>kind ~o~f<br/>I realy h~a~d<br/>year ~o~f<br/>w~a~s sort ~o~f |
 
-
+[English](English)
