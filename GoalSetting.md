@@ -33,7 +33,7 @@
 В результате получается диаграмма баланса, которая показывает удовлетворенность жизнью на сегодняшний момент.<br/>
 Нужно найти сектор, который реализован меньше все и подумать, какие цели можно перед собой поставить, чтобы увеличить удовлетворенность этим сектором.<br/>
 *Задача:* прописать для себя 1-2 цели.<br/>
-![Пример колеса баланса](https://www.google.com/url?sa=i&rct=j&q=&esrc=s&source=images&cd=&ved=2ahUKEwjIkrb88p_kAhUEtYsKHQOdAP0QjRx6BAgBEAQ&url=https%3A%2F%2Fvotpovorot.ru%2Fprostoe-obyasnenie%2Fkoleso-zhiznennogo-balansa.html&psig=AOvVaw1NqsO4LRtFg5Z6RsAlgygH&ust=1566886905480525)
+![Пример колеса баланса](https://votpovorot.ru/wp-content/uploads/2015/02/post-447-1386930715.jpg)
 
 ## SMART методика
 Включает в себя критерии, которые нужно включать в цель при постановке цели:<br/>
