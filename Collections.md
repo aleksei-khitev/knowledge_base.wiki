@@ -82,6 +82,28 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 653
 Самый частая причина такого исключения - коллекции на основе структуры данных с фиксированным размером (`List` сформированный через `Arrays.asList`)<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 654_
 
+## Collections.unmodifiable[List, Set, Map, Collection и другие ]
+Возвращают коллекцию, которая не может изменяться
+```java
+public class UnmodifiableCollection {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>();
+        list.add("a");
+        list.add("b");
+        list.add("c");
+        List<String> unmodifiableList = Collections.unmodifiableList(list);
+        unmodifiableList.add("d");
+    }
+}
+```
+Вывод
+```
+Exception in thread "main" java.lang.UnsupportedOperationException
+	at java.util.Collections$UnmodifiableCollection.add(Collections.java:1055)
+	at ru.akhitev.kb.java6.collections.UnmodifiableCollection.main(UnmodifiableCollection.java:14)
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 655-656_
+
 ## Методы Collection
 | Метод | Возвращаемы тип | Краткое описание | Обязательный или нет |
 | ------------- | ------------- | ------------- |------------- |
