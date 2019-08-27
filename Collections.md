@@ -1,8 +1,9 @@
 # Коллекции
 
-* [ArrayList / LinkedList](ArrayListLinkedList)
-
-
+* [List](ArrayListLinkedList)
+* [Iterator](Iterator)
+* [Stack/Queue](StackQueue)
+* [Set](Set)
 
 ## Получение итератора
 Итератор можно запросить у `Collection` посредством метода `iterator()`<br/>
