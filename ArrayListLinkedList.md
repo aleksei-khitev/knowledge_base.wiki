@@ -1,4 +1,4 @@
-# ArrayList / LinkedList
+# List
 ## Разница в скорости операций ArrayList и LinkedList
 ArrayList
 * превосходная скорость произвольного доступа к элементу
