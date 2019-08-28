@@ -73,6 +73,22 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 336
 
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 339_
 
+## Методы ListIterator
+| Пример | Описание |
+| ------ | -------- |
+| `listIterator.hasNext();` | |
+| `listIterator.hasPrevious();` | |
+| `listIterator.next();` | |
+| `listIterator.previous();` | |
+| `listIterator.nextIndex();` | |
+| `listIterator.previousIndex();` | |
+| `listIterator.add("xy");` | |
+| `listIterator.remove();` | |
+| `listIterator.set("xy");` | |
+
+
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 656_
+
 ## LinkedList реализует 3 вида очередей
 `LinkedList` является реализацией стека, очереди и дека (двунаправленной очереди)<br/>
 Из-за этого, часть функционала дублируется и методами `List`, и методами очередй.<br/>
