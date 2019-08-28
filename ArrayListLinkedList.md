@@ -1,9 +1,29 @@
 # List
 ## Методы List
 Примеры на базе `List<String> list;`
+
 | Пример | Описание |
-|====|====|
+| ------------- | ------------- |
 | `list.add(1, "x");` | Добавление в позицию 1 |
+| `list.add("x");` | Добавление в конце |
+| `list.addAll(someCollection);` | Добавление коллекции |
+| `list.addAll(3, someCollection);` | Добавление коллекции с 3 позиции |
+| `list.contains("1");` | значение присутствует? |
+| `list.containsAll(someCollection);` | Все значения коллекции присутствуют? |
+| `String someValue = list.get(1);` | Получение (типизированного) объекта в позиции 1 |
+| `int i = list.indexOf("x");` | Получение индекса объекта |
+| `list.isEmpty();` | Содержит элементы? |
+| `Iterator<String> it = list.iterator();` | Обычный итератор |
+| `ListIterator<String>` listIterator = list.listIterator(); | ListIterator |
+| `ListIterator<String>` listIterator = list.listIterator(3); | ListIterator начиная с 3 позиции |
+| `int index = list.lastIndexOf("x");` | Последнее вхождение |
+| `list.remove(1);` | Удаление в позиции 1 |
+| `list.remove("x");` | Удаление заданного объекта |
+| `list.removeAll(comeCollection);` | Удаление всех аргументов, присутствующих в коллекции |
+| `list.retainAll(someCollection);` | Оставить элементы, присутствующие в аргументе (пересечение) |
+| `list.set(2, "y");` | Записать _y_ в позицию 2 |
+| `int size = list.size();` | Размер |
+| `list.clear();` | удаление всех элементов |
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 657_
 
 ## Разница в скорости операций ArrayList и LinkedList
