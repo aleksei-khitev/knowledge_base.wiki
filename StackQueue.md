@@ -20,6 +20,53 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 350
 По умолчанию, используется естественный порядок следования элементов в очереди, но можно пределить и собственную реализацию `Comparator`<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 351_
 
+## Добавление и перебор элементов в PriorityQueue
+```java
+public class PriorityQueueAddAndIterate {
+    public static void main(String[] args) {
+        PriorityQueue<SomeClass> queue = new PriorityQueue<>();
+        queue.add(new SomeClass("a"));
+        queue.add(new SomeClass("b"));
+        queue.add(new SomeClass("c"));
+        while (!queue.isEmpty()) {
+            System.out.println(queue.remove());
+        }
+    }
+
+    private static class SomeClass implements Comparable {
+        private final String name;
+
+        private SomeClass(String name) {
+            this.name = name;
+        }
+
+        private String getName() {
+            return name;
+        }
+
+        @Override
+        public int compareTo(Object o) {
+            Comparator<SomeClass> comparator = Comparator.comparing(SomeClass::getName).reversed();
+            return comparator.compare(this, (SomeClass) o);
+        }
+
+        @Override
+        public String toString() {
+            return "SomeClass{" +
+                    "name='" + name + '\'' +
+                    '}';
+        }
+    }
+}
+```
+Вывод:
+```
+SomeClass{name='c'}
+SomeClass{name='b'}
+SomeClass{name='a'}
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 666_
+
 ## Главное отличие LinkedList и PriorityQueue
 Они различаются в первую очередь по поведению упорядочевания, а не по производительности.<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 664_
