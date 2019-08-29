@@ -23,7 +23,7 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 676
 | `byte`, `char`, `short`, `int` | `c = (int) f;` |
 | `long` | `c = (int)(f ^ (f >>> 32))` |
 | `float` | `c = Float.floatToIntBits(f)` |
-| `double` | `long | = Double.double.ToLongBits(f); c = (int)(l ^ (l >>> 32));` |
+| `double` | `long l = Double.double.ToLongBits(f); c = (int)(l ^ (l >>> 32));` |
 | `Object` | `c = f.hashCode()` |
 | Массив | К каждому элементы применить описанные правила |
 
