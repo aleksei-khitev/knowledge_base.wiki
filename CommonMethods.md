@@ -19,9 +19,9 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 676
 ### Вычисления хэш-кодов для разных типов поля
 | Тип | Вычисление |
 | --- | --- |
-| `Boolean` | c = (f ? 0 : 1) |
-| `byte`, `char`, `short`, `int` | c = (int) f; |
-| `long` | c = (int)(f ^ (f >>> 32)) |
+| `Boolean` | `c = (f ? 0 : 1)` |
+| `byte`, `char`, `short`, `int` | `c = (int) f;` |
+| `long` | `c = (int)(f ^ (f >>> 32))` |
 | `float` | `c = Float.floatToIntBits(f)` |
 | `double` | `long | = Double.double.ToLongBits(f); c = (int)(l ^ (l >>> 32));` |
 | `Object` | `c = f.hashCode()` |
