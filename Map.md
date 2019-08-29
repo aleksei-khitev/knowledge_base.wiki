@@ -46,4 +46,35 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 347
 Метод `keySet`возвращает `Set` ключей `Map`<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 349_
 
+## Пример проблемы с HashMap из-за непереопределенного hashCode
+Если не переопределить `hashCode`, наследуемый от `Object`, то может получиться такая ситуация
+```java
+public class HashCodeProblemInHashMapExample {
+    public static void main(String[] args) {
+        Map<SomeClass, String> map = new HashMap<>();
+        map.put(new SomeClass(1), "a");
+        map.put(new SomeClass(2), "b");
+        map.put(new SomeClass(3), "c");
+        System.out.println(map.containsKey(new SomeClass(1)));
+        System.out.println(map.get(new SomeClass(2)));
+    }
+
+    private static class SomeClass {
+        private final int someCode;
+
+        private SomeClass(int someCode) {
+            this.someCode = someCode;
+        }
+    }
+}
+```
+Вывод
+```
+false
+null
+```
+Мы пытаемся получить значение поключу с тем же значением поля (по логике, объекты равны), но ссылки на объекты разные, из-за чего и `Object.hashCode()` возращает разные значения. В итоге, объкты не найдены.<br/>
+Решение - переопределить `equals` и `hashCode`, чтобы учитывалось поле, по которому мы логически сравниваем.<br/>
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 374-675_
+
 [Назад к Collections](Collections)
