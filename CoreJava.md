@@ -1,5 +1,6 @@
 # Java 6 (Core Java)
 * [Операторы](Operators)
+* [Общие методы](CommonMethods)
 * [Управляющие конструкции](ControlStructures)
 * [Инициализация и завершение](InitializationAndTermination)
 * [Управление доступом](AccessControlling)
