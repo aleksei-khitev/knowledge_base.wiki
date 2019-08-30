@@ -131,7 +131,11 @@ Exception in thread "main" java.lang.UnsupportedOperationException
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 710_
 
-## Упращенная схема коллекций
+## Получение инхронизированной коллекции или карты через Collections.synchronized[List,Set...]
+Используя, к примеру для `List`, метод `Collections.synchronizedList(someList)`, мы получим список, синхронизированный целиком.<br/>
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 711_
+
+## Упрощенная схема коллекций
 ![Упращенная схема коллекций](https://github.com/aleksei-khitev/knowledge_base/blob/master/ThinkingJavaCollectionScheme.png)
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 362_
 
