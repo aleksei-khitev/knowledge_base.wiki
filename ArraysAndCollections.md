@@ -87,6 +87,13 @@ public static void main(String[] args) {
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 358_
 
+## Методы Collections
+| Метод | Комментарий |
+| --- | --- |
+| `checkedCollectionCollection<T>, Class<T>)`<br/>`checkedList(List<T>,Class<T>)`<br/>`checkedSet(Set<T>,Class<T>)`<br/>`checkedSortedSet(SortedSet<T>,Class<T>)`<br/>`checkedMap(Map<K<V>,Class<K>,Class<V>)`<br/>`checkedSortedMap(SortedMap<K,V>,Class<K>,Class<V>)` | Обеспечиваетдинамическую безопасность типов.<br/>Используется, когда невозможно использование версии со статической проверкой (см *RTTI**) |
+
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 705_
+
 ## Упращенная схема коллекций
 ![Упращенная схема коллекций](https://github.com/aleksei-khitev/knowledge_base/blob/master/ThinkingJavaCollectionScheme.png)
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 362_
