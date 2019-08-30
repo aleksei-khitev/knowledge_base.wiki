@@ -87,12 +87,30 @@ public static void main(String[] args) {
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 358_
 
-## Методы Collections
+## Некоторые методы Collections
 | Метод | Комментарий |
 | --- | --- |
-| `checkedCollectionCollection<T>, Class<T>)`<br/>`checkedList(List<T>,Class<T>)`<br/>`checkedSet(Set<T>,Class<T>)`<br/>`checkedSortedSet(SortedSet<T>,Class<T>)`<br/>`checkedMap(Map<K<V>,Class<K>,Class<V>)`<br/>`checkedSortedMap(SortedMap<K,V>,Class<K>,Class<V>)` | Обеспечиваетдинамическую безопасность типов.<br/>Используется, когда невозможно использование версии со статической проверкой (см *RTTI**) |
+| `checkedCollectionCollection<T>, Class<T>)`<br/>`checkedList(List<T>,Class<T>)`<br/>`checkedSet(Set<T>,Class<T>)`<br/>`checkedSortedSet(SortedSet<T>,Class<T>)`<br/>`checkedMap(Map<K<V>,Class<K>,Class<V>)`<br/>`checkedSortedMap(SortedMap<K,V>,Class<K>,Class<V>)` | Обеспечиваетдинамическую безопасность типов.<br/>Используется, когда невозможно использование версии со статической проверкой (см *RTTI*) |
+| `max(Collection)`<br/>`min(Collection)` | Подходит, если используется естественное сравнение |
+| `max(Collection, Comparator)`<br/>`min(Collection, Comparator)` | Если нужно сравнивать по особому |
+| `indexOfSubList(List source, List target)` | Находит начальный индекс первого вхождения `target` и `source` или `-1`, если вхождений нет |
+| `lastIndexOfSubList(List source, List target)` | Находит начальный индекс последнего вхождения `target` и `source` или `-1`, если вхождений нет |
+| `replaceAll(List oldValues, List newValues)` | Заменяет все вхождения `oldValue` на newValue` |
+| `reverse(List)` | Переставляет элементы в обратном порядке |
+| `reverseOrder()<br/>reverseOrder(Comparator<T>)` | Возвращает `Comparator` для обратного порядка перебора коллекции.<br/>Для второго - заменяет порядок для переданного `Comparator` |
+| `rotate(List, int distance)` | Перемещает элементы вперед на расстояние `distance`.<br/>При этом элементы в конце коллекции перемещаются в ее начало. |
+| `shuffle(List)`<br/>`shuffleList(List, Random)` | Переставляет члучайным образом элементы, используя внутренний или переданный генератор случайных чисел |
+| `sort(List<T>`<br/>`sort(List<T>, Comparator<? super T>)` | Сортирует используя естественный порядок или переданный `Comparator` |
+| copy(List<? super T> dest, List<? extends T> src) | Копирует элементы из `src` в `dest` |
+| `swap(List, int i, int j)` | Меняет местами элементы `i` и `j` МЕСТАМИ В `list`<br/>Скорее всего, работает быстрее самописной реализации |
+| `fill(List<? super T>, T x)` | Заменяет все элементы списка значением `x` |
+| 'nCopies(int n, T x)' | Возвращает *неизменемый* `List<T>` размера `n`, все ссылки в котором указывают на `x` |
+| `disjoint(Collection, Collection)` | Возвращает `true` если коллекции не имеют общих элементов |
+| `emptyList()`<br/>`emptuSet()`<br/>`emptyMap()` | Возвращает *неизменяемый* пустой экземпляр нужной колекции.<r/>Возвращается обобщение, поэтому полученная реализация коллекции параметризуется по нужному тиу |
+| `singleton(T x)`<br/>`singletonList(T x)`<br/>`singletonMap(K key, V value)` | Возвращает *неизменяемый* экзепляр нужной коллекции с одним элементов, созданным на базе переданных аргументов |
+| list(Enumiration<T> e)` | Создает `rrayList<T>`, содержащий элементы в том порядке, в котором они возвращаются из `Enumiration` (предшественника `Iterator`).<br/>Использется для преобразования старого кода |
 
-_Эккель Б. Философия Java. 4-е полное изд. Стр. 705_
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 705-707_
 
 ## Упращенная схема коллекций
 ![Упращенная схема коллекций](https://github.com/aleksei-khitev/knowledge_base/blob/master/ThinkingJavaCollectionScheme.png)
