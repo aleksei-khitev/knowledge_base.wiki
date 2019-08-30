@@ -166,4 +166,4 @@ int location = Arrays.binarySearch(someArray, numberWeNeedToFind, String.CASE_IN
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 632_
 
-[Назад к Массивам и Коллеккиям](ArraysAndCollections)
+[Назад к Структурам данных](ArraysAndCollections)
