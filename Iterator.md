@@ -35,4 +35,26 @@ public void someMethod(Iterator<SomeClass> it) {
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 338_
 
+## Срочный отказ при итерации
+Java поддерживает механизм _срочного отказа_, который следит за тем, не было ли проведено в контейнере измененй, не относящихся к текущему процессу.<br/>
+Если окажетс, что кто то еще изменяет контейнер, немедленно возбуждается `ConcurrentModificationException`
+``java
+        Collection<String> collection = new ArrayList<>();
+        collection.add("a");
+        collection.add("b");
+        collection.add("c");
+        Iterator<String> iterator = collection.iterator();
+        collection.add("d");
+        try {
+            iterator.next();
+        } catch (ConcurrentModificationException e) {
+            System.out.println("As we expected: " + e);
+        }
+```
+Вывод
+```
+As we expected: java.util.ConcurrentModificationException
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 712_
+
 [Назад к Collections](Collections)
