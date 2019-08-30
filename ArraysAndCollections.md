@@ -112,6 +112,25 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 358
 
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 705-707_
 
+## Получение неизменяемых коллекций и Map через Collections.unmodifiable[List,Set...]
+Получив нужную структуру данных, кпримеру List` через `Collections.unmodifiableList(List)`, его чтение допускается, но добавление или изменение элементов не разрешено<br/>
+В противном случае будет выброшено `UnsupportedOperationException`
+```java
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>();
+        // Чем то заполняется
+        List<String> unmodifiableList = Collections.unmodifiableList(list);
+        unmodifiableList.add("d"); // или unmodifiableList.set(2, "d");
+    }
+```
+Результат
+```
+Exception in thread "main" java.lang.UnsupportedOperationException
+	at java.util.Collections$UnmodifiableCollection.add(Collections.java:1055)
+	at ru.akhitev.kb.java6.collections.UnmodifiableCollection.main(UnmodifiableCollection.java:14)
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 710_
+
 ## Упращенная схема коллекций
 ![Упращенная схема коллекций](https://github.com/aleksei-khitev/knowledge_base/blob/master/ThinkingJavaCollectionScheme.png)
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 362_
