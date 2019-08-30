@@ -4,6 +4,7 @@
 * [List](ArrayListLinkedList)
 * [Set](Set)
 * [Stack/Queue](StackQueue)
+* [Legacy Коллекции](LegacyCollections)
 
 ## Пример обратного компаратора
 `Collections.reverseOrder()`  возвращает обратный компаратор<br/>
