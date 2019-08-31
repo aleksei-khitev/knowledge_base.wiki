@@ -111,12 +111,66 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 704
 При помещении объекта в `WeakHashMap`, объекты будут автоматически "заворачиваться" в объекты `WeakReference`.
 Подробнее о `Reference` можно посмотреть [в этом разделе](Reference)
 ```java
+public class WeakHashMapExample {
+    public static void main(String[] args) {
+        int size = 1000000;
+        Key[] keys = new Key[size];
+        WeakHashMap<Key, Value> weakHashMap = new WeakHashMap<>();
+        IntStream.range(0, size).forEach(i -> {
+            Key key = new Key(Integer.toString(i));
+            Value value = new Value(Integer.toString(i));
+            if (i % 3 == 0) {
+                keys[i] = key; // Сохраняем как "настоящие" ссылки
+            }
+            weakHashMap.put(key, value);
+        });
+        System.gc();
+    }
 
+    private static class Key extends Element {
+        private Key(String identifier) { super(identifier); }
+    }
+
+    private static class Value extends Element {
+        private Value(String identifier) { super(identifier); }
+    }
+
+    private static class Element {
+        private String identifier;
+
+        private Element(String identifier) { this.identifier = identifier; }
+
+        @Override
+        public String toString() { return "Element{" + identifier + '\'' + '}'; }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (o == null || getClass() != o.getClass()) return false;
+            Element element = (Element) o;
+            return Objects.equals(identifier, element.identifier);
+        }
+
+        @Override
+        public int hashCode() { return Objects.hash(identifier); }
+
+        protected void finalize() { System.out.println("Finalizing " + identifier); }
+    }
+}
 ```
 Вывод
 ```
-
+...
+Finalizing 145714
+Finalizing 145715
+Finalizing 145717
+Finalizing 145718
+Finalizing 145720
+Finalizing 145721
+Finalizing 145723
+...
 ```
+Пропускается каждый 3-ий элемент, благодаря добавлению его в массив<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 715_
 
 [Назад к Структурам данных](ArraysAndCollections)
