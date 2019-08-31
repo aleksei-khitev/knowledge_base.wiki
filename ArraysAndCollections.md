@@ -142,6 +142,6 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 362
 ## Альтернативные полезные коллекции
 _Apache Commons Collections_, ранее известный, как _Jakarta Commons_<br/>
 [Описание Commons Collections](https://commons.apache.org/proper/commons-collections/)<br/>
-[Commons Collections API (к примеру4.4)](https://commons.apache.org/proper/commons-collections/javadocs/api-4.4/index.html)
+[Commons Collections API (к примеру 4.4)](https://commons.apache.org/proper/commons-collections/javadocs/api-4.4/index.html)
 
 [Назад к Java 6](CoreJava)
