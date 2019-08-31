@@ -3,6 +3,7 @@
 * [Общие методы](CommonMethods)
 * [Управляющие конструкции](ControlStructures)
 * [Инициализация и завершение](InitializationAndTermination)
+* [Виды Reference](Reference)
 * [Управление доступом](AccessControlling)
 * [Повторное использование классов](RepeatableUsageOfClasses)
 * [Интерфейсы](Interfaces)
