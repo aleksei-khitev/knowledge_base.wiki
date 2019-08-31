@@ -11,7 +11,7 @@
 * [Структуры данных](ArraysAndCollections)
 * [Исключения](Exceptions)
 * [Строки](String)
-* [Информация о типах](TypeInformation)
+* [Информация о типах (RTTI и Reflection)](TypeInformation)
 * [Обобщенные типы](Generics)
 * [Безопасность в Java](Security)
 
