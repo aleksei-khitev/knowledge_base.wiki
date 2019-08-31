@@ -23,7 +23,123 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 713
 Класс `PhantomReference` предназначен для планировани _предсмертных_ действий объекта и позволяет осуществить их более гибкими способами в сравнении со стандартным механизмом финализации java<br/>
 Для `SoftReference` и `WeakReference` есть выбор - помещать или не помещать их во вспомогательный класс `ReferenceQueue` (механизм "предсмертной" очистки объекта),однако создание `PhantomReference` возможно только в объекте `ReferenceQueue`
 ```java
+public class ReferenceExample {
+    private static ReferenceQueue<VeryBig> referenceQueue = new ReferenceQueue<>();
+    public static void main(String[] args) {
+        softReferenceExample();
+        weakReferenceExample();
+        System.gc();
+        phantomReferenceExample();
+    }
 
+    private static void softReferenceExample() {
+        LinkedList<SoftReference<VeryBig>> softReferences = new LinkedList<>();
+        IntStream.range(0, 10).forEach(i -> {
+            softReferences.add(new SoftReference<>(new VeryBig("Soft " + i)));
+            System.out.println("Just created: " + softReferences.getLast().get());
+            checkQueue();
+        });
+    }
+
+    private static void weakReferenceExample() {
+        LinkedList<WeakReference<VeryBig>> softReferences = new LinkedList<>();
+        IntStream.range(0, 10).forEach(i -> {
+            softReferences.add(new WeakReference<>(new VeryBig("Weak " + i)));
+            System.out.println("Just created: " + softReferences.getLast().get());
+            checkQueue();
+        });
+    }
+
+    private static void phantomReferenceExample() {
+        LinkedList<PhantomReference<VeryBig>> softReferences = new LinkedList<>();
+        IntStream.range(0, 10).forEach(i -> {
+            softReferences.add(new PhantomReference<>(new VeryBig("Phantom " + i), referenceQueue));
+            System.out.println("Just created: " + softReferences.getLast().get());
+            checkQueue();
+        });
+    }
+
+    private static void checkQueue() {
+        Reference<? extends VeryBig> reference = referenceQueue.poll();
+        if (reference != null) {
+            System.out.println("In reference queue: " + reference.get());
+        }
+    }
+
+    private static class VeryBig {
+        private static final int SIZE = 10000;
+        private long[] la = new long[SIZE];
+        private String indentifier;
+
+        private VeryBig(String indentifier) {
+            this.indentifier = indentifier;
+        }
+
+        @Override
+        public String toString() {
+            return "VeryBig{" +
+                    indentifier + '\'' +
+                    '}';
+        }
+
+        protected void finalize() {
+            System.out.println("Finilizing " + indentifier);
+        }
+    }
+}
+```
+Вывод
+```
+Just created: VeryBig{Soft 0'}
+Just created: VeryBig{Soft 1'}
+Just created: VeryBig{Soft 2'}
+Just created: VeryBig{Soft 3'}
+Just created: VeryBig{Soft 4'}
+Just created: VeryBig{Soft 5'}
+Just created: VeryBig{Soft 6'}
+Just created: VeryBig{Soft 7'}
+Just created: VeryBig{Soft 8'}
+Just created: VeryBig{Soft 9'}
+Just created: VeryBig{Weak 0'}
+Just created: VeryBig{Weak 1'}
+Just created: VeryBig{Weak 2'}
+Just created: VeryBig{Weak 3'}
+Just created: VeryBig{Weak 4'}
+Just created: VeryBig{Weak 5'}
+Just created: VeryBig{Weak 6'}
+Just created: VeryBig{Weak 7'}
+Just created: VeryBig{Weak 8'}
+Just created: VeryBig{Weak 9'}
+Finilizing Weak 1
+Finilizing Soft 1
+Finilizing Soft 0
+Finilizing Weak 9
+Finilizing Weak 8
+Finilizing Weak 7
+Finilizing Weak 6
+Finilizing Soft 5
+Finilizing Soft 4
+Finilizing Soft 3
+Finilizing Soft 2
+Finilizing Soft 9
+Finilizing Soft 8
+Finilizing Soft 7
+Finilizing Soft 6
+Finilizing Weak 3
+Finilizing Weak 2
+Finilizing Weak 0
+Finilizing Weak 5
+Just created: null
+Finilizing Weak 4
+Just created: null
+Just created: null
+Just created: null
+Just created: null
+Just created: null
+Just created: null
+Just created: null
+Just created: null
+Just created: null
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 713-714_
 
