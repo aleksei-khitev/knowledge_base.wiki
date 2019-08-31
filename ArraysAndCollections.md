@@ -139,4 +139,9 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 711
 ![Упращенная схема коллекций](https://github.com/aleksei-khitev/knowledge_base/blob/master/ThinkingJavaCollectionScheme.png)
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 362_
 
+## Альтернативные полезные коллекции
+_Apache Commons Collections_, ранее известный, как _Jakarta Commons_<br/>
+[Описание Commons Collections](https://commons.apache.org/proper/commons-collections/)<br/>
+[Commons Collections API (к примеру4.4)](https://commons.apache.org/proper/commons-collections/javadocs/api-4.4/index.html)
+
 [Назад к Java 6](CoreJava)
