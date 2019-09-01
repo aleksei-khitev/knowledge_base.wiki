@@ -41,17 +41,33 @@ public class FileListWithFilenameFilter {
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 724-725_
 
 ## Некоторые методы File
-| Метод | Пример вывода для файла _test.txt_<br/>в домашнем каталоге<br/>с содержимым `12345` |
+Имя:
+```java
+File testFile = new File("/home/aleksei_khitev/test.txt");
+```
+С содержимым:
+```sh
+$ tail /home/aleksei_khitev/test.txt
+12345
+```
+| Метод | Пример вывода для файла _test.txt_ |
 | --- | --- |
-| `file.canRead()` | `true` |
-| `file.canWrite()` | `true` |
-| `file.getName()` | `test.txt` |
-| `file.getParent()` | `/home/aleksei_khitev` |
-| `file.getPath()` | `/home/aleksei_khitev/test.txt` |
-| `file.getAbsolutePath()` | `/home/aleksei_khitev/test.txt` |
-| `file.getLength()` | `6` |
-| | |
+| `testFile.canRead()` | `true` |
+| `testFile.canWrite()` | `true` |
+| `testFile.getName()` | `test.txt` |
+| `testFile.getParent()` | `/home/aleksei_khitev` |
+| `testFile.getPath()` | `/home/aleksei_khitev/test.txt` |
+| `testFile.getAbsolutePath()` | `/home/aleksei_khitev/test.txt` |
+| `testFile.getLength()` | `6` |
+| `testFile.isFile()` | `true` |
+| `testFile.isDirectory()` | `false` |
 
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 732-733_
+
+## Создание файла, каталога, переименование, удаление с помощью File
+```java
+
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 733_
 
 [Назад к Java 6](CoreJava)
