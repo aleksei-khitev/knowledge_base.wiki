@@ -38,6 +38,20 @@ public class FileListWithFilenameFilter {
 ```
 [steam-32470.log, steam-220240.log, steam-298110.log]
 ```
-_Эккель Б. Философия Java. 4-е полное изд. Стр. 724_
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 724-725_
+
+## Некоторые методы File
+| Метод | Пример вывода для файла _test.txt_<br/>в домашнем каталоге<br/>с содержимым `12345` |
+| --- | --- |
+| `file.canRead()` | `true` |
+| `file.canWrite()` | `true` |
+| `file.getName()` | `test.txt` |
+| `file.getParent()` | `/home/aleksei_khitev` |
+| `file.getPath()` | `/home/aleksei_khitev/test.txt` |
+| `file.getAbsolutePath()` | `/home/aleksei_khitev/test.txt` |
+| `file.getLength()` | `6` |
+| | |
+
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 732-733_
 
 [Назад к Java 6](CoreJava)
