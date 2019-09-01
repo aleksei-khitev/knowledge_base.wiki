@@ -66,22 +66,24 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 732
 
 ## Создание файла, переименование, удаление с помощью File
 ```java
+import static java.lang.System.out;
+// ...
 String testFile_1 = "/home/aleksei_khitev/test_1.txt";
-        String testFile_2 = "/home/aleksei_khitev/test_2.txt";
-        File testFile = new File(testFile_1);
-        System.out.println("testFile.exists before creation: " + testFile.exists());
-        System.out.println("testFile.createNewFile: " + testFile.createNewFile());
-        System.out.println("testFile.exists after creation: " + testFile.exists());
-        System.out.println("testFile.renameTo: " + testFile.renameTo(new File(testFile_2)));
-        System.out.println("testFile.getName after renaming: " + testFile.getName());
-        System.out.println("is exists test_1.txt: " + new File(testFile_1).exists());
-        System.out.println("is exists test_2.txt: " + new File(testFile_2).exists());
-        System.out.println("testFile.delete: " + testFile.delete());
-        System.out.println("is exists test_1.txt: " + new File(testFile_1).exists());
-        System.out.println("is exists test_2.txt: " + new File(testFile_2).exists());
-        System.out.println("testFile.delete: " + new File(testFile_2).delete());
-        System.out.println("is exists test_1.txt: " + new File(testFile_1).exists());
-        System.out.println("is exists test_2.txt: " + new File(testFile_2).exists());
+String testFile_2 = "/home/aleksei_khitev/test_2.txt";
+File testFile = new File(testFile_1);
+out.println("testFile.exists before creation: " + testFile.exists());
+out.println("testFile.createNewFile: " + testFile.createNewFile());
+out.println("testFile.exists after creation: " + testFile.exists());
+out.println("testFile.renameTo: " + testFile.renameTo(new File(testFile_2)));
+out.println("testFile.getName after renaming: " + testFile.getName());
+out.println("is exists test_1.txt: " + new File(testFile_1).exists());
+out.println("is exists test_2.txt: " + new File(testFile_2).exists());
+out.println("testFile.delete: " + testFile.delete());
+out.println("is exists test_1.txt: " + new File(testFile_1).exists());
+out.println("is exists test_2.txt: " + new File(testFile_2).exists());
+out.println("testFile.delete: " + new File(testFile_2).delete());
+out.println("is exists test_1.txt: " + new File(testFile_1).exists());
+out.println("is exists test_2.txt: " + new File(testFile_2).exists());
 ```
 Вывод:
 ```
@@ -105,26 +107,28 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 733
 
 ## Создание каталогов и пути, удаление каталогов с содержиым и без с помощью File
 ```java
+import static java.lang.System.out;
+// ...
 File testDir = new File("/home/aleksei_khitev/test_dir");
-        System.out.println("testFile.exists before creation: " + testDir.exists());
-        System.out.println("testFile.mkdir: " + testDir.mkdir());
-        System.out.println("testFile.exists after creation: " + testDir.exists());
-        System.out.println("testDir.isDirectory: " + testDir.isDirectory());
-        System.out.println(testDir.delete());
-        System.out.println("testFile.exists after remove: " + testDir.exists());
-        File testSubDir = new File("/home/aleksei_khitev/test_dir/sub_dir");
-        System.out.println("testSubDir.exists before creation: " + testSubDir.exists());
-        System.out.println("testSubDir.mkDirS: " + testSubDir.mkdirs());
-        System.out.println("testSubDir.exists before creation: " + testSubDir.exists());
-        System.out.println("testSubDir.getAbsolutePath: " + testSubDir.getAbsolutePath());
-        System.out.println("testFile.exists after mkdirs and before deletion: " + testDir.exists());
-        System.out.println("testDir.delete with subdir inside: " + testDir.delete());
-        System.out.println("testFile.exists after deletion: " + testDir.exists());
-        System.out.println("testSubDir.exists after parent deletion: " + testSubDir.exists());
-        System.out.println("testSubDir.delete: " + testSubDir.delete());
-        System.out.println("testDir.delete without anything inside: " + testDir.delete());
-        System.out.println("testFile.exists after deletion: " + testDir.exists());
-        System.out.println("testSubDir.exists after parent deletion: " + testSubDir.exists());
+out.println("testFile.exists before creation: " + testDir.exists());
+out.println("testFile.mkdir: " + testDir.mkdir());
+out.println("testFile.exists after creation: " + testDir.exists());
+out.println("testDir.isDirectory: " + testDir.isDirectory());
+out.println(testDir.delete());
+out.println("testFile.exists after remove: " + testDir.exists());
+File testSubDir = new File("/home/aleksei_khitev/test_dir/sub_dir");
+out.println("testSubDir.exists before creation: " + testSubDir.exists());
+out.println("testSubDir.mkDirS: " + testSubDir.mkdirs());
+out.println("testSubDir.exists before creation: " + testSubDir.exists());
+out.println("testSubDir.getAbsolutePath: " + testSubDir.getAbsolutePath());
+out.println("testFile.exists after mkdirs and before deletion: " + testDir.exists());
+out.println("testDir.delete with subdir inside: " + testDir.delete());
+out.println("testFile.exists after deletion: " + testDir.exists());
+out.println("testSubDir.exists after parent deletion: " + testSubDir.exists());
+out.println("testSubDir.delete: " + testSubDir.delete());
+out.println("testDir.delete without anything inside: " + testDir.delete());
+out.println("testFile.exists after deletion: " + testDir.exists());
+out.println("testSubDir.exists after parent deletion: " + testSubDir.exists());
 ```
 Вывод:
 ```
