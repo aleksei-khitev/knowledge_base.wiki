@@ -15,4 +15,29 @@
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 724_
 
+## Фильтрация каталогов в File.list() с помощью FilenameFilter
+Для фильтрации списка файлов нужно реализовать `FilenameFilter` и добавить его, как аргумент в метод `list()`
+```java
+public class FileListWithFilenameFilter {
+    public static void main(String[] args) {
+        File homeDir = new File("/home/aleksei_khitev");
+        String[] filteredNames = homeDir.list(new OnlyLogsFilenameFilter());
+        System.out.println(Arrays.toString(filteredNames));
+    }
+
+    private static class OnlyLogsFilenameFilter implements FilenameFilter {
+
+        @Override
+        public boolean accept(File dir, String name) {
+            return name.endsWith(".log");
+        }
+    }
+}
+```
+Вывод:
+```
+[steam-32470.log, steam-220240.log, steam-298110.log]
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 724_
+
 [Назад к Java 6](CoreJava)
