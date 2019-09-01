@@ -64,10 +64,91 @@ $ tail /home/aleksei_khitev/test.txt
 
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 732-733_
 
-## Создание файла, каталога, переименование, удаление с помощью File
+## Создание файла, переименование, удаление с помощью File
 ```java
-
+String testFile_1 = "/home/aleksei_khitev/test_1.txt";
+        String testFile_2 = "/home/aleksei_khitev/test_2.txt";
+        File testFile = new File(testFile_1);
+        System.out.println("testFile.exists before creation: " + testFile.exists());
+        System.out.println("testFile.createNewFile: " + testFile.createNewFile());
+        System.out.println("testFile.exists after creation: " + testFile.exists());
+        System.out.println("testFile.renameTo: " + testFile.renameTo(new File(testFile_2)));
+        System.out.println("testFile.getName after renaming: " + testFile.getName());
+        System.out.println("is exists test_1.txt: " + new File(testFile_1).exists());
+        System.out.println("is exists test_2.txt: " + new File(testFile_2).exists());
+        System.out.println("testFile.delete: " + testFile.delete());
+        System.out.println("is exists test_1.txt: " + new File(testFile_1).exists());
+        System.out.println("is exists test_2.txt: " + new File(testFile_2).exists());
+        System.out.println("testFile.delete: " + new File(testFile_2).delete());
+        System.out.println("is exists test_1.txt: " + new File(testFile_1).exists());
+        System.out.println("is exists test_2.txt: " + new File(testFile_2).exists());
 ```
+Вывод:
+```
+testFile.exists before creation: false
+testFile.createNewFile: true
+testFile.exists after creation: true
+testFile.renameTo: true
+testFile.getName after renaming: test_1.txt
+is exists test_1.txt: false
+is exists test_2.txt: true
+testFile.delete: false
+is exists test_1.txt: false
+is exists test_2.txt: true
+testFile.delete: true
+is exists test_1.txt: false
+is exists test_2.txt: false
+```
+*Важно:* после переименование, у старого `File` остался внутри путь к файлу до переименования.<br/>
+Операции к нему будут давать результат, как у несуществующего файла.<br/>
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 733_
+
+## Создание каталогов и пути, удаление каталогов с содержиым и без с помощью File
+```java
+File testDir = new File("/home/aleksei_khitev/test_dir");
+        System.out.println("testFile.exists before creation: " + testDir.exists());
+        System.out.println("testFile.mkdir: " + testDir.mkdir());
+        System.out.println("testFile.exists after creation: " + testDir.exists());
+        System.out.println("testDir.isDirectory: " + testDir.isDirectory());
+        System.out.println(testDir.delete());
+        System.out.println("testFile.exists after remove: " + testDir.exists());
+        File testSubDir = new File("/home/aleksei_khitev/test_dir/sub_dir");
+        System.out.println("testSubDir.exists before creation: " + testSubDir.exists());
+        System.out.println("testSubDir.mkDirS: " + testSubDir.mkdirs());
+        System.out.println("testSubDir.exists before creation: " + testSubDir.exists());
+        System.out.println("testSubDir.getAbsolutePath: " + testSubDir.getAbsolutePath());
+        System.out.println("testFile.exists after mkdirs and before deletion: " + testDir.exists());
+        System.out.println("testDir.delete with subdir inside: " + testDir.delete());
+        System.out.println("testFile.exists after deletion: " + testDir.exists());
+        System.out.println("testSubDir.exists after parent deletion: " + testSubDir.exists());
+        System.out.println("testSubDir.delete: " + testSubDir.delete());
+        System.out.println("testDir.delete without anything inside: " + testDir.delete());
+        System.out.println("testFile.exists after deletion: " + testDir.exists());
+        System.out.println("testSubDir.exists after parent deletion: " + testSubDir.exists());
+```
+Вывод:
+```
+testFile.exists before creation: true
+testFile.mkdir: false
+testFile.exists after creation: true
+testDir.isDirectory: true
+false
+testFile.exists after remove: true
+testSubDir.exists before creation: true
+testSubDir.mkDirS: false
+testSubDir.exists before creation: true
+testSubDir.getAbsolutePath: /home/aleksei_khitev/test_dir/sub_dir
+testFile.exists after mkdirs and before deletion: true
+testDir.delete with subdir inside: false
+testFile.exists after deletion: true
+testSubDir.exists after parent deletion: true
+testSubDir.delete: true
+testDir.delete without anything inside: true
+testFile.exists after deletion: false
+testSubDir.exists after parent deletion: false
+```
+Метод `mkdirs` создает и родительский каталог, если надо, и подкаталог<br/>
+Если в каталоге что то есть, то его удаление не произойдет (и вернет `false`)<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 733_
 
 [Назад к Java 6](CoreJava)
