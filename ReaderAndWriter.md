@@ -11,35 +11,4 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 740
 К примеру, `InputStreamReader` конвертирует `InputStream` в `Reader`, а `OutputStreamWriter` трансформирует `OutputStream` во`Writer`
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 740_
 
-## Соотвествие InputStream/OutputStream и Reader/Writer
-| Поток | Reader/Writer |
-| --- | --- |
-| `InputStream` | `Reader`<br/>Адаптер: `InputStreamReader` |
-| `OutputStream` | `Writer`<br/>Адаптер: `OutputStreamWriter` |
-| `FileInputStream` | `FileReader` |
-| `FileOutputStream` | `FileWriter` |
-| `StringBufferInputStream`<br/>_deprecated_ | `StringReader` |
-| - | `StringWriter` |
-| `ByteArrayInputStream` | `CharArrayReader` |
-| `ByteArrayOutputStream` | `CharArrayWriter` |
-| `PipedInputStream` | `PipedReader` |
-| `PipedOutputStream` | `PipedWriter` |
-
-_Эккель Б. Философия Java. 4-е полное изд. Стр. 740-741_
-
-## Соотвествие FilterInputStream/FilterOutputStream и Reader/Writer
-| Поток | Reader/Writer |
-| --- | --- |
-| `FilterInputStream` | `FilterReader` |
-| `FilterOutputStream` | `FilterWriter` |
-| `BufferedInputStream` | `BufferedReader`<br/>Также есть метод для чтения строк `readLine()` |
-| `BufferedOutputStream` | `BufferedWriter` |
-| `DataInputStream` | Использовать `DataInputStream`<br/> |
-| `PrintStream` | `PrintWriter` |
-| `LineNumberInputStream` | `LineNumberReader` |
-| `StreamTokenizer` | `StreamTokenizer` (конструктор с `Reader`) |
-| `PushBackInputStream` | `PushBackReader` |
-
-_Эккель Б. Философия Java. 4-е полное изд. Стр. 741_
-
 [Назад к Вводу/Выводу](IO)
