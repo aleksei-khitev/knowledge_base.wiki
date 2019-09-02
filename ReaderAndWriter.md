@@ -36,9 +36,9 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 740
 | `BufferedOutputStream` | `BufferedWriter` |
 | `DataInputStream` | Использовать `DataInputStream`<br/> |
 | `PrintStream` | `PrintWriter` |
-| | |
-| | |
-| | |
+| `LineNumberInputStream` | `LineNumberReader` |
+| `StreamTokenizer` | `StreamTokenizer` (конструктор с `Reader`) |
+| `PushBackInputStream` | `PushBackReader` |
 
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 741_
 
