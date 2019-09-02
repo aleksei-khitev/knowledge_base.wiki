@@ -27,4 +27,19 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 740
 
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 740-741_
 
+## Соотвествие FilterInputStream/FilterOutputStream и Reader/Writer
+| Поток | Reader/Writer |
+| --- | --- |
+| `FilterInputStream` | `FilterReader` |
+| `FilterOutputStream` | `FilterWriter` |
+| `BufferedInputStream` | `BufferedReader`<br/>Также есть метод для чтения строк `readLine()` |
+| `BufferedOutputStream` | `BufferedWriter` |
+| `DataInputStream` | Использовать `DataInputStream`<br/> |
+| `PrintStream` | `PrintWriter` |
+| | |
+| | |
+| | |
+
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 741_
+
 [Назад к Вводу/Выводу](IO)
