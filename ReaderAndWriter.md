@@ -72,4 +72,17 @@ from printwriter
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 746_
 
+## Сокращенная запись PrintWriter для вывода в файл через новый конструктор
+```java
+try (PrintWriter printWriter = new PrintWriter("/home/aleksei_khitev/test_4.txt")) {
+    printWriter.println("test string\nfrom short printwriter");
+} catch (IOException e) {}
+```
+Содержимое тестового файла
+```
+test string
+from short printwriter
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 747_
+
 [Назад к Вводу/Выводу](IO)
