@@ -57,4 +57,14 @@ while ((currentSybmol = stringReader.read()) != -1) {
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 745_
 
+## Запись в файл с помощью PrintWriter через  BufferedWriter и FileWriter
+```java
+
+```
+Вывод
+```
+
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 746_
+
 [Назад к Вводу/Выводу](IO)
