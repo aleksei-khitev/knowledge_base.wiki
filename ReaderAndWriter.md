@@ -59,11 +59,16 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 745
 
 ## Запись в файл с помощью PrintWriter через  BufferedWriter и FileWriter
 ```java
-
+try (FileWriter fileWriter = new FileWriter("/home/aleksei_khitev/test_3.txt");
+     BufferedWriter bufferedWriter = new BufferedWriter(fileWriter);
+     PrintWriter printWriter = new PrintWriter(bufferedWriter)) {
+    printWriter.println("test string\nfrom printwriter");
+} catch (IOException e) {}
 ```
-Вывод
+Содержиое тестового файла
 ```
-
+test string
+from printwriter
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 746_
 
