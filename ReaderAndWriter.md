@@ -32,6 +32,11 @@ try (FileReader fileReader = new FileReader(filePath);
 }
 System.out.println(result);
 ```
+Вывод
+```
+1234
+567890
+```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 740_
 
 [Назад к Вводу/Выводу](IO)
