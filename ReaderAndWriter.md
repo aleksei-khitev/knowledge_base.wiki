@@ -37,6 +37,24 @@ System.out.println(result);
 1234
 567890
 ```
-_Эккель Б. Философия Java. 4-е полное изд. Стр. 740_
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 744_
+
+## StringReader
+`StringReader` получает на вход строку.<br/>
+*Внимание*: Метод `read()` возвращает `int`. Его нужно не забыть преобразовать в `char`
+```java
+String inputString = "12345\n67890";
+StringReader stringReader = new StringReader(inputString);
+int currentSybmol;
+while ((currentSybmol = stringReader.read()) != -1) {
+    System.out.print((char) currentSybmol);
+}
+```
+Вывод
+```
+12345
+67890
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 745_
 
 [Назад к Вводу/Выводу](IO)
