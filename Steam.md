@@ -67,7 +67,19 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 737
 
 ## Проверка завершения потока у DataInputStream
 ```java
-
+String testString = "123456789";
+byte[] testBytes = testString.getBytes();
+try (ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(testBytes);
+     BufferedInputStream bufferedInputStream = new BufferedInputStream(byteArrayInputStream);
+     DataInputStream dataInputStream = new DataInputStream(bufferedInputStream)) {
+    while (dataInputStream.available() != 0) {
+        System.out.print((char) dataInputStream.readByte());
+    }
+} catch (IOException e) {}
+```
+Вывод
+```
+123456789
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 746_
 
