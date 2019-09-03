@@ -11,4 +11,27 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 740
 К примеру, `InputStreamReader` конвертирует `InputStream` в `Reader`, а `OutputStreamWriter` трансформирует `OutputStream` во`Writer`
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 740_
 
+## Буферизованное чтение из файла
+Чтобы открыть файл для посимвольного чения используется `FileInputReader`<br/>
+Чтобы ускорить процесс чтения помогает буферизация ввода, для чего полученная ссылка передается конструктору класса `BufferedReader`<br/>
+Если метод `readLine()` возвращает `null`, значит достигнут конец файла
+```java
+String filePath = prepareFileNameFromResources();
+String result = null;
+try (FileReader fileReader = new FileReader(filePath);
+     BufferedReader bufferedReader = new BufferedReader(fileReader)) {
+    StringBuilder stringBuilder = new StringBuilder();
+    String currentLine;
+    while ((currentLine = bufferedReader.readLine()) != null) {
+        stringBuilder.append(currentLine);
+        stringBuilder.append("\n");
+    }
+    result = stringBuilder.toString();
+} catch (IOException e) {
+    e.printStackTrace();
+}
+System.out.println(result);
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 740_
+
 [Назад к Вводу/Выводу](IO)
