@@ -7,6 +7,57 @@
 Больша часть функциональности `RandomAccessFile` также реализуется _отображаемыми в памяти файлами_ (_memory-mapped files_) из _nio_<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 734_
 
+## Запись, чтение и перемещение по файлу с RandomAccessFile
+Чтобы переместиться по файлу, можно использовать метод `seek(...)`. Перемещение не по строкам, а посимвольно.
+```java
+private static final String FILE_NAME = "/home/aleksei_khitev/test_5.txt";
+
+public static void main(String[] args) throws IOException {
+    fillFile();
+    readFile();
+    appendWithSeek();
+    readFile();
+}
+
+private static void fillFile() throws IOException {
+    String accessMode = "rw";
+    RandomAccessFile randomAccessFile = new RandomAccessFile(FILE_NAME, accessMode);
+    randomAccessFile.writeInt(1234);
+    randomAccessFile.writeDouble(1.45);
+    randomAccessFile.writeChar('d');
+    randomAccessFile.writeUTF("Тестовая строка");
+    randomAccessFile.close();
+}
+
+private static void readFile() throws IOException {
+    String accessMode = "r";
+    RandomAccessFile randomAccessFile = new RandomAccessFile(FILE_NAME, accessMode);
+    System.out.println(randomAccessFile.readInt());
+    System.out.println(randomAccessFile.readDouble());
+    System.out.println(randomAccessFile.readChar());
+    System.out.println(randomAccessFile.readUTF());
+    randomAccessFile.close();
+}
+
+private static void appendWithSeek() throws IOException {
+    String accessMode = "rw";
+    RandomAccessFile randomAccessFile = new RandomAccessFile(FILE_NAME, accessMode);
+    randomAccessFile.seek(3);
+    randomAccessFile.writeByte(1);
+    randomAccessFile.close();
+}
+```
+Вывод
+```
+1234
+1.45
+d
+Тестовая строка
+1025
+1.45
+d
+Тестовая строка
+```
 ### При чтении файла, созданного в Pluma, а не через RandomAccessFile вывод получился такой
 ```
 825373492
@@ -21,5 +72,6 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 734
 d
 Фыва
 ```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 749-751_
 
 [Назад к Вводу/Выводу](IO)
