@@ -92,7 +92,38 @@ from printwriter
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 756-757_
 
 ## Выполнение внешних процессов (команд) с вводом выводом
-Часто возникает необходимость выполнения других программ ОС с управлением вводом и выводом таких программ.<br/>
+Часто возникает необходимость выполнения других программ ОС с управлением вводом и выводом таких программ.
+```java
+String command = "ls /";
+String[] splittedCommandAndArguments = command.split(" ");
+ProcessBuilder processBuilder = new ProcessBuilder(splittedCommandAndArguments);
+Process process = processBuilder.start();
+
+InputStreamReader resultInputStreamReader = new InputStreamReader(process.getInputStream());
+BufferedReader resultBufferedReader = new BufferedReader(resultInputStreamReader);
+
+InputStreamReader errorInputStreamReader = new InputStreamReader(process.getInputStream());
+BufferedReader errorBufferedReader = new BufferedReader(errorInputStreamReader);
+
+String currentLine;
+while ((currentLine = resultBufferedReader.readLine()) != null) {
+    System.out.println(currentLine);
+}
+while ((currentLine = errorBufferedReader.readLine()) != null) {
+    System.err.println(currentLine);
+}
+```
+Вывод:
+```
+bin
+boot
+cdrom
+dev
+development
+etc
+home
+...
+```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 757-758_
 
 [Назад к Java 6](CoreJava)
