@@ -47,4 +47,48 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 741
 Если попробовать прочитать файл без нее, можно увидеть,насколько ее отсутствие скажется на производительности - скорость чтения уменьшится в несколько раз.<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 746_
 
+## Перенаправление стандартного ввода/вывода
+К примеру, при слишком большом выводе можно перенаправить `System.out` в файл и потом снова вернуть на консоль, если нужно. Это полезно при сликом многих сообщениях, которые быстро друг друга затирают.
+```java
+System.out.println("Начало");
+PrintStream console = System.out;
+System.out.println("Создаем PrintStream console, чтоб не потерять и вернутся к консоли");
+System.out.println("Переключение на чтение файла и запись в файл");
+try (FileOutputStream fileOutputStream = new FileOutputStream("/home/aleksei_khitev/test_6.txt");
+     BufferedOutputStream bufferedOutputStream = new BufferedOutputStream(fileOutputStream);
+     PrintStream printStream = new PrintStream(bufferedOutputStream);
+     FileInputStream fileInputStream = new FileInputStream("/home/aleksei_khitev/test_3.txt");
+     BufferedInputStream bufferedInputStream = new BufferedInputStream(fileInputStream)) {
+    System.setOut(printStream);
+    System.setErr(printStream);
+    System.setIn(bufferedInputStream);
+    BufferedReader bufferedReader = new BufferedReader(
+            new InputStreamReader(System.in));
+    System.out.println("Начало записи в файл");
+    String currentLineInFile;
+    while ((currentLineInFile = bufferedReader.readLine()) != null) {
+        System.out.println(currentLineInFile);
+    }
+    System.out.println("Конец записи в файл");
+} catch (IOException e) {}
+System.setOut(console);
+System.setErr(console);
+System.out.println("Вернулись в консоль");
+```
+Вывод консоли
+```
+Начало
+Создаем PrintStream console, чтоб не потерять и вернутся к консоли
+Переключение на чтение файла и запись в файл
+Вернулись в консоль
+```
+Содержимое файла
+```
+Начало записи в файл
+test string
+from printwriter
+Конец записи в файл
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 756-757_
+
 [Назад к Java 6](CoreJava)
