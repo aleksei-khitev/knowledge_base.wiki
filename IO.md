@@ -3,6 +3,7 @@
 * [Stream](Steam)
 * [Reader / Writer](ReaderAndWriter)
 * [RandomAccessFile](RandomAccessFile)
+* [NIO: Каналы и буфферы](nioChannelsAndBuffers)
 
 ## Разделение у Stream и Reader/Writer
 Ввод и вывод в Java разделены на 2 части - одни осуществляют ввод, а другие - вывод.<br/>
