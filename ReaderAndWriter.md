@@ -87,8 +87,24 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 747
 
 ## Чтение стандартного потока ввода
 ```java
-
+try (InputStreamReader inputStreamReader = new InputStreamReader(System.in);
+     BufferedReader bufferedReader = new BufferedReader(inputStreamReader)) {
+    String currentLine;
+    while ((currentLine = bufferedReader.readLine()) != null && currentLine.length() != 0) {
+        System.out.println(currentLine);
+    }
+} catch (IOException e) {}
 ```
+Вывод
+```
+sss
+
+> Task :ReadSystemIn.main()
+sss
+aaa
+aaa
+```
+Для чтения строки целиком, используется буфферизация (`BufferedReader`)<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 755_
 
 [Назад к Вводу/Выводу](IO)
