@@ -101,7 +101,17 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 760
 ## Соединение каналов. К примеру, для копирования файлов
 Методы `transferTo(...)` и `transferFrom(...)` позволяют напрямую присоединить каналы.
 ```java
-
+        String fromFile = "/home/aleksei_khitev/test_3.txt";
+        String toFile = "/home/aleksei_khitev/test_8.txt";
+        try (FileInputStream fileInputStream = new FileInputStream(fromFile);
+             FileOutputStream fileOutputStream = new FileOutputStream(toFile);
+             FileChannel inputChannel = fileInputStream.getChannel();
+             FileChannel outputChannel = fileOutputStream.getChannel()) {
+            inputChannel.transferTo(0, inputChannel.size(), outputChannel);
+            // Эквивалентно: outputChannel.transferFrom(inputChannel, 0, inputChannel.size()); 
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 762
 
