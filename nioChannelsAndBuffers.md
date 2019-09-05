@@ -120,7 +120,46 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 762
 Это можно сделать при помощи класса `java.nio.charset.Charset`, который предоставляет инструменты для преобразования многих различных типов в наборы символов.<br/>
 Доступные кодировки у `Charset` можно увидеть, вызвав метод `availableCharsets()`<br/>
 Получить `Charset` с конкретной кодировкой можно при помощи `Charset.forName(...)`<br/>
-Кодироване и декодироване производится методами `encode()` и `decode()`<br/>
+Кодироване и декодироване производится методами `encode()` и `decode()`. `decode()` возвращает `CharBuffer`
+```java
+    public static void main(String[] args) {
+        String fromFile = "/home/aleksei_khitev/test_3.txt";
+        try (FileInputStream fileInputStream = new FileInputStream(fromFile);
+             FileChannel inputChannel = fileInputStream.getChannel()) {
+            ByteBuffer buffer = ByteBuffer.allocate(1024);
+            inputChannel.read(buffer);
+            printCharBufferWithoutCharset(buffer);
+            printCharBufferWithCharset(buffer);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private static void printCharBufferWithoutCharset(ByteBuffer buffer) {
+        buffer.flip();
+        System.out.println("Просто чтение buffer.asCharBuffer()\n--------");
+        System.out.print(buffer.asCharBuffer());
+        System.out.println();
+    }
+
+    private static void printCharBufferWithCharset(ByteBuffer buffer) {
+        Charset charset = StandardCharsets.UTF_8;
+        buffer.rewind(); // Вернуться к началу
+        CharBuffer charBuffer = charset.decode(buffer);
+        System.out.println("Чтение CharBuffer, полученного через charset.decode()\n--------");
+        System.out.println(charBuffer);
+    }
+```
+Вывод:
+```
+Просто чтение buffer.asCharBuffer()
+--------
+瑥獴⁳瑲楮朊晲潭⁰物湴睲楴敲
+Чтение CharBuffer, полученного через charset.decode()
+--------
+test string
+from printwriter
+```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 763-764_
 
 [Назад к Вводу/Выводу](IO)
