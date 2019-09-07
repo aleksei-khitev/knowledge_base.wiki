@@ -13,4 +13,25 @@
 
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 780_
 
+## Архивирование в GZip
+```java
+try (FileOutputStream fileOutputStream = new FileOutputStream("/home/aleksei_khitev/test_arch.gz");
+     GZIPOutputStream gzipOutputStream = new GZIPOutputStream(fileOutputStream);
+     BufferedOutputStream bufferedOutputStream = new BufferedOutputStream(gzipOutputStream)) {
+    bufferedOutputStream.write("Test\nlines".getBytes());
+} catch (IOException e) {
+    e.printStackTrace();
+}
+```
+Результат:
+```sh
+$ ls | grep "test_a"
+test_arch.g
+$ gzip -d test_arch.gz
+$ tail test_arch 
+Test
+line
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 781_
+
 [Назад к Stream](Steam)
