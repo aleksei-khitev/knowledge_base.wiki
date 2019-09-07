@@ -14,6 +14,7 @@
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 780_
 
 ## Архивирование в GZip
+Интерфейс сжатия в формате GZIP является наиболее простым и идеально подходит для ситуаций с одним потоком данных, который необходимо уплотнить.
 ```java
 try (FileOutputStream fileOutputStream = new FileOutputStream("/home/aleksei_khitev/test_arch.gz");
      GZIPOutputStream gzipOutputStream = new GZIPOutputStream(fileOutputStream);
