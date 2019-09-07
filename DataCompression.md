@@ -16,15 +16,42 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 780
 ## Архивирование в GZip
 Интерфейс сжатия в формате GZIP является наиболее простым и идеально подходит для ситуаций с одним потоком данных, который необходимо уплотнить.
 ```java
-try (FileOutputStream fileOutputStream = new FileOutputStream("/home/aleksei_khitev/test_arch.gz");
-     GZIPOutputStream gzipOutputStream = new GZIPOutputStream(fileOutputStream);
-     BufferedOutputStream bufferedOutputStream = new BufferedOutputStream(gzipOutputStream)) {
-    bufferedOutputStream.write("Test\nlines".getBytes());
-} catch (IOException e) {
-    e.printStackTrace();
+public static void main(String[] args) {
+    String archiveName = "/home/aleksei_khitev/test_arch.gz";
+    archive(archiveName);
+    extract(archiveName);
+}
+
+private static void archive(String archiveName) {
+    try (FileOutputStream fileOutputStream = new FileOutputStream(archiveName);
+         GZIPOutputStream gzipOutputStream = new GZIPOutputStream(fileOutputStream);
+         BufferedOutputStream bufferedOutputStream = new BufferedOutputStream(gzipOutputStream)) {
+        bufferedOutputStream.write("Test\nlines".getBytes());
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+}
+
+private static void extract(String archiveName) {
+    try (FileInputStream fileInputStream = new FileInputStream(archiveName);
+         GZIPInputStream gzipInputStream = new GZIPInputStream(fileInputStream);
+         InputStreamReader inputStreamReader = new InputStreamReader(gzipInputStream);
+         BufferedReader bufferedReader = new BufferedReader(inputStreamReader)) {
+        String currentLine;
+        while ((currentLine = bufferedReader.readLine()) != null) {
+            System.out.println(currentLine);
+        }
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
 }
 ```
-Результат:
+Вывод
+```
+Test
+lines
+```
+Результат в домашнем каталоге:
 ```sh
 $ ls | grep "test_a"
 test_arch.g
