@@ -1,6 +1,6 @@
 # Ввод/Вывод
 * [File: операции с файлами, каталогами и применение FilenameFilter](FileAndFilenameFilter)
-* [Stream](Steam)
+* [Stream (ключая архивацию и сериализацию)](Steam)
 * [Reader / Writer](ReaderAndWriter)
 * [RandomAccessFile](RandomAccessFile)
 * [NIO: Каналы и буфферы](nioChannelsAndBuffers)
