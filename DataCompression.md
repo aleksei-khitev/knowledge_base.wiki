@@ -118,7 +118,17 @@ text for test 2
 ```
 Результат в домашнем каталоге:
 ```sh
-
+$ ls | grep "test_arch2"
+test_arch2.zip
+$ unzip test_arch2.zip 
+Archive:  test_arch2.zip
+Test Archive
+  inflating: test_1.txt              
+  inflating: test_2.txt  
+$ tail test_1.txt 
+text for test 1
+$ tail test_2.txt 
+text for test 2
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 782-783_
 
