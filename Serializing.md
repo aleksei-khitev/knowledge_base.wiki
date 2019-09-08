@@ -257,4 +257,22 @@ DeSerialized object: SomeClass{link to docs,docs.oracle.com/javase/tutoria,null}
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 795_
 
+## Переопределение сериализации по умолчанию для Serializable
+Если нет возможности использовать `Eternalizable`, то есть другой подход к управлению процессом сериализации и восстановления.<br/>
+В класс, реализующий `Serializable` можно **добавить** (а не переопределить или реализовать) методы `writeObject()` и `readObject()`. Онибудут автоматически вызваны при сериализации и восстановлении объекта.<br/>
+Они должны иметь только такую сигнатуру
+```java
+private void writeObject(ObjectOutputStream stream) throws IOException
+private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException
+```
+При этом, чтобы внутри `readObject()` и `writeObject()` вызвать чтение и запись по умолчанию, можно воспользоваться методами `defaultReadObject()` и `defaultWriteObject()` у `Object[Input, Output]Stream` соотвественно.<br/>
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 796-797_
+
+## Class, Serializable и сохранение статических данных
+`Class` реализует `Serializable`,  поэтому для сохранения статических данных достаточно сохранить объект `Class`
+```java
+
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 801_
+
 [Назад к Stream](Steam)
