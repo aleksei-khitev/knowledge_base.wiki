@@ -16,8 +16,8 @@ public static void main(String[] args) {
 
 private static void serialize(String fileName) {
     SomeClass someClass = new SomeClass();
-    someClass.setSomeKey("link to docs");
-    someClass.setSomeValue("docs.oracle.com/javase/tutoria");
+    someClass.someKey = "link to docs";
+    someClass.someValue = "docs.oracle.com/javase/tutoria";
     System.out.println("Object for seraliation: " + someClass);
     try (FileOutputStream fileOutputStream = new FileOutputStream(fileName);
          ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream)) {
@@ -40,8 +40,8 @@ public static class SomeClass implements Serializable {
     private String someKey;
     private String someValue;
 
-    // get/set-ры
-    // toString сформатом "SomeClass{" + someKey + "," + someValue + '}'
+    @Override
+    public String toString() { return "SomeClass{" + someKey + "," + someValue + '}'; }
 }
 ```
 Вывод:
@@ -55,6 +55,7 @@ $ ls -l | grep "test.o"
 -rw-rw-r--  1 aleksei_khitev aleksei_khitev       193 сен  8 08:17 test.out
 
 ```
+Отсутствие get/set-ров не смутило механизм сериализации.<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 787_
 
 ## Почему используются Stream'ы
