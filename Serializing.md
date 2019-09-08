@@ -49,13 +49,13 @@ public static class SomeClass implements Serializable {
 Object for seraliation: SomeClass{link to docs,docs.oracle.com/javase/tutoria}
 DeSerialized object: SomeClass{link to docs,docs.oracle.com/javase/tutoria}
 ```
+Отсутствие get/set-ров не смутило механизм сериализации.<br/>
 В папке
 ```sh
 $ ls -l | grep "test.o"
 -rw-rw-r--  1 aleksei_khitev aleksei_khitev       193 сен  8 08:17 test.out
 
 ```
-Отсутствие get/set-ров не смутило механизм сериализации.<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 787_
 
 ## Почему используются Stream'ы
