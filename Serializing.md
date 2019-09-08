@@ -40,6 +40,8 @@ public static class SomeClass implements Serializable {
     private String someKey;
     private String someValue;
 
+    public SomeClass() { System.out.println("Constuctor was invoked"); }
+
     public String getSomeKey() { return someKey; }
     public void setSomeKey(String someKey) { this.someKey = someKey; }
     public String getSomeValue() { return someValue; }
@@ -53,6 +55,7 @@ public static class SomeClass implements Serializable {
 ```
 Вывод:
 ```
+Constuctor was invoked
 Object for seraliation: SomeClass{link to docs,docs.oracle.com/javase/tutoria}
 DeSerialized object: SomeClass{link to docs,docs.oracle.com/javase/tutoria}
 ```
