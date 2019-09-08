@@ -40,8 +40,6 @@ public static class SomeClass implements Serializable {
     private String someKey;
     private String someValue;
 
-    public SomeClass() { System.out.println("Constuctor was invoked"); }
-
     public String getSomeKey() { return someKey; }
     public void setSomeKey(String someKey) { this.someKey = someKey; }
     public String getSomeValue() { return someValue; }
@@ -55,7 +53,6 @@ public static class SomeClass implements Serializable {
 ```
 Вывод:
 ```
-Constuctor was invoked
 Object for seraliation: SomeClass{link to docs,docs.oracle.com/javase/tutoria}
 DeSerialized object: SomeClass{link to docs,docs.oracle.com/javase/tutoria}
 ```
@@ -71,12 +68,75 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 787
 Процесс сериализации объектов осуществляется на уровне байтов, поэтому используются иерархии `IputStream` и `OutputStream`.<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 787_
 
-## Условия для десериализации объекта по умолчанию
+## Чьи конструкторы вызываются: объекта и родителя; условия для десериализации объекта по умолчанию
+В процессе восстановления объекта, реализующего интерфейс `Serializable` никакие конструкторы (даже конструктор по умполчанию) не вызываются. Объект восстанавливается полностью из данных, считанных из входного потока `InputStream`<br/>
+Однако, конструктор по умолчанию должен быть доступен у его родителя.
+
 * Классы, реализующие интерфейс `Serializable`, обязаны иметь конструктор по умолчанию без аргументов. Этот конструктор _будет вызван_, когда объект восстанавливается из файла с расширением _SER_.
 * Если `Serializable` уже был реализован в суперклассе, то его реализация в подклассе не требуется. То есть способность к сериализации наследуется
 * По умолчанию сериализуются только не статические и не `transient` поля.
 
-Поля сериализуемых классов целиком и полностью восстанавливаются из потока, но предполагается и случай, когда подтипы несериализуемых классов должны сериализоваться. Это возможно только при наличии раширяющего несериализуемый класс конструктора без аргументов. Во времядесериализации поля несериализуемого класса будут инициализированы через объевленный открытым (`public`) или защищенным (`protected`)  конструктор без аргументов. Этот конструктор должен быть доступен из сериализуемого подкласса. В противном случае будет получено исключение (подронее можно прочитать в [Bean Persistence документации Oracle](https://docs.oracle.com/javase/tutorial/javabeans/advanced/persistence.html))<br/>
+Поля сериализуемых классов целиком и полностью восстанавливаются из потока, но предполагается и случай, когда подтипы несериализуемых классов должны сериализоваться. Это возможно только при наличии раширяющего несериализуемый класс конструктора без аргументов. Во времядесериализации поля несериализуемого класса будут инициализированы через объевленный открытым (`public`) или защищенным (`protected`)  конструктор без аргументов. Этот конструктор должен быть доступен из сериализуемого подкласса. В противном случае будет получено исключение (подронее можно прочитать в [Bean Persistence документации Oracle](https://docs.oracle.com/javase/tutorial/javabeans/advanced/persistence.html))
+```java
+public static void main(String[] args) {
+    String fileName = "/home/aleksei_khitev/test3.out";
+    serialize(fileName);
+    deSerialize(fileName);
+}
+
+private static void serialize(String fileName) {
+    SomeClass someClass = new SomeClass();
+    someClass.setSomeKey("link to docs");
+    someClass.setSomeValue("docs.oracle.com/javase/tutoria");
+    System.out.println("Object for seraliation: " + someClass);
+    try (FileOutputStream fileOutputStream = new FileOutputStream(fileName);
+         ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream)) {
+        objectOutputStream.writeObject(someClass);
+    } catch (IOException e) { e.printStackTrace(); }
+}
+
+private static void deSerialize(String fileName) {
+    try (FileInputStream fileInputStream = new FileInputStream(fileName);
+         ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream)) {
+        Object deSerializedObject = objectInputStream.readObject();
+        if (deSerializedObject instanceof SomeClass) {
+            SomeClass someClass = (SomeClass) deSerializedObject;
+            System.out.println("DeSerialized object: " + someClass);
+        }
+    } catch (IOException | ClassNotFoundException e) { e.printStackTrace(); }
+}
+
+public static class SomeClass extends SomeSuperClass implements Serializable {
+    private String someKey;
+    private String someValue;
+
+    public SomeClass() { System.out.println("Constructor ofSomeClass was invoked"); }
+
+    public String getSomeKey() { return someKey; }
+    public void setSomeKey(String someKey) { this.someKey = someKey; }
+    public String getSomeValue() { return someValue; }
+    public void setSomeValue(String someValue) { this.someValue = someValue; }
+
+    @Override
+    public String toString() {
+        return "SomeClass{" + someKey + "," + someValue + '}';
+    }
+}
+
+public static class SomeSuperClass {
+    public SomeSuperClass() {
+        System.out.println("Constructor of SomeSuperClass was invoked");
+    }
+}
+```
+Вывод
+```
+Constructor of SomeSuperClass was invoked
+Constructor ofSomeClass was invoked
+Object for seraliation: SomeClass{link to docs,docs.oracle.com/javase/tutoria}
+Constructor of SomeSuperClass was invoked
+DeSerialized object: SomeClass{link to docs,docs.oracle.com/javase/tutoria}
+```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 789-790_
 
 ## Если не найден класс при десериализации
