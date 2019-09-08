@@ -40,15 +40,8 @@ public static class SomeClass implements Serializable {
     private String someKey;
     private String someValue;
 
-    public String getSomeKey() { return someKey; }
-    public void setSomeKey(String someKey) { this.someKey = someKey; }
-    public String getSomeValue() { return someValue; }
-    public void setSomeValue(String someValue) { this.someValue = someValue; }
-
-    @Override
-    public String toString() {
-        return "SomeClass{" + someKey + "," + someValue + '}';
-    }
+    // get/set-ры
+    // toString сформатом "SomeClass{" + someKey + "," + someValue + '}'
 }
 ```
 Вывод:
@@ -112,15 +105,8 @@ public static class SomeClass extends SomeSuperClass implements Serializable {
 
     public SomeClass() { System.out.println("Constructor ofSomeClass was invoked"); }
 
-    public String getSomeKey() { return someKey; }
-    public void setSomeKey(String someKey) { this.someKey = someKey; }
-    public String getSomeValue() { return someValue; }
-    public void setSomeValue(String someValue) { this.someValue = someValue; }
-
-    @Override
-    public String toString() {
-        return "SomeClass{" + someKey + "," + someValue + '}';
-    }
+    // get/set-ры
+    // toString сформатом "SomeClass{" + someKey + "," + someValue + '}'
 }
 
 public static class SomeSuperClass {
@@ -195,15 +181,8 @@ public static class SomeClass implements Externalizable {
         someValue = (String) in.readObject();
     }
 
-    public String getSomeKey() { return someKey; }
-    public void setSomeKey(String someKey) { this.someKey = someKey; }
-    public String getSomeValue() { return someValue; }
-    public void setSomeValue(String someValue) { this.someValue = someValue; }
-
-    @Override
-    public String toString() {
-        return "SomeClass{" + someKey + "," + someValue + '}';
-    }
+    // get/set-ры
+    // toString сформатом "SomeClass{" + someKey + "," + someValue + '}'
 }
 ```
 Вывод
@@ -223,5 +202,15 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 791
 В случае с `Externalizable` происходит нормальный процесс реконструкции (включая инициализацию в точке определения), и далее вызывается метод `readExternal()`<br/>
 Вызвается конструктор по умолчанию.<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 793_
+
+## Ключевое слово transient
+При управлении процессом сериализации возможно возникновение ситуации, когда автоматическое сохранение и восстановление некоторого поля механизмом сериализации Java не желательно (к примеру, если речь идет о конфиденциальной информации: пароль и т.д.)<br/>
+Даже, если поле имеет доступ `private`, оно все равно будет сериализованно.<br/>
+Избежать этого можно реализовав `Eternalizable` так, чтобы не записывать эти данные в методе `writeExternal()`<br/>
+Однако, удобнее может быть использование ключевого слова `transient`
+```java
+
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 795_
 
 [Назад к Stream](Steam)
