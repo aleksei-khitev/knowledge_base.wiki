@@ -6,7 +6,62 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 786
 
 ## Выполнение сериализации
 Для того, чтобы сериализовать объект, требуется создать выходной поток `OutputStream`, которы нужно упаковать в объект `ObjectOutputStream`. На этой стадии остается вызвать метод `writeObject()`, чтобы объект был сериализован и передан в выходной поток `OutputStream`. <br/>
-Для восстановления объекта необходимо упаковать объект `InputStream` в `ObjectInputStream`, а затем вызвать метод `readObject()`. Как обычно, такой метод возвращает ссылку на `Object`, поэтому после вызова метода следует провести нисходящее преобразование для получения объекта нужного типа.<br/>
+Для восстановления объекта необходимо упаковать объект `InputStream` в `ObjectInputStream`, а затем вызвать метод `readObject()`. Как обычно, такой метод возвращает ссылку на `Object`, поэтому после вызова метода следует провести нисходящее преобразование для получения объекта нужного типа.
+```java
+public static void main(String[] args) {
+    String fileName = "/home/aleksei_khitev/test.out";
+    serialize(fileName);
+    deSerialize(fileName);
+}
+
+private static void serialize(String fileName) {
+    SomeClass someClass = new SomeClass();
+    someClass.setSomeKey("link to docs");
+    someClass.setSomeValue("docs.oracle.com/javase/tutoria");
+    System.out.println("Object for seraliation: " + someClass);
+    try (FileOutputStream fileOutputStream = new FileOutputStream(fileName);
+         ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream)) {
+         objectOutputStream.writeObject(someClass);
+    } catch (IOException e) { e.printStackTrace(); }
+}
+
+private static void deSerialize(String fileName) {
+    try (FileInputStream fileInputStream = new FileInputStream(fileName);
+        ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream)) {
+        Object deSerializedObject = objectInputStream.readObject();
+        if (deSerializedObject instanceof SomeClass) {
+            SomeClass someClass = (SomeClass) deSerializedObject;
+            System.out.println("DeSerialized object: " + someClass);
+        }
+    } catch (IOException | ClassNotFoundException e) { e.printStackTrace(); }
+}
+
+public static class SomeClass implements Serializable {
+    private String someKey;
+    private String someValue;
+
+    public String getSomeKey() { return someKey; }
+    public void setSomeKey(String someKey) { this.someKey = someKey; }
+    public String getSomeValue() { return someValue; }
+    public void setSomeValue(String someValue) { this.someValue = someValue; }
+
+    @Override
+    public String toString() {
+        return "SomeClass{" + someKey + "," + someValue + '}';
+    }
+}
+```
+Вывод:
+```
+Object for seraliation: SomeClass{link to docs,docs.oracle.com/javase/tutoria}
+DeSerialized object: SomeClass{link to docs,docs.oracle.com/javase/tutoria}
+```
+В папке
+```sh
+$ ls -l | grep "test.o"
+-rw-rw-r--  1 aleksei_khitev aleksei_khitev       193 сен  8 08:17 test.out
+
+```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 787_
 
 ## Почему используются Stream'ы
