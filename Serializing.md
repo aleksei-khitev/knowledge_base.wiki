@@ -269,10 +269,88 @@ private void readObject(ObjectInputStream stream) throws IOException, ClassNotFo
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 796-797_
 
 ## Class, Serializable и сохранение статических данных
-`Class` реализует `Serializable`,  поэтому для сохранения статических данных достаточно сохранить объект `Class`
+`Class` реализует `Serializable`,  поэтому для сохранения статических данных достаточно сохранить объект `Class`<br/>
+Но хотя `Class` и реализует `Serializable`, происходит это не так как хотелось бы.<br/>
+Если сначала запустить сериализация (не вместе, чтоб заданной статики не осталось на момент десериализации с прошлого запуска):
 ```java
+public static void main(String[] args) {
+    String fileName = "/home/aleksei_khitev/test4.out";
+    serializeClass(fileName);
+    //deserializeClass(fileName);
+}
 
+private static void serializeClass(String fileName) {
+    SomeClassWithStatic.someMagicNumber = 2;
+    try (FileOutputStream fileOutputStream = new FileOutputStream(fileName);
+         ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream)) {
+        objectOutputStream.writeObject(SomeClassWithStatic.class);
+    } catch (IOException e) { e.printStackTrace(); }
+}
+
+// десериализация скрыта
+
+public static class SomeClassWithStatic implements Serializable {
+    public static int someMagicNumber;
+
+    public int getSomeMagicNumber() { return someMagicNumber; }
+}
 ```
-_Эккель Б. Философия Java. 4-е полное изд. Стр. 801_
+А потом десериализовать
+```java
+public static void main(String[] args) {
+    String fileName = "/home/aleksei_khitev/test4.out";
+    //serializeClass(fileName);
+    deserializeClass(fileName);
+}
+
+// сериализация и класс для нее скрыты
+
+private static void deserializeClass(String fileName) {
+    try (FileInputStream fileInputStream = new FileInputStream(fileName);
+        ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream)) {
+        Object deserializedObject = objectInputStream.readObject();
+        if (deserializedObject instanceof Class) {
+            Class<SomeClassWithStatic> clazz = (Class<SomeClassWithStatic>) deserializedObject;
+            System.out.println("someMagicNumber: " + clazz.newInstance().getSomeMagicNumber());
+        }
+    } catch (IOException | ClassNotFoundException | InstantiationException
+            | IllegalAccessException e) { e.printStackTrace(); }
+}
+```
+Вывод получится такой:
+```
+someMagicNumber: 0
+```
+Такое впечатление, что статические поля сами не сохраняются.<br/>
+Если требуется сохранить значение статических полей, то сделать это надо самостоятельно<br/>
+После записи объекта, нужно добавить запись значений полей. И после чтения объекта их прочитать
+```java
+private static void serializeClass(String fileName) {
+    SomeClassWithStatic.someMagicNumber = 2;
+    try (FileOutputStream fileOutputStream = new FileOutputStream(fileName);
+         ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream)) {
+        objectOutputStream.writeObject(SomeClassWithStatic.class);
+        objectOutputStream.writeInt(SomeClassWithStatic.someMagicNumber);
+    } catch (IOException e) { e.printStackTrace(); }
+}
+
+private static void deserializeClass(String fileName) {
+    try (FileInputStream fileInputStream = new FileInputStream(fileName);
+        ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream)) {
+        Object deserializedObject = objectInputStream.readObject();
+        if (deserializedObject instanceof Class) {
+            Class<SomeClassWithStatic> clazz = (Class<SomeClassWithStatic>) deserializedObject;
+            int someMagicNumber = objectInputStream.readInt();
+            SomeClassWithStatic.setSomeMagicNumber(someMagicNumber);
+            System.out.println("someMagicNumber: " + SomeClassWithStatic.getSomeMagicNumber());
+        }
+    } catch (IOException | ClassNotFoundException e) { e.printStackTrace(); }
+}
+```
+Вывод:
+```
+someMagicNumber: 2
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 801-804_
 
 [Назад к Stream](Steam)
