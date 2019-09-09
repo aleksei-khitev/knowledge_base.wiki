@@ -289,7 +289,7 @@ private static void serializeClass(String fileName) {
 
 // десериализация скрыта
 
-public static class SomeClassWithStatic implements Serializable {
+public static class SomeClassWithStatic {
     public static int someMagicNumber;
 
     public int getSomeMagicNumber() { return someMagicNumber; }
