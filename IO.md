@@ -4,6 +4,7 @@
 * [Reader / Writer](ReaderAndWriter)
 * [RandomAccessFile](RandomAccessFile)
 * [NIO: Каналы и буфферы](nioChannelsAndBuffers)
+* [Предпочтения (Preferencies)](Preferencies)
 
 ## Разделение у Stream и Reader/Writer
 Ввод и вывод в Java разделены на 2 части - одни осуществляют ввод, а другие - вывод.<br/>
@@ -126,9 +127,5 @@ home
 ...
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 757-758_
-
-## Предпочтения (Preferencies)
-
-_Эккель Б. Философия Java. 4-е полное изд. Стр. 807-809_
 
 [Назад к Java 6](CoreJava)
