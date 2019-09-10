@@ -104,9 +104,22 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 818
 Но перечисление может реализовывать интерфейсы.<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 818-819_
 
-## Интерфейсы для организации кода
+## Интерфейсы для организации кода (категории)
 ```java
+public static void main(String[] args) {
+    Ship someShip = Ship.MilitaryShip.CRUISER;
+    someShip = Ship.CivilShip.TRANSPORTER;
+}
 
+private interface Ship {
+    enum CivilShip implements Ship {
+        LINER, FERRY, TRANSPORTER;
+    }
+
+    enum MilitaryShip implements Ship {
+        CORVETTE, CRUISER, FRIGATE, DREADNOUGHT, CARRIER;
+    }
+}
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 820-821_
 
