@@ -72,6 +72,7 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 814
 
 ## values() недоступен после восходящего преобразования к Enum и getEnumConstraints()
 Если сделать так `Enum someShip = Ship.DREADNOUGHT;`, то у `someShip` не будет метода `values()`<br/>
+Так происходит, потому что `values()` являетс статическим методом, который вставлется в определение перечисления компилятором.<br/>
 Однако, у `Class` есть метод `getEnumConstraints()`, который может вернуть экземпляры перечисления или `NullPointerException`
 ```java
 public static void main(String[] args) {
