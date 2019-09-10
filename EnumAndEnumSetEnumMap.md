@@ -4,8 +4,40 @@
 При создании перечисления компилятор генерирует соотвествующий класс. Этот класс автоматически наследуется от класса `java.lang.Enum`<br/>
 Основные возможности перечисления:
 ```java
+public static void main(String[] args) {
+    for (Ships ship : Ships.values()) {
+        System.out.print(ship.name() + " ");
+        System.out.print(ship.ordinal() + " ");
+        System.out.print(ship.getDeclaringClass() + " ");
+        System.out.print(ship.equals(Ships.CRUISER) + " ");
+        System.out.println(ship == Ships.CRUISER);
+    }
+    System.out.println("====");
+    System.out.println(Ships.valueOf("DREADNOUGHT"));
+    System.out.println(Enum.valueOf(Ships.class,"CARRIER"));
+}
 
+private enum Ships {
+    CORVETTE, CRUISER, FRIGATE, DREADNOUGHT, CARRIER;
+}
 ```
+Вывод:
+```
+CORVETTE 0 class ru.akhitev.kb.java6.enum_examples.BasicEnumMethods$Ships false false
+CRUISER 1 class ru.akhitev.kb.java6.enum_examples.BasicEnumMethods$Ships true true
+FRIGATE 2 class ru.akhitev.kb.java6.enum_examples.BasicEnumMethods$Ships false false
+DREADNOUGHT 3 class ru.akhitev.kb.java6.enum_examples.BasicEnumMethods$Ships false false
+CARRIER 4 class ru.akhitev.kb.java6.enum_examples.BasicEnumMethods$Ships false false
+====
+DREADNOUGHT
+CARRIER
+```
+Метод `ordinal()` возвращает значение, определяющее порядок добавления экземпляров перечисления начиная с `0`<br/>
+Экземпляры можно безопасно сравнивать через `==`, аметоды `equals()`/`hashCode()` создаются автоматически.<br/>
+`Enum` реализует `Comparable` и `Seqializable`<br/>
+Через `getDeclaredCLass()` можно узнать имя вмещаяющего класса, а через `.valueOf(String)` или `Enum(Class,String)` можно по троке получить экземпляр `enum` (или исключение, если такого не найдено)<br/>
+`name()` возвращает имя. Тоже самое возвращает `toString()`<br/>
+Метод `values() создает массив констант перечисления, следующий в порядке их объявления, так что полученный массив может использоваться в цикле `fore-each`<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 811_
 
 [Назад к Java6](CoreJava)
