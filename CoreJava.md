@@ -14,7 +14,7 @@
 * [Информация о типах (RTTI и Reflection)](TypeInformation)
 * [Обобщенные типы](Generics)
 * [Ввод/Вывод](IO)
-* [Перечислимые типы (Enum, EnumSet, EnumMap)](EnumAnd EnumSetEnumMap)
+* [Перечислимые типы: Enum, EnumSet, EnumMap](EnumAnd EnumSetEnumMap)
 * [Безопасность в Java](Security)
 
 ***
