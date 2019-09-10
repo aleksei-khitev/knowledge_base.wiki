@@ -74,7 +74,27 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 814
 Если сделать так `Enum someShip = Ship.DREADNOUGHT;`, то у `someShip` не будет метода `values()`<br/>
 Однако, у `Class` есть метод `getEnumConstraints()`, который может вернуть экземпляры перечисления или `NullPointerException`
 ```java
-
+public static void main(String[] args) {
+    Enum someShip = DREADNOUGHT;
+    // someShip.values() Нет такого метода
+    for (Enum someEnum : someShip.getClass().getEnumConstants()) {
+        System.out.println(someEnum);
+    }
+    Class<Integer> intClass = Integer.class;
+    for (Object someEnum : intClass.getEnumConstants()) {
+        System.out.println(someEnum);
+    }
+}
+```
+Вывод
+```
+CORVETTE
+Exception in thread "main" CRUISER
+FRIGATE
+DREADNOUGHT
+CARRIER
+java.lang.NullPointerException
+	at ru.akhitev.kb.java6.enum_examples...
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 818_
 
