@@ -14,7 +14,18 @@ public static void main(String[] args) {
     }
     System.out.println("====");
     System.out.println(Ships.valueOf("DREADNOUGHT"));
-    System.out.println(Enum.valueOf(Ships.class,"CARRIER"));
+    System.out.println(Enum.valueOf(Ships.class,"CARRIER") + "\n=====");
+    Ships ship = Ships.DREADNOUGHT;
+    switch (ship) {
+        case CARRIER:
+            System.out.println("carrier");
+            break;
+        case DREADNOUGHT:
+            System.out.println("dreadnought");
+            break;
+        default:
+            System.out.println("other type");
+    }
 }
 
 private enum Ships {
@@ -31,6 +42,8 @@ CARRIER 4 class ru.akhitev.kb.java6.enum_examples.BasicEnumMethods$Ships false f
 ====
 DREADNOUGHT
 CARRIER
+=====
+dreadnought
 ```
 Метод `ordinal()` возвращает значение, определяющее порядок добавления экземпляров перечисления начиная с `0`<br/>
 Экземпляры можно безопасно сравнивать через `==`, аметоды `equals()`/`hashCode()` создаются автоматически.<br/>
@@ -42,6 +55,7 @@ CARRIER
 ```java
 import static ru.akhitev.kb.java6.enum_examples.BasicEnumMethods.Ships.*;
 ```
+Перечисление можно использовать в операторе `switch`<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 811-812_
 
 ## Перечисление, наследование и main
