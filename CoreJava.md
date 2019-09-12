@@ -15,6 +15,7 @@
 * [Обобщенные типы](Generics)
 * [Ввод/Вывод](IO)
 * [Перечислимые типы: Enum, EnumSet, EnumMap](EnumAndEnumSetEnumMap)
+* [Аннотации](Annotation)
 * [Безопасность в Java](Security)
 
 ***
