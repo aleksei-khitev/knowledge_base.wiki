@@ -181,7 +181,30 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 822
 ## Абстрактные методы в enum
 Перечисления java обладают интересной возможностью, которапозволяет назначить каждому экземпляру свое поведение. для этого следует определить один или несколько абстрактных методов в составе перечисления, а затем реализовать их для каждого экземпляра перечисления.
 ```java
+public static void main(String[] args) {
+    for (BasicInfo basicInfo : BasicInfo.values()) {
+        System.out.println(basicInfo.getInfo());
+    }
+}
 
+private enum BasicInfo {
+    JAVA_HOME {
+        String getInfo() {
+            return System.getenv("JAVA_HOME");
+        }
+    }, JAVA_VERSION {
+        String getInfo() {
+            return System.getProperty("java.version");
+        }
+    };
+
+    abstract String getInfo();
+}
+```
+Вывод
+```
+/opt/java/jdk1.8.0_161
+1.8.0_161
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 828_
 
