@@ -1,0 +1,10 @@
+# NodeJS
+## Обновление `npm`
+```
+sudo npm cache clean -f
+sudo npm install -g n
+sudo n stable
+```
+_Из [этой](https://www.hostingadvice.com/how-to/update-node-js-latest-version/) заметки_
+
+[Назад к TechSkills](TechSkills)
