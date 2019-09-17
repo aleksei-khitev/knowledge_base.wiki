@@ -43,7 +43,7 @@ public void anotherMethod() {
     int a = 1;
 }
 ```
-Если единственный элемент аннотации называется `value()`, то его имя можно опустить `@ExtractInterface("ExtractedInterface")`
+Если единственный элемент аннотации называется `value()`, то его имя можно опустить `@ExtractInterface("ExtractedInterface")`<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 851_
 
 ## Мета-аннотации
