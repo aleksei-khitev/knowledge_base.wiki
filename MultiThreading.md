@@ -76,5 +76,36 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 896
 
 ## Executor.shutdown()
 Вызов `shutdown` предотвращает отправку новых задач объекту `Executor`. Текущий поток продолжает выполнять все задачи, отправленные до вызова `shutdown()`. Программа завершается сразу же после завершения всех задач, переданных `Executor`
+```java
+    public static void main(String[] args) {
+        ExecutorService executorService = Executors.newCachedThreadPool();
+        IntStream.range(0, 2).forEach(index -> executorService.execute(new SimpleRunnable()));
+        executorService.shutdown();
+        executorService.execute(new SimpleRunnable());
+        executorService.execute(new SimpleRunnable());
+        System.out.println("The end of main");
+    }
+```
+Вывод
+```
+Exception in thread "main" java.util.concurrent.RejectedExecutionException: Task ru.akhitev.kb.java6.multithreading.SimpleRunnable@65ab7765 rejected from java.util.concurrent.ThreadPoolExecutor@1b28cdfa[Shutting down, pool size = 2, active threads = 2, queued tasks = 0, completed tasks = 0]
+	at java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2063)
+	at java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:830)
+11: current iteration is: 0	at java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1379)
+
+	at ru.akhitev.kb.java6.multithreading.ExecutorShutdown.main(ExecutorShutdown.java:12)
+10: current iteration is: 0
+11: current iteration is: 1
+10: current iteration is: 1
+11: current iteration is: 2
+10: current iteration is: 2
+11: current iteration is: 3
+10: current iteration is: 3
+11: current iteration is: 4
+10: current iteration is: 4
+
+Execution failed for task ':ExecutorShutdown.main()'.
+> Process 'command '/opt/java/jdk1.8.0_161/bin/java'' finished with non-zero exit value 1
+```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 897_
 [Назад к Java6](CoreJava)
