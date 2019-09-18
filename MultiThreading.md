@@ -13,7 +13,35 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 894
 
 ## Runnable в конструкторе Thread и запуск
 Конструктору `Thread` необходим только объект `Runnable`.<br/>
-Метод `start()` объекта `Thread` выполняет необходимую инициализацию потока, после чего вызывает метод `run()` объекта `Runnable` для запуска задачи в новом потоке<br/>
+Метод `start()` объекта `Thread` выполняет необходимую инициализацию потока, после чего вызывает метод `run()` объекта `Runnable` для запуска задачи в новом потоке
+```java
+public class SimpleRunnable implements Runnable {
+    @Override
+    public void run() {
+        IntStream.range(0, 5).forEach(index -> {
+            System.out.println("current iteration is " + index);
+            Thread.yield();
+        });
+    }
+}
+
+```
+```java
+    public static void main(String[] args) {
+        Thread thread = new Thread(new SimpleRunnable());
+        thread.start();
+        System.out.println("Main method is waiting for all iterations in SimpleRunnable");
+    }
+```
+Вывод
+```
+Main method is waiting for all iterations in SimpleRunnable
+current iteration is 0
+current iteration is 1
+current iteration is 2
+current iteration is 3
+current iteration is 4
+```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 895_
 
 [Назад к Java6](CoreJava)
