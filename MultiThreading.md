@@ -108,4 +108,5 @@ Execution failed for task ':ExecutorShutdown.main()'.
 > Process 'command '/opt/java/jdk1.8.0_161/bin/java'' finished with non-zero exit value 1
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 897_
+
 [Назад к Java6](CoreJava)
