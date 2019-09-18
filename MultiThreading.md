@@ -49,7 +49,28 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 895
 Они образуют дополнительную логическую прослойку между клиентом и исполняемой задаче. Вместо того чтобы запускать задачу напрямую, клиент поручает это промежуточному объекту. Объект `Executor` позволяет управлять выполнением асинхронных задач без явного управления жизненным циклом. Этот механизм рекомендуется применять в Java5/6<br/>
 Объект `ExecutorService` реализует `Executor` умеет строить контекст для выполнения объектов `Runnable`. Он создается через статический метод в `Executors`. `CachedThreadPull` создает один поток для каждой задачи.
 ```java
-
+    public static void main(String[] args) {
+        ExecutorService executorService = Executors.newCachedThreadPool();
+        IntStream.range(0, 3).forEach(index -> executorService.execute(new SimpleRunnable()));
+    }
+```
+Вывод
+```
+12: current iteration is: 0
+12: current iteration is: 1
+12: current iteration is: 2
+12: current iteration is: 3
+12: current iteration is: 4
+10: current iteration is: 0
+11: current iteration is: 0
+10: current iteration is: 1
+10: current iteration is: 2
+10: current iteration is: 3
+10: current iteration is: 4
+11: current iteration is: 1
+11: current iteration is: 2
+11: current iteration is: 3
+11: current iteration is: 4
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 896_
 
