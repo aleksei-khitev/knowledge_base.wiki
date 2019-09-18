@@ -19,7 +19,7 @@ public class SimpleRunnable implements Runnable {
     @Override
     public void run() {
         IntStream.range(0, 5).forEach(index -> {
-            System.out.println("current iteration is " + index);
+            System.out.println(Thread.currentThread().getId() + ": current iteration is: " + index);
             Thread.yield();
         });
     }
@@ -36,11 +36,11 @@ public class SimpleRunnable implements Runnable {
 Вывод
 ```
 Main method is waiting for all iterations in SimpleRunnable
-current iteration is 0
-current iteration is 1
-current iteration is 2
-current iteration is 3
-current iteration is 4
+10: current iteration is: 0
+10: current iteration is: 1
+10: current iteration is: 2
+10: current iteration is: 3
+10: current iteration is: 4
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 895_
 
