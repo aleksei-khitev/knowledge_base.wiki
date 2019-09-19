@@ -133,7 +133,36 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 898
 Объект `Runnable` представляет отдельную задачу, которая выполняет некую работу, но не возвращает значения. Если нужно, чтобы при завершении задачи возвращалось значение, нужно реализовать интерфейс `Callable` вместо `Runnable`<br/>
 Интерфейс `Callable`, появившийся в Java SE5, является обощением с параметром-типом, представляющим возвращаемое значение метода `call()` (вместо `run()`), а для его активизации должен использоваться метод `ExecutorService.submit()`
 ```java
+private static List<Future<String>> results;
 
+public static void main(String[] args) {
+    results = new ArrayList<>();
+    submitCallables();
+    printCallableResults();
+}
+
+private static void submitCallables() {
+    ExecutorService executor = Executors.newCachedThreadPool();
+    for (int i = 0; i < 3; i++) {
+        Future<String> result = executor.submit(new SimpleCallable());
+        results.add(result);
+    }
+}
+
+private static void printCallableResults() {
+    for (Future<String> result : results) {
+        try {
+            System.out.println(result.get());
+        } catch (InterruptedException | ExecutionException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```
+Результат потока 10
+Результат потока 11
+Результат потока 12
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 899_
 
