@@ -217,8 +217,37 @@ _Приоритет_ (`priority`) поока показывает планиро
 Приоритет задается в начале метода `run()` (для `Runnable`).<br/>
 Задавать его **в конструкторе бессмысленно**, так как объект `Executor` в этот момент еще не начал выполнение задачи
 ```java
+public class RunnableWithPriority implements Runnable {
+    private final int priority;
 
+    public RunnableWithPriority(int priority) {
+        this.priority = priority;
+    }
+
+    @Override
+    public void run() {
+        Thread.currentThread().setPriority(priority);
+        System.out.println("Поток [" +
+                Thread.currentThread().getId() + "] с приоритетом [" +
+                priority + "]");
+        try {
+            TimeUnit.MILLISECONDS.sleep(100);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        System.out.println("Поток " + Thread.currentThread().getId() + " продолжен");
+    }
+}
 ```
+```java
+public static void main(String[] args) {
+    Executor executor = Executors.newCachedThreadPool();
+    IntStream.range(Thread.MIN_PRIORITY, Thread.MAX_PRIORITY)
+            .forEach(index -> executor.execute(new RunnableWithPriority(index)));
+}
+```
+В пакете JDK предусмотрено 10 уровней приоритетов, однако это не слишком хорошо согласуется с большинством операционных систем. К примеру в Windows 2000 имеется 7 классов приоритетов.<br/>
+Максимальный и минимальный приоритет можно получить из констант `Thread.MIN_PRIORITY` и `Thread.MAX_PRIORITY`<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 902-903_
 
 [Назад к Java6](CoreJava)
