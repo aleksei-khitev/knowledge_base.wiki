@@ -12,7 +12,35 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 894
 В Java SE5 появилась новая версия `sleep()`, входящая в класс `TimeUnit`. Она делает код более понятным, посколько позволяет задать единицы времени для задерки `sleep()`<br/>
 Вызов `sleep()` может выдавать исключение `InterruptedException`
 ```java
-
+public class RunnableWithSleep implements Runnable {
+    @Override
+    public void run() {
+        System.out.println(Thread.currentThread().getId() + " started working");
+        try {
+            Thread.sleep(100);
+            System.out.println(Thread.currentThread().getId() + " проснулся после Thread.sleep()");
+            TimeUnit.MILLISECONDS.sleep(100);
+            System.out.println(Thread.currentThread().getId() + " проснулся после TimeUnit.MILLISECONDS.sleep()");
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+public static void main(String[] args) {
+    Executor executor = Executors.newCachedThreadPool();
+    IntStream.range(0, 2).forEach(index -> executor.execute(new RunnableWithSleep()));
+}
+```
+Вывод
+```
+10 started working
+11 started working
+10 проснулся после Thread.sleep()
+11 проснулся после Thread.sleep()
+10 проснулся после TimeUnit.MILLISECONDS.sleep()
+11 проснулся после TimeUnit.MILLISECONDS.sleep()
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 900_
 
