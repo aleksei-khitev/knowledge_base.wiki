@@ -52,9 +52,73 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 900
 ## Присоединение к потоку через Thread.join(), isAlive() в этом случае
 Каждый поток может вызвать `join()`, чтобы дождаться завершения другого потока перед своим продолжением. В таком случае, поток, который вызвал `join()` приостанавливается и метод `isAlive()` вернет `false`<br/>
 Вызвать `join()` можно также с тайм-аутом (в милисекундах). В этом случае, если целевой поток не окончит работу до тайм-аута, управление все равно вернется к инициатору.<br/>
-Метод `join()` может быть прерван вызовом метода `interrupt()`, поэтому требуется `try-catch`
+Метод `join()` может быть прерван вызовом метода `interrupt()`, поэтому требуется `try-catch`<br/>
+`CyclicBarrier` может оказаться интереснее, чем `join()`
 ```java
+public class Sleeper extends Thread {
+    @Override
+    public void run() {
+        try {
+            System.out.println(getId() + "(Sleeper) начал работу");
+            sleep(2000);
+            System.out.println(getId() + "(Sleeper) окончил работу");
+        } catch (InterruptedException e) { // из-за sleep
+            System.out.println(getId() + "(Sleeper) был прерван");
+        }
+    }
+}
+```
+```java
+public class Joiner extends Thread {
+    private Thread sleeper;
 
+    public Joiner(Thread sleeper) {
+        this.sleeper = sleeper;
+    }
+
+    @Override
+    public void run() {
+        try {
+            System.out.println(getId() + "(Joiner) начал работу");
+            sleeper.join();
+            System.out.println(getId() + "(Joiner) окончил работу");
+        } catch (InterruptedException e) {
+            System.out.println(getId() + "(Joiner) был прерван");
+        }
+    }
+}
+```
+```java
+public static void main(String[] args) {
+    Thread sleeper = new Sleeper();
+    Thread joiner = new Joiner(sleeper);
+    sleeper.start();
+    joiner.start();
+}
+```
+Вывод
+```
+10(Sleeper) начал работу
+11(Joiner) начал работу
+10(Sleeper) окончил работу
+11(Joiner) окончил работу
+```
+Если прервать `Sleeper`
+```java
+public static void main(String[] args) {
+    Thread sleeper = new Sleeper();
+    Thread joiner = new Joiner(sleeper);
+    sleeper.start();
+    joiner.start();
+    sleeper.interrupt();
+}
+```
+Вывод
+```
+10(Sleeper) начал работу
+10(Sleeper) был прерван
+11(Joiner) начал работу
+11(Joiner) окончил работу
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 914_
 
@@ -224,6 +288,11 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 899
 Чтобы избежать блокировки, можно вызвать `get()` с тайм-аутом или выполнить предварительную проверку методом `isDone()`<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 900_
 
+## Создание потокачерез наследование от Thread
+Можно отнаследоваться от `Thread`, переопределить `run()` и получить полноценынй поток.<br/>
+В этом случае, такие методы, как `getId()`, `sleep()` и прочие будут доступны сразу (без `Thread.currentThread()`)<br/>
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 908_
+
 ## Приоритеты
 _Приоритет_ (`priority`) поока показывает планировщику, насколько важет этот поток.<br/>
 Хотя порядок обращения процессора к существующему набору потоков и не детерминирован, если существует несколько приостановленных потоков, одновременноожидающих запуска, планировщик сначала запустит поток с большим приоритетом.<br/>
@@ -363,5 +432,10 @@ public class ThreadForDaemon {
 Processing daemon
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 907_
+
+## Группы потоков
+Группа потоков (thread group) хранит совокупность потоков<br/>
+_"Группы потоков лучше всего рассматривать как неудачный эксперимент. Просто не обращайте внимания на их существование"_ Джошуа Блох<br/>
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 916_
 
 [Назад к Java6](CoreJava)
