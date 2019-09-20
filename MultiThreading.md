@@ -254,16 +254,100 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 902
 ## Потоки-демоны
 Поток-демон (daemon) предоставляет некоторые общие услуги в фоновом режиме, пока выполняет программа, но не является ее неотъемлмой частью.<br/>
 Если существую работающие потоки не-демоны, программа продолжает работу, а если существуют работающие потоки демоны - программа может завершиться.<br/>
-Чтобы узнать, является ли поток демоном . нужно вызвать метод `isDaemon()`
+Чтобы узнать, является ли поток демоном . нужно вызвать метод `isDaemon()`<br/>
+Устанавливать признак демона (`setDaemon()`) нужно у объекта `Thread`, а не внутри `Runnable`<br/>
+При таком объявлении выбрасывается исключение
 ```java
-
+public class RunnableForDaemon implements Runnable {
+    @Override
+    public void run() {
+        Thread.currentThread().setDaemon(true);
+        System.out.println("daemon is working");
+    }
+}
+```
+```java
+public static void main(String[] args) {
+    Thread thread = new Thread(new RunnableForDaemon());
+    thread.start();
+}
+```
+Вывод
+```
+Exception in thread "Thread-0" java.lang.IllegalThreadStateException
+	at java.lang.Thread.setDaemon(Thread.java:1359)
+	at ru.akhitev.kb.java6.multithreading.daemon.RunnableForDaemon.run(RunnableForDaemon.java:6)
+	at java.lang.Thread.run(Thread.java:748)
+```
+Корректно так:
+```java
+public class RunnableForDaemon implements Runnable {
+    @Override
+    public void run() {
+        System.out.println("daemon is working");
+    }
+}
+```
+```java
+public static void main(String[] args) throws InterruptedException {
+    Thread thread = new Thread(new RunnableForDaemon());
+    thread.setDaemon(true);
+    thread.start();
+    TimeUnit.MILLISECONDS.sleep(100);
+}
+```
+Вывод
+```
+daemon is working
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 904, 906_
 
-## Потоки демоны и блок finally
-Потоки демоны завершают свои методы `run()` без выполнения блока `finally`
+## Потоки демоны/не-демоны и блок finally
+Потоки демоны завершают свои методы `run()` без выполнения блока `finally`<br/>
+Имеется ввиду ситуация, когда основной метод завершил работы и потоки демоны принудительно завершаются после этого.<br/>
+Если поток демон успевает отработать до завершения основного потока, то блок `finally` отработает нормально.
 ```java
-
+public class RunnableForDaemon implements Runnable {
+    @Override
+    public void run() {
+        try {
+            System.out.println("Processing daemon");
+            TimeUnit.MILLISECONDS.sleep(100);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        } finally {
+            System.out.println("finally");
+        }
+    }
+}
+```
+При запуске, как не-демона
+```java
+public static void main(String[] args) throws InterruptedException {
+    Thread thread = new Thread(new RunnableForDaemon());
+    thread.start();
+    TimeUnit.MILLISECONDS.sleep(10);
+}
+```
+Вывод
+```
+Processing daemon
+finally
+```
+При запуске, как демона
+```java
+public class ThreadForDaemon {
+    public static void main(String[] args) throws InterruptedException {
+        Thread thread = new Thread(new RunnableForDaemon());
+        thread.setDaemon(true);
+        thread.start();
+        TimeUnit.MILLISECONDS.sleep(10);
+    }
+}
+```
+Вывод
+```
+Processing daemon
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 907_
 
