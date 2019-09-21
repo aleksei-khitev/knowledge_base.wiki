@@ -23,10 +23,20 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 924
 
 ## Без синхронизации
 ```java
-class SomeSharedResource {
+/** 
+ * Чтобы не переписывать Launcher под небезопасный,
+ * синхронизированный и залоченный ресурсы
+ */
+interface SharedResource {
+    int calculate(int first, int last);
+}
+```
+```java
+class SomeSharedResource implements SharedResource {
     private int i;
 
-    int calculate(int first, int last) {
+    /** Небезопасный метод, используется 3 потоками */
+    public int calculate(int first, int last) {
         IntStream.range(first, last).forEach( index -> {
             System.out.println("i = " + i + "; index = " + index);
             i += index;
@@ -38,11 +48,11 @@ class SomeSharedResource {
 ```
 ```java
 class SomeTask implements Runnable {
-    private SomeSharedResource resource;
+    private SharedResource resource;
     private int first;
     private int last;
 
-    SomeTask(SomeSharedResource resource, int first, int last) {
+    SomeTask(SharedResource resource, int first, int last) {
         this.resource = resource;
         this.first = first;
         this.last = last;
@@ -57,10 +67,14 @@ class SomeTask implements Runnable {
 ```java
 public static void main(String[] args) {
     Executor executor = Executors.newCachedThreadPool();
-    SomeSharedResource resource = new SomeSharedResource();
+    SharedResource resource = getSimpleSharedResource();
     executor.execute(new SomeTask(resource, 1, 3));
     executor.execute(new SomeTask(resource, 4, 6));
     executor.execute(new SomeTask(resource, 7, 9));
+}
+
+static SharedResource getSimpleSharedResource() {
+    return new SomeSharedResource();
 }
 ```
 Вывод
