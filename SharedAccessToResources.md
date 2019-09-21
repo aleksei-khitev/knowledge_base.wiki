@@ -21,4 +21,65 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 924
 Если класс содержит более одного метода, работающего с критическими данными, необходимо синхронизировать все задействованные методы. Если синхронизировать только один из методов, то другие методы могут проигнорировать блокировку. Это важный момент: каждый метод, обращающийся к критическому, совместно используемому ресурсу, должен быть синхронизирован - иначе синхронизация работать не будет.<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 924_
 
+## Без синхронизации
+```java
+class SomeSharedResource {
+    private int i;
+
+    int calculate(int first, int last) {
+        IntStream.range(first, last).forEach( index -> {
+            System.out.println("i = " + i + "; index = " + index);
+            i += index;
+            System.out.println("result = i = " + i);
+        });
+        return i;
+    }
+}
+```
+```java
+class SomeTask implements Runnable {
+    private SomeSharedResource resource;
+    private int first;
+    private int last;
+
+    SomeTask(SomeSharedResource resource, int first, int last) {
+        this.resource = resource;
+        this.first = first;
+        this.last = last;
+    }
+
+    @Override
+    public void run() {
+        System.out.println(resource.calculate(first, last));
+    }
+}
+```
+```java
+public static void main(String[] args) {
+    Executor executor = Executors.newCachedThreadPool();
+    SomeSharedResource resource = new SomeSharedResource();
+    executor.execute(new SomeTask(resource, 1, 3));
+    executor.execute(new SomeTask(resource, 4, 6));
+    executor.execute(new SomeTask(resource, 7, 9));
+}
+```
+Вывод
+```
+i = 0; index = 4
+i = 0; index = 1
+result = i = 5
+i = 5; index = 2
+result = i = 7
+i = 0; index = 7
+7
+result = i = 4
+result = i = 14
+i = 14; index = 5
+result = i = 19
+19
+i = 14; index = 8
+result = i = 27
+27
+```
+
 [Назад к Многопоточности](MultiThreading)
