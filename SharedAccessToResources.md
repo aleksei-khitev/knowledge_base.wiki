@@ -144,7 +144,55 @@ result = i = 27
 В библиотеку Java SE5 `java.util.concurrent` включен явный механизм мтютексов, определенных в java.util.concurrent.locks`. Операции создания, установления и снятия блокировки с объектом `Lock` выполняются явно, и код получается менее элемегантным, чем во встроенной форме.<br/>
 С другой стороны, такой подход обладает большей гибкостью при решении некоторых видов задач
 ```java
+public class LockedSharedResource implements SharedResource {
+    private Lock lock = new ReentrantLock();
+    private int i;
 
+    public int calculate(int first, int last) {
+        lock.lock();
+        try {
+            IntStream.range(first, last).forEach(index -> {
+                System.out.println("i = " + i + "; index = " + index);
+                i += index;
+                System.out.println("result = i = " + i);
+            });
+        } finally {
+            lock.unlock();
+        }
+        return i;
+    }
+}
+```
+```java
+public static void main(String[] args) {
+    Executor executor = Executors.newCachedThreadPool();
+    SharedResource resource = getLockedSharedResource();
+    executor.execute(new SomeTask(resource, 1, 3));
+    executor.execute(new SomeTask(resource, 4, 6));
+    executor.execute(new SomeTask(resource, 7, 9));
+}
+
+static SharedResource getLockedSharedResource() {
+    return new LockedSharedResource();
+}
+```
+Вывод
+```
+i = 0; index = 1
+result = i = 1
+i = 1; index = 2
+result = i = 3
+3
+i = 3; index = 4
+result = i = 7
+i = 7; index = 5
+result = i = 12
+12
+i = 12; index = 7
+result = i = 19
+i = 19; index = 8
+result = i = 27
+27
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 925_
 
