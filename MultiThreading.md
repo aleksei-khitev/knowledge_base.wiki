@@ -36,7 +36,28 @@ Exception in thread "Thread-0" java.lang.RuntimeException: Попробуй по
 ```
 Ситуация, когда мы **не** используем `Thread.UncaughtExceptionHandler`
 ```java
+public static void main(String[] args) {
+    Thread thread = new Thread(new RunnableWithThrowingException());
+    thread.setUncaughtExceptionHandler(new ExceptionHandler());
+    thread.start();
+}
 
+private static class ExceptionHandler implements Thread.UncaughtExceptionHandler {
+
+    @Override
+    public void uncaughtException(Thread t, Throwable e) {
+        System.out.println("Теперь точно поймал\n-----");
+        e.printStackTrace();
+    }
+}
+```
+Вывод
+```
+Теперь точно поймал
+-----
+java.lang.RuntimeException: Попробуй поймать меня
+	at ru.akhitev.kb.java6.multithreading.uncaught_exception_handler.RunnableWithThrowingException.run(RunnableWithThrowingException.java:6)
+	at java.lang.Thread.run(Thread.java:748)
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 917-918_
 
