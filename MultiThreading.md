@@ -8,7 +8,32 @@ _"Группы потоков лучше всего рассматривать �
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 916_
 
 ## Перехват исключений
-В Java SE5 появился новый интерфейс `Thread.UncaughtExceptionHandler`, который позволяет связать с каждым объектом `Thread` обработчик исключения. Метод `Thread.UncaughtExceptionHandler.uncaughtException()` вызывается автоматичекски тогда, когда поток собирается пректатить свое существование из-а неперехваченного исключения.<br/>
+В Java SE5 появился новый интерфейс `Thread.UncaughtExceptionHandler`, который позволяет связать с каждым объектом `Thread` обработчик исключения. Метод `Thread.UncaughtExceptionHandler.uncaughtException()` вызывается автоматичекски тогда, когда поток собирается пректатить свое существование из-а неперехваченного исключения.
+```java
+public class RunnableWithThrowingException implements Runnable {
+    @Override
+    public void run() {
+        throw new RuntimeException("Попробуй поймать меня");
+    }
+}
+```
+Ситуация, когда мы **не** используем `Thread.UncaughtExceptionHandler`
+```java
+public static void main(String[] args) {
+    Thread thread = new Thread(new RunnableWithThrowingException());
+    try {
+        thread.start();
+    } catch (Exception e) {
+        System.out.println("Я поймал!)");
+    }
+}
+```
+Вывод
+```
+Exception in thread "Thread-0" java.lang.RuntimeException: Попробуй поймать меня
+	at ru.akhitev.kb.java6.multithreading.uncaught_exception_handler.RunnableWithThrowingException.run(RunnableWithThrowingException.java:6)
+	at java.lang.Thread.run(Thread.java:748)
+```
 Ситуация, когда мы **не** используем `Thread.UncaughtExceptionHandler`
 ```java
 
