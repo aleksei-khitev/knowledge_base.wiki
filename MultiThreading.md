@@ -1,4 +1,7 @@
 # Многопоточноть
+* [Планировщик потоков, yield,sleep,join](ThreadPlannerYieldSleepJoin)
+* [Runnable, Callable, Thread, Executor](RunnableCallableThreadExecutor)
+
 ## Планировщик потоков Java
 Подсистема механизма потоков Java, которая переключает процессор с одного потока на другой<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 894_
