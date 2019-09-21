@@ -1,6 +1,7 @@
 # Многопоточноть
 * [Планировщик потоков, yield,sleep,join](ThreadPlannerYieldSleepJoin)
 * [Runnable, Callable, Thread, Executor, Приоритеты, демоны](RunnableCallableThreadExecutor)
+* [Совместное использование ресурсов](SharedAccessToResources)
 
 ## Группы потоков
 Группа потоков (thread group) хранит совокупность потоков<br/>
