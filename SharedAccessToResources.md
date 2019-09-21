@@ -142,7 +142,9 @@ result = i = 27
 
 ## Lock
 В библиотеку Java SE5 `java.util.concurrent` включен явный механизм мтютексов, определенных в java.util.concurrent.locks`. Операции создания, установления и снятия блокировки с объектом `Lock` выполняются явно, и код получается менее элемегантным, чем во встроенной форме.<br/>
-С другой стороны, такой подход обладает большей гибкостью при решении некоторых видов задач
+С другой стороны, такой подход обладает большей гибкостью при решении некоторых видов задач<br/>
+**Важно запомнить** идиому: сразу же после вызова `lock` размещатся `try-finally` с `unlock` в секции `finally` - это единственный способ гарантировать освобождение пблокировки в любом случае.<br/>
+**Кроме того**, `return` тоже стоит расположить в блоке `try`, чтобы гарантировать, что данные не станут доступны другому потоку слишком рано.
 ```java
 public class LockedSharedResource implements SharedResource {
     private Lock lock = new ReentrantLock();
@@ -156,10 +158,10 @@ public class LockedSharedResource implements SharedResource {
                 i += index;
                 System.out.println("result = i = " + i);
             });
+            return i;
         } finally {
             lock.unlock();
         }
-        return i;
     }
 }
 ```
