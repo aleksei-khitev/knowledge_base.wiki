@@ -95,5 +95,51 @@ i = 14; index = 8
 result = i = 27
 27
 ```
+## С синхронизацией
+```java
+public class SynchronizedSharedResource implements SharedResource {
+    private int i;
+
+    public synchronized int calculate(int first, int last) {
+        IntStream.range(first, last).forEach(index -> {
+            System.out.println("i = " + i + "; index = " + index);
+            i += index;
+            System.out.println("result = i = " + i);
+        });
+        return i;
+    }
+}
+```
+```java
+public static void main(String[] args) {
+    Executor executor = Executors.newCachedThreadPool();
+    SharedResource resource = getSynchronizedSharedResource();
+    executor.execute(new SomeTask(resource, 1, 3));
+    executor.execute(new SomeTask(resource, 4, 6));
+    executor.execute(new SomeTask(resource, 7, 9));
+}
+
+static SharedResource getSynchronizedSharedResource() {
+    return new SynchronizedSharedResource();
+}
+```
+Вывод
+```
+i = 0; index = 4
+result = i = 4
+i = 4; index = 5
+result = i = 9
+9
+i = 9; index = 7
+result = i = 16
+i = 16; index = 8
+result = i = 24
+24
+i = 24; index = 1
+result = i = 25
+i = 25; index = 2
+result = i = 27
+27
+```
 
 [Назад к Многопоточности](MultiThreading)
