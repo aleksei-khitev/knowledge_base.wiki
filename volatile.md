@@ -8,7 +8,41 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 929
 Важно понимать, что атомарность и видимость изменений являются разными концепциями.<br/>
 Атомарность операции с полем без ключевого слова `volatile` не обязательно будет актуализирована в основной памяти, поэтому другая задача, читающая значение поля, может не увидеть новое значение.<br/>
 Если сразу несколько задач обращаются к полю, это поле следует объявить с ключевым словом `volatile`. В противном случае обращения к полю должны осуществляться только через механизмы синхронизации.<br/>
-**Синхронизация также вынуждает** запись данных в основную память, и если поле полностю защищено синхронизированными методами или блоками, объявлять его `volatile` не обязательно<br/>
+**Синхронизация также вынуждает** запись данных в основную память, и если поле полностю защищено синхронизированными методами или блоками, объявлять его `volatile` не обязательно
+```java
+public class IsItAtomic {
+    public static void main(String[] args) {
+        int i = 0;
+        i++;
+        System.out.println(i);
+    }
+}
+```
+Билдим и выполняем
+```
+~/IdeaProjects/knowledge_base/java6/build/classes/java/main/ru/akhitev/kb/java6/multithreading/volatile_ex$ javap -c IsItAtomic.class
+```
+Результат
+```
+Compiled from "IsItAtomic.java"
+public class ru.akhitev.kb.java6.multithreading.volatile_ex.IsItAtomic {
+  public ru.akhitev.kb.java6.multithreading.volatile_ex.IsItAtomic();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void main(java.lang.String[]);
+    Code:
+       0: iconst_0
+       1: istore_1
+       2: iinc          1, 1
+       5: getstatic     #2                  // Field java/lang/System.out:Ljava/io/PrintStream;
+       8: iload_1
+       9: invokevirtual #3                  // Method java/io/PrintStream.println:(I)V
+      12: return
+}
+```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 929_
 
 [Назад к Совместному использованию ресурсов](SharedAccessToResources)
