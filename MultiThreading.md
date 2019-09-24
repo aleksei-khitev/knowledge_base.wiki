@@ -2,6 +2,7 @@
 * [Планировщик потоков, yield,sleep,join](ThreadPlannerYieldSleepJoin)
 * [Runnable, Callable, Thread, Executor, Приоритеты, демоны](RunnableCallableThreadExecutor)
 * [Совместное использование ресурсов](SharedAccessToResources)
+* [Состояния потока, завершение при блокировке](ThreadStatesAndInterrupting)
 
 ## Группы потоков
 Группа потоков (thread group) хранит совокупность потоков<br/>
