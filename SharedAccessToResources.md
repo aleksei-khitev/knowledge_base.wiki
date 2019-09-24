@@ -244,7 +244,57 @@ _Локальная память потоков_ - механиз, автома�
 Объекты `ThreadLocal` обычно хранятся в статических полях. При создании объекта `ThreadLocal` можно только обратиться к содержимому объекта методоми `get()` и `set()`<br/>
 Метод `get()` возвращает копию объекта, связанную с потоком, а метод `set()` вставляет свой аргумент в объект, хранящийся для потока, и возвращает старый объект, находящийся в хранилище
 ```java
+class SharedResource {
+    private static ThreadLocal<Integer> i;
 
+    static {
+        i = new ThreadLocal<>();
+    }
+
+    int calculate(int first, int last) {
+        i.set(0);
+        IntStream.range(first, last).forEach(index -> {
+            System.out.println("i = " + i + "; index = " + index);
+            i.set(i.get() + index);
+            System.out.println("result = i = " + i.get());
+        });
+        return i.get();
+    }
+}
+```
+```java
+...
+@Override
+public void run() {
+    System.out.println(resource.calculate(first, last));
+}
+...
+
+```
+```java
+Executor executor = Executors.newCachedThreadPool();
+SharedResource resource = new SharedResource();
+executor.execute(new SomeRunnable(resource, 1, 3));
+executor.execute(new SomeRunnable(resource, 4, 6));
+executor.execute(new SomeRunnable(resource, 7, 9));
+```
+Вывод
+```
+i = java.lang.ThreadLocal@2c7b320e; index = 4
+i = java.lang.ThreadLocal@2c7b320e; index = 1
+i = java.lang.ThreadLocal@2c7b320e; index = 7
+result = i = 1
+result = i = 4
+i = java.lang.ThreadLocal@2c7b320e; index = 2
+result = i = 7
+result = i = 3
+3
+i = java.lang.ThreadLocal@2c7b320e; index = 5
+result = i = 9
+9
+i = java.lang.ThreadLocal@2c7b320e; index = 8
+result = i = 15
+15
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 941_
 
