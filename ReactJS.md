@@ -6,4 +6,18 @@ npx create-react-app my-app
 ```
 _В [официальном гайде](https://ru.reactjs.org/tutorial/tutorial.html#setup-option-2-local-development-environment): Вариант 2: Локальное окружение для разработки_
 
+## Импорт зависимостей
+```js
+import React from 'react';
+import ReactDOM from 'react-dom';
+import './index.css';
+```
+_В [официальном гайде](https://ru.reactjs.org/tutorial/tutorial.html#setup-option-2-local-development-environment): Вариант 2: Локальное окружение для разработки_
+
+## Запуск проекта
+```sh
+npm start
+```
+_В [официальном гайде](https://ru.reactjs.org/tutorial/tutorial.html#setup-option-2-local-development-environment): Вариант 2: Локальное окружение для разработки_
+
 [TechSkills](TechSkills)
