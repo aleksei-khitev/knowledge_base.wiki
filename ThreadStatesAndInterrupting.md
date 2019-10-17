@@ -169,7 +169,7 @@ class TaskWithNio implements Runnable {
         } catch(ClosedByInterruptException cbie) {
             System.err.println("ClosedByInterruptException " + cbie.getMessage());
         } catch (AsynchronousCloseException ace) {
-            System.err.println("AsynchronousCloseException" + ace.getMessage());
+            System.err.println("AsynchronousCloseException " + ace.getMessage());
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -199,10 +199,15 @@ ClosedByInterruptException null
 private static void closeChannel() throws IOException, InterruptedException {
     ExecutorService executorService = Executors.newCachedThreadPool();
     SocketChannel channel = prepareSocketChannel();
-    executorService.execute(new TaskWithNio(prepareSocketChannel()));
+    executorService.execute(new TaskWithNio(channel));
     TimeUnit.SECONDS.sleep(1);
     channel.close();
 }
+```
+Вывод
+```
+Начало чтения из канала
+AsynchronousCloseException null
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 951_
 
