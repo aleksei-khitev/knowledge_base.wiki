@@ -154,11 +154,55 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 950
 ## Каналы nio предоставляют удобный механизм прерывания ввода/вывода
 Блокированный `nio`-каналы автоматически реагируют на прерывание
 ```java
+class TaskWithNio implements Runnable {
+    private final SocketChannel channel;
 
+    public TaskWithNio(SocketChannel channel) {
+        this.channel = channel;
+    }
+
+    @Override
+    public void run() {
+        System.out.println("Начало чтения из канала");
+        try {
+            channel.read(ByteBuffer.allocate(1));
+        } catch(ClosedByInterruptException cbie) {
+            System.err.println("ClosedByInterruptException " + cbie.getMessage());
+        } catch (AsynchronousCloseException ace) {
+            System.err.println("AsynchronousCloseException" + ace.getMessage());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+private static void interruptChannel() throws IOException, InterruptedException {
+    ExecutorService executorService = Executors.newCachedThreadPool();
+    executorService.execute(new TaskWithNio(prepareSocketChannel()));
+    TimeUnit.SECONDS.sleep(1);
+    executorService.shutdownNow();
+}
+
+private static SocketChannel prepareSocketChannel() throws IOException {
+    ServerSocket socket = new ServerSocket(8082);
+    InetSocketAddress address = new InetSocketAddress("localhost", 8082);
+    return SocketChannel.open(address);
+}
 ```
 Вывод
 ```
-
+Начало чтения из канала
+ClosedByInterruptException null
+```
+```java
+private static void closeChannel() throws IOException, InterruptedException {
+    ExecutorService executorService = Executors.newCachedThreadPool();
+    SocketChannel channel = prepareSocketChannel();
+    executorService.execute(new TaskWithNio(prepareSocketChannel()));
+    TimeUnit.SECONDS.sleep(1);
+    channel.close();
+}
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 951_
 
