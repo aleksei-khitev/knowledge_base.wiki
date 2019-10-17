@@ -25,7 +25,31 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 947
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 947_
 
 ## Вызов interrupt и Executor: shutdownNow, cancel
-Чтобы вызыывать  `interrupt()`, необходимо иметь ссылку на объект `Thread`.<br/>
+Чтобы вызыывать  `interrupt()`, необходимо иметь ссылку на объект `Thread`.<
+```java
+class SomeTask implements Runnable {
+
+    @Override
+    public void run() {
+        try {
+            TimeUnit.MILLISECONDS.sleep(100);
+        } catch (InterruptedException e) {
+            System.err.println("Was interrupted: " + e.getMessage());
+        }
+    }
+}
+```
+```java
+private static void interruptViaThreadInterrupt() {
+    Thread thread = new Thread(new SomeTask());
+    thread.start();
+    thread.interrupt();
+}
+```
+Вывод:
+```
+Was interrupted: sleep interrupted
+```
 Новая библиотека `concurrent` старается измегать прямых манипуляций с объектами `Thread` и вместо этого пытается все делать через `Executor`.<br/>
 Если вызывать для объектов `Executor` метод `shutdownNow()`, он отправит вызов `interrupt()` каждому из свох запущенных им потоков. Это разумно, потому что, обычно, требуется закрыть все задачи конкретного объекта `Executor` при завершении части программы.
 Если требуется закрыть только одну задачу у `Executor`, можно  получить ссылку на контекст задачи при ее запуске - для этого вместо `execute()` вызывается метод `submit()`, который возвращает `Future<?>`. На `Future` можно вызывать метод `cancel()` и таким образом прервать задачу. Если передать `true` в вызов, осуществляется разрешение вызова `interrupt()` для этого потока с целью его остановки<br/>
