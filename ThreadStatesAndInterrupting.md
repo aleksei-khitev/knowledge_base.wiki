@@ -104,8 +104,12 @@ class WaitingForSynchronizedBlockTask implements Runnable {
 ```
 ```java
 private static void interruptRunnableWaitingForSync() throws InterruptedException {
+    interruptWithExitOnCoolDown(new WaitingForSynchronizedBlockTask());
+}
+
+private static void interruptWithExitOnCoolDown(Runnable runnable) throws InterruptedException {
     ExecutorService executorService = Executors.newCachedThreadPool();
-    executorService.execute(new WaitingForSynchronizedBlockTask());
+    executorService.execute(runnable);
     executorService.shutdownNow();
     TimeUnit.SECONDS.sleep(3);
     System.out.println("Вырубаем приложение, так как задача не может завершиться");
@@ -116,6 +120,33 @@ private static void interruptRunnableWaitingForSync() throws InterruptedExceptio
 ```
 Блокируем синхронизированный блок
 Пытаемся войти в синхронизированный блок
+Вырубаем приложение, так как задача не может завершиться
+```
+```java
+public class WaitingForIoTask implements Runnable {
+    @Override
+    public void run() {
+        System.out.println("Ожидание ввода");
+        try (InputStreamReader inputStreamReader = new InputStreamReader(System.in);
+             BufferedReader bufferedReader = new BufferedReader(inputStreamReader)) {
+            String currentLine;
+            while ((currentLine = bufferedReader.readLine()) != null && currentLine.length() != 0) {
+                System.out.println(currentLine);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+private static void interruptRunnableWaitingForIO() throws InterruptedException {
+    interruptWithExitOnCoolDown(new WaitingForIoTask());
+}
+```
+Вывод
+```
+Ожидание ввода
 Вырубаем приложение, так как задача не может завершиться
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 950_
