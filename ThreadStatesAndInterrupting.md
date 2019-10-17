@@ -81,6 +81,22 @@ https://habr.com/ru/post/133413/
 
 ## Не все можно прервать
 Вызов `sleep` (или другого метода, требующего перехвата `InterruptedException`) можно прервать. Однако, если задача пытается установить синхронизировнную блокировку или выполнить ввод/вывод, ее прервать не удастся
+```java
+private static void interruptRunnableWaitingForSync() throws InterruptedException {
+    ExecutorService executorService = Executors.newCachedThreadPool();
+    executorService.execute(new WaitingForSynchronizedBlockTask());
+    executorService.shutdownNow();
+    TimeUnit.SECONDS.sleep(3);
+    System.out.println("Вырубаем приложение, так как задача не может завершиться");
+    System.exit(0);
+}
+```
+Вывод
+```
+Блокируем синхронизированный блок
+Пытаемся войти в синхронизированный блок
+Вырубаем приложение, так как задача не может завершиться
+```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 950_
 
 [Назад к Многопоточности](MultiThreading)
