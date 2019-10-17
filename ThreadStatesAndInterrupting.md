@@ -65,6 +65,18 @@ Was interrupted: sleep interrupted
 Was interrupted: sleep interrupted
 ```
 Если требуется закрыть только одну задачу у `Executor`, можно  получить ссылку на контекст задачи при ее запуске - для этого вместо `execute()` вызывается метод `submit()`, который возвращает `Future<?>`. На `Future` можно вызывать метод `cancel()` и таким образом прервать задачу. Если передать `true` в вызов, осуществляется разрешение вызова `interrupt()` для этого потока с целью его остановки<br/>
-_Эккель Б. Философия Java. 4-е полное изд. Стр. 948_
+Однако, если задача уже начала выполняться, `Future.cancel()` ее не остановит
+```java
+private static void interruptViaFutureCancel() throws InterruptedException {
+    ExecutorService executorService = Executors.newCachedThreadPool();
+    Future<?> future = executorService.submit(new SomeTask());
+    future.cancel(true);
+}
+```
+Вывод
+```
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 948_<br/>
+https://habr.com/ru/post/133413/
 
 [Назад к Многопоточности](MultiThreading)
