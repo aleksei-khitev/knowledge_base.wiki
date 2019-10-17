@@ -51,7 +51,19 @@ private static void interruptViaThreadInterrupt() {
 Was interrupted: sleep interrupted
 ```
 Новая библиотека `concurrent` старается измегать прямых манипуляций с объектами `Thread` и вместо этого пытается все делать через `Executor`.<br/>
-Если вызывать для объектов `Executor` метод `shutdownNow()`, он отправит вызов `interrupt()` каждому из свох запущенных им потоков. Это разумно, потому что, обычно, требуется закрыть все задачи конкретного объекта `Executor` при завершении части программы.
+Если вызывать для объектов `Executor` метод `shutdownNow()` (**Не** `shutdown`), он отправит вызов `interrupt()` каждому из свох запущенных им потоков. Это разумно, потому что, обычно, требуется закрыть все задачи конкретного объекта `Executor` при завершении части программы.
+```java
+private static void interruptViaExecutorShutDownNow() {
+    ExecutorService executorService = Executors.newCachedThreadPool();
+    IntStream.range(0, 2).forEach(index -> executorService.execute(new SomeTask()));
+    executorService.shutdownNow();
+}
+```
+Вывод
+```
+Was interrupted: sleep interrupted
+Was interrupted: sleep interrupted
+```
 Если требуется закрыть только одну задачу у `Executor`, можно  получить ссылку на контекст задачи при ее запуске - для этого вместо `execute()` вызывается метод `submit()`, который возвращает `Future<?>`. На `Future` можно вызывать метод `cancel()` и таким образом прервать задачу. Если передать `true` в вызов, осуществляется разрешение вызова `interrupt()` для этого потока с целью его остановки<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 948_
 
