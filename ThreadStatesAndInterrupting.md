@@ -213,6 +213,47 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 951
 
 ## Прерывание задач, заблокированных по ReentrantLock
 Ситуация, в которой задача может быть заблокирована без возможности прерывания (IO, ожидание synchronized), может парализовать работу программы.<br/>
+В Java SE5 `cuncurrency` появилась возможность прерывания задач, заблокированных по `ReentrantLock` (в отличии от задач, заблокированных по `synchronized`)
+```java
+public class TaskWithReetrantLock implements Runnable {
+    private final Lock lock;
+
+    public TaskWithReetrantLock() {
+        lock = new ReentrantLock();
+        lock.lock();
+    }
+
+    @Override
+    public void run() {
+        System.out.println("waiting for operation");
+        operation();
+        System.out.println("Broken out of blocked call");
+    }
+
+    private void operation() {
+        try {
+            lock.lockInterruptibly();
+            System.out.println("Lock accured in operation");
+        } catch (InterruptedException e) {
+            System.out.println("Interrupted in operation: " + e);
+        }
+    }
+}
+```
+```java
+private static void interruptLock() throws InterruptedException {
+    ExecutorService executorService = Executors.newCachedThreadPool();
+    executorService.execute(new TaskWithReetrantLock());
+    TimeUnit.SECONDS.sleep(1);
+    executorService.shutdownNow();
+}
+```
+Вывод
+```
+waiting for operation
+Interrupted in operation: java.lang.InterruptedException
+Broken out of blocked call
+```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 953_
 
 [Назад к Многопоточности](MultiThreading)
