@@ -3,6 +3,7 @@
 * [Runnable, Callable, Thread, Executor, Приоритеты, демоны](RunnableCallableThreadExecutor)
 * [Совместное использование ресурсов](SharedAccessToResources)
 * [Состояния потока, завершение при блокировке](ThreadStatesAndInterrupting)
+* [Взаимодействие с помощью wait, notify, signal, await](InteractionWithWaitNotifySignalAwait)
 
 ## Группы потоков
 Группа потоков (thread group) хранит совокупность потоков<br/>
