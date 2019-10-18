@@ -179,6 +179,123 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 963
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 963_
 
 ## Производители и потребители
+
+```java
+public class Ticket {
+    private final int ticketNumber;
+
+    Ticket(int ticketNumber) {
+        this.ticketNumber = ticketNumber;
+    }
+
+    @Override
+    public String toString() {
+        return "Ticket{ticketNumber=" + ticketNumber + '}';
+    }
+}
+```
+```java
+class ProjectManager implements Runnable {
+    private final JiraBoard jiraBoard;
+
+    ProjectManager(JiraBoard jiraBoard) {
+        this.jiraBoard = jiraBoard;
+    }
+
+    @Override
+    public void run() {
+        try {
+            while(!Thread.interrupted()) {
+                synchronized (this) {
+                    while (jiraBoard.getTickerInProgress() != null) {
+                        wait(); // ждет, пока не закроется задача
+                    }
+                }
+                System.out.println("PM создает тикет");
+                synchronized (jiraBoard.getFreeDeveloper()) {
+                    jiraBoard.setTickerInProgress(
+                            new Ticket(jiraBoard.getAndIncrementNextNumber()));
+                    jiraBoard.getFreeDeveloper().notifyAll();
+                }
+                TimeUnit.MILLISECONDS.sleep(100);
+            }
+        } catch (InterruptedException e) { e.printStackTrace(); }
+    }
+}
+```
+```java
+class Developer implements Runnable {
+    private final JiraBoard jiraBoard;
+
+    Developer(JiraBoard jiraBoard) {
+        this.jiraBoard = jiraBoard;
+    }
+
+    @Override
+    public void run() {
+        try {
+            while(!Thread.interrupted()) {
+                synchronized (this) {
+                    while (jiraBoard.getTickerInProgress() == null) {
+                        wait();
+                    }
+                }
+                System.out.println("Developer взял задачу " + jiraBoard.getTickerInProgress());
+                synchronized (jiraBoard.getProjectManager()) {
+                    jiraBoard.finishTicketInProgress();
+                    jiraBoard.getProjectManager().notifyAll();
+                }
+            }
+        } catch (InterruptedException e) { e.printStackTrace(); }
+    }
+}
+```
+```java
+public class JiraBoard {
+    private final Developer freeDeveloper;
+    private final ProjectManager projectManager;
+    private Ticket tickerInProgress;
+    private int nextNumber;
+
+    public JiraBoard() {
+        freeDeveloper = new Developer(this);
+        projectManager = new ProjectManager(this);
+        nextNumber = 1;
+    }
+
+    public static void main(String[] args) {
+        JiraBoard jiraBoard = new JiraBoard();
+        jiraBoard.startWork();
+    }
+
+    private void startWork() {
+        ExecutorService executorService = Executors.newCachedThreadPool();
+        executorService.execute(freeDeveloper);
+        executorService.execute(projectManager);
+    }
+
+    Developer getFreeDeveloper() { return freeDeveloper; }
+
+    ProjectManager getProjectManager() { return projectManager; }
+
+    Ticket getTickerInProgress() { return tickerInProgress; }
+
+    void finishTicketInProgress() { tickerInProgress = null; }
+
+    void setTickerInProgress(Ticket tickerInProgress) { this.tickerInProgress = tickerInProgress; }
+
+    int getAndIncrementNextNumber() { return nextNumber++; }
+}
+```
+Вывод
+```
+PM создает тикет
+Developer взял задачу Ticket{ticketNumber=1}
+PM создает тикет
+Developer взял задачу Ticket{ticketNumber=2}
+PM создает тикет
+...
+```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 965-968_
 
 [Назад к многопточности](MultiThreading)
