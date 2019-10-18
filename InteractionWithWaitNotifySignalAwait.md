@@ -36,7 +36,105 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 958
 * несколько задач могут ожидать одного объекта блокировки по одной причине и первая активизировавшаяся задача может изменить ситуацию. В этом случае (если текущая задача неспособна к выполнению задачи из-за изменившейся ситуации), задача снова должна быть приостановлена
 * нужно проверить, произошла ли активизация по правильной причине (при `notifyAll`) и если нет - снова вызвать `wait()`
 ```java
+class TacticForBoss {
+    private boolean oathBreakersShameActive = false;
 
+    synchronized void startOathBreakersShame() {
+        oathBreakersShameActive = true;
+        notifyAll();
+    }
+
+    synchronized void oathBreakersShameEnded() {
+        oathBreakersShameActive = false;
+        notifyAll();
+    }
+
+    synchronized void waitForOathBreakersShame() throws InterruptedException {
+        while (!oathBreakersShameActive) {
+            wait();
+        }
+    }
+
+    synchronized void fullDamage() throws InterruptedException {
+        while (oathBreakersShameActive) {
+            wait();
+        }
+    }
+}
+```
+```java
+class BossAssail implements Runnable {
+    private TacticForBoss tacticForBoss;
+
+    BossAssail(TacticForBoss tacticForBoss) {
+        this.tacticForBoss = tacticForBoss;
+    }
+
+    @Override
+    public void run() {
+        try {
+            while (!Thread.interrupted()) {
+                System.out.println("Клятва пошла");
+                TimeUnit.MILLISECONDS.sleep(100);
+                tacticForBoss.startOathBreakersShame();
+                System.out.println("Пошел дамаг");
+                tacticForBoss.fullDamage();
+            }
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+class BossKite implements Runnable {
+    private TacticForBoss tacticForBoss;
+
+    BossKite(TacticForBoss tacticForBoss) {
+        this.tacticForBoss = tacticForBoss;
+    }
+
+    @Override
+    public void run() {
+        try {
+            while (!Thread.interrupted()) {
+                tacticForBoss.waitForOathBreakersShame();
+                System.out.println("Кайтим, пока не будет клятвы");
+                TimeUnit.MILLISECONDS.sleep(100);
+                tacticForBoss.oathBreakersShameEnded();
+            }
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+public class RaidToBoss {
+    public static void main(String[] args) throws InterruptedException {
+        TacticForBoss tacticForBoss = new TacticForBoss();
+        ExecutorService executorService = Executors.newCachedThreadPool();
+        executorService.execute(new BossKite(tacticForBoss));
+        executorService.execute(new BossAssail(tacticForBoss));
+        TimeUnit.SECONDS.sleep(2);
+        executorService.shutdownNow();
+    }
+}
+```
+Вывод:
+```
+Клятва пошла
+Пошел дамаг
+Кайтим, пока не будет клятвы
+Клятва пошла
+Пошел дамаг
+Кайтим, пока не будет клятвы
+Клятва пошла
+...
+Пошел дамаг
+Кайтим, пока не будет клятвы
+java.lang.InterruptedException
+...
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 961_
 
