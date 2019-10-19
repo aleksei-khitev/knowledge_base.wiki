@@ -230,6 +230,18 @@ public class RaidToBoss {
 Кайтим, пока не будет клятвы
 java.lang.InterruptedException
 ```
+Стоит обратить внимание на:
+* `Condition` получили из `lock`
+* если есть `Lock`, то `synchronized` нужно убрать
+* делая `lock.lock()` обязательно сделать дальне конструкцию
+```java
+try {
+    ...
+} finally {
+    lock.unlock();
+}
+```
+* как и с `wait()`, задача должна захватить блокировку до вызовов `await()`, `signal()`, `signalAll()`<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 969_
 
 ## Пропущенный сигналы
