@@ -54,7 +54,12 @@ System.out.println(bigger);
 // > 2147483647
 // > -4
 ```
-_Эккель Б. Философия Java. 4-е полное изд. Стр. 126_<br/>
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 126_
 
+## Конвертация времени
+```java
+TimeUnit.NANOSECONDS.convert(someValue, TimeUnit.MILLISECONDS)
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 989_
 
 [Назад (Core Java)](CoreJava)
