@@ -491,4 +491,133 @@ java.lang.InterruptedException: sleep interrupted
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 971_
 
+## Производители и потребители с несколькими состояниями на нескольких очередях
+```java
+enum TicketState {
+    OPEN, IN_PROGRESS, RESOLVED, ACCEPTED
+}
+```
+```java
+class Ticket {
+    private final int ticketNumber;
+    private TicketState state;
+
+    Ticket(int ticketNumber) {
+        this.ticketNumber = ticketNumber;
+        state = TicketState.OPEN;
+    }
+
+    void setState(TicketState state) { this.state = state; }
+
+    @Override
+    public String toString() {
+        return "Ticket{ticketNumber=" + ticketNumber + ", state=" + state + '}';
+    }
+}
+```
+```java
+class ProjectManager implements Runnable {
+    private final BlockingQueue<Ticket> queueForDevelopment;
+    private int nextKey = 1;
+
+    ProjectManager(BlockingQueue<Ticket> queueForDevelopment) {
+        this.queueForDevelopment = queueForDevelopment;
+    }
+
+    @Override
+    public void run() {
+        try {
+            while (!Thread.interrupted()) {
+                Ticket ticket = new Ticket(nextKey++);
+                System.out.println("Opened " + ticket);
+                queueForDevelopment.add(ticket);
+                TimeUnit.MILLISECONDS.sleep(200);
+            }
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+class Developer implements Runnable {
+    private final BlockingQueue<Ticket> queueForDevelopment;
+    private final BlockingQueue<Ticket> queueForQa;
+
+    Developer(BlockingQueue<Ticket> queueForDevelopment, BlockingQueue<Ticket> queueForQa) {
+        this.queueForDevelopment = queueForDevelopment;
+        this.queueForQa = queueForQa;
+    }
+
+    @Override
+    public void run() {
+        try {
+            while (!Thread.interrupted()) {
+                Ticket ticket = queueForDevelopment.take();
+                ticket.setState(TicketState.IN_PROGRESS);
+                System.out.println("Development started for " + ticket);
+                TimeUnit.MILLISECONDS.sleep(100);
+                ticket.setState(TicketState.RESOLVED);
+                System.out.println("Resolved " + ticket);
+                queueForQa.add(ticket);
+
+            }
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+class QaEngineer implements Runnable {
+    private final BlockingQueue<Ticket> queueForQa;
+
+    QaEngineer(BlockingQueue<Ticket> queueForQa) {
+        this.queueForQa = queueForQa;
+    }
+
+    @Override
+    public void run() {
+        try {
+            while (!Thread.interrupted()) {
+                Ticket ticket = queueForQa.take();
+                ticket.setState(TicketState.ACCEPTED);
+                System.out.println("Test complete for " + ticket);
+            }
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+public class Jira {
+    public static void main(String[] args) throws InterruptedException {
+        BlockingQueue<Ticket> queueForDevelopment = new LinkedBlockingQueue<>();
+        BlockingQueue<Ticket> queueForQa = new LinkedBlockingQueue<>();
+        ExecutorService executorService = Executors.newCachedThreadPool();
+        executorService.execute(new ProjectManager(queueForDevelopment));
+        executorService.execute(new Developer(queueForDevelopment, queueForQa));
+        executorService.execute(new QaEngineer(queueForQa));
+        TimeUnit.SECONDS.sleep(2);
+        executorService.shutdownNow();
+    }
+}
+```
+Вывод:
+```
+Opened Ticket{ticketNumber=1, state=OPEN}
+Development started for Ticket{ticketNumber=1, state=IN_PROGRESS}
+Resolved Ticket{ticketNumber=1, state=RESOLVED}
+Test complete for Ticket{ticketNumber=1, state=ACCEPTED}
+Opened Ticket{ticketNumber=2, state=OPEN}
+Development started for Ticket{ticketNumber=2, state=IN_PROGRESS}
+Resolved Ticket{ticketNumber=2, state=RESOLVED}
+...
+Resolved Ticket{ticketNumber=10, state=RESOLVED}
+Test complete for Ticket{ticketNumber=10, state=ACCEPTED}
+java.lang.InterruptedException
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 973_
+
 [Назад к многопточности](MultiThreading)
