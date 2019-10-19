@@ -133,7 +133,77 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 983
 Все задачи останавливаются у барьра, чтобы потом дружно двинуться вперед.<br/>
 В отличии от `CountDownLatch`, `CyclicBarrier` многоразовый.
 ```java
+class Participant implements Runnable {
+    private final int number;
+    private final CyclicBarrier barrier;
 
+    Participant(int number, CyclicBarrier barrier) {
+        this.number = number;
+        this.barrier = barrier;
+    }
+
+    @Override
+    public void run() {
+        try {
+            System.out.println(number + ": готов к старту.");
+            barrier.await();
+            System.out.println(number + ": побежал!");
+        } catch (InterruptedException | BrokenBarrierException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+public class HeroRace {
+    private static final int SQUAD_MEMBER_COUNT = 5;
+    public static void main(String[] args) throws InterruptedException {
+        CyclicBarrier barrier = prepareCyclicBarrier();
+        ExecutorService executorService = Executors.newCachedThreadPool();
+        for (int i = 0; i<10; i++) {
+            executorService.execute(new Participant(i, barrier));
+            TimeUnit.MILLISECONDS.sleep(50);
+        }
+        executorService.shutdown();
+    }
+
+    private static CyclicBarrier prepareCyclicBarrier() {
+        return new CyclicBarrier(SQUAD_MEMBER_COUNT, ()-> {
+            System.out.println("На старт!");
+            System.out.println("Внимание!");
+            System.out.println("Старт!");
+        });
+    }
+}
+```
+Вывод:
+```
+0: готов к старту.
+1: готов к старту.
+2: готов к старту.
+3: готов к старту.
+4: готов к старту.
+На старт!
+Внимание!
+Старт!
+4: побежал!
+0: побежал!
+2: побежал!
+1: побежал!
+3: побежал!
+5: готов к старту.
+6: готов к старту.
+7: готов к старту.
+8: готов к старту.
+9: готов к старту.
+На старт!
+Внимание!
+Старт!
+9: побежал!
+5: побежал!
+8: побежал!
+7: побежал!
+6: побежал!
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 985_
 
