@@ -420,7 +420,74 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 965
 Это можно реализовать используя интерфейс `java.util.concurrent.BlockingDeque`. Чаще всего используются реализации `LinkedBlockingQueue` (имеет неограниченный размер) или `ArrayBlockingQueue`(имеет ограниченный размер)<br/>
 Идея в том, что очереди приостанавливают задачу-потребителя, если задача пытается получить объект из пустой очереди ивозобновляют выполнение при появлении элементов.
 ```java
+class Developer implements Runnable {
+    private final BlockingQueue<Ticket> queue;
+    private int ticketKey;
 
+    Developer(BlockingQueue<Ticket> queue) {
+        this.queue = queue;
+    }
+
+    @Override
+    public void run() {
+        try {
+            while(!Thread.interrupted()) {
+                Ticket ticket = new Ticket(ticketKey++);
+                queue.add(ticket);
+                System.out.println("Resolved " + ticket);
+                TimeUnit.MILLISECONDS.sleep(100);
+            }
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+class QaEngineer implements Runnable {
+    private final BlockingQueue<Ticket> queue;
+
+    QaEngineer(BlockingQueue<Ticket> queue) {
+        this.queue = queue;
+    }
+
+    @Override
+    public void run() {
+        try {
+            while (!Thread.interrupted()) {
+                Ticket ticket = queue.take();
+                System.out.println("accepted " + ticket);
+            }
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+class Board {
+    public static void main(String[] args) throws InterruptedException {
+        BlockingQueue<Ticket> queue = new LinkedBlockingQueue<>();
+        ExecutorService executorService = Executors.newCachedThreadPool();
+        executorService.execute(new Developer(queue));
+        executorService.execute(new QaEngineer(queue));
+        TimeUnit.SECONDS.sleep(2);
+        executorService.shutdownNow();
+    }
+}
+```
+Вывод:
+```
+accepted Ticket{ticketNumber=0}
+Resolved Ticket{ticketNumber=0}
+Resolved Ticket{ticketNumber=1}
+accepted Ticket{ticketNumber=1}
+Resolved Ticket{ticketNumber=2}
+accepted Ticket{ticketNumber=2}
+...
+Resolved Ticket{ticketNumber=19}
+accepted Ticket{ticketNumber=19}
+java.lang.InterruptedException: sleep interrupted
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 971_
 
