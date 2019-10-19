@@ -36,26 +36,34 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 958
 * несколько задач могут ожидать одного объекта блокировки по одной причине и первая активизировавшаяся задача может изменить ситуацию. В этом случае (если текущая задача неспособна к выполнению задачи из-за изменившейся ситуации), задача снова должна быть приостановлена
 * нужно проверить, произошла ли активизация по правильной причине (при `notifyAll`) и если нет - снова вызвать `wait()`
 ```java
-class TacticForBoss {
+public interface TacticForBoss {
+    void startOathBreakersShame();
+    void oathBreakersShameEnded();
+    void waitForOathBreakersShame() throws InterruptedException;
+    void fullDamage() throws InterruptedException;
+}
+```
+```java
+class TacticForBossWithWaitNotify implements TacticForBoss {
     private boolean oathBreakersShameActive = false;
 
-    synchronized void startOathBreakersShame() {
+    public synchronized void startOathBreakersShame() {
         oathBreakersShameActive = true;
         notifyAll();
     }
 
-    synchronized void oathBreakersShameEnded() {
+    public synchronized void oathBreakersShameEnded() {
         oathBreakersShameActive = false;
         notifyAll();
     }
 
-    synchronized void waitForOathBreakersShame() throws InterruptedException {
+    public synchronized void waitForOathBreakersShame() throws InterruptedException {
         while (!oathBreakersShameActive) {
             wait();
         }
     }
 
-    synchronized void fullDamage() throws InterruptedException {
+    public synchronized void fullDamage() throws InterruptedException {
         while (oathBreakersShameActive) {
             wait();
         }
@@ -112,12 +120,16 @@ class BossKite implements Runnable {
 ```java
 public class RaidToBoss {
     public static void main(String[] args) throws InterruptedException {
-        TacticForBoss tacticForBoss = new TacticForBoss();
+        TacticForBoss tacticForBoss = getWithWaitAndNotify();
         ExecutorService executorService = Executors.newCachedThreadPool();
         executorService.execute(new BossKite(tacticForBoss));
         executorService.execute(new BossAssail(tacticForBoss));
         TimeUnit.SECONDS.sleep(2);
         executorService.shutdownNow();
+    }
+
+    private static TacticForBoss getWithWaitAndNotify() {
+        return new TacticForBossWithWaitNotify();
     }
 }
 ```
@@ -137,6 +149,88 @@ java.lang.InterruptedException
 ...
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 961_
+
+## Condition
+`Condition` - несложный класс, использующий мьютекс и обеспечивающий возможность приостановки задачи вызовом `await()`.<br/>
+Чтобы оповестить, что задачу можно продолжать, вызывается `signal()` или `signalAll()`<br/>
+Так можно переписать пример с рейдом на босса с использованим `Lock` и `Condition`
+```java
+public class TacticForBossWithConditionAndLock implements TacticForBoss {
+    private Lock lock = new ReentrantLock();
+    private Condition condition = lock.newCondition();
+    private boolean oathBreakersShameActive = false;
+
+    public void startOathBreakersShame() {
+        lock.lock();
+        try {
+            oathBreakersShameActive = true;
+            condition.signalAll();
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    public void oathBreakersShameEnded() {
+        lock.lock();
+        try {
+            oathBreakersShameActive = false;
+            condition.signalAll();
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    public void waitForOathBreakersShame() throws InterruptedException {
+        lock.lock();
+        try {
+            while (!oathBreakersShameActive) {
+                condition.await();
+            }
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    public void fullDamage() throws InterruptedException {
+        lock.lock();
+        try {
+            while (oathBreakersShameActive) {
+                condition.await();
+            }
+        } finally {
+            lock.unlock();
+        }
+    }
+}
+```
+```java
+public class RaidToBoss {
+    public static void main(String[] args) throws InterruptedException {
+        TacticForBoss tacticForBoss = getWithLockAndCondition();
+        ExecutorService executorService = Executors.newCachedThreadPool();
+        executorService.execute(new BossKite(tacticForBoss));
+        executorService.execute(new BossAssail(tacticForBoss));
+        TimeUnit.SECONDS.sleep(2);
+        executorService.shutdownNow();
+    }
+
+    private static TacticForBoss getWithLockAndCondition() {
+        return new TacticForBossWithConditionAndLock();
+    }
+}
+```
+Вывод
+```
+Клятва пошла
+Пошел дамаг
+Кайтим, пока не будет клятвы
+Клятва пошла
+...
+Пошел дамаг
+Кайтим, пока не будет клятвы
+java.lang.InterruptedException
+```
+_Эккель Б. Философия Java. 4-е полное изд. Стр. 969_
 
 ## Пропущенный сигналы
 ```java
@@ -308,13 +402,6 @@ while(conditionIsNotMet) {
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 965-968_
 
-## Condition
-`Condition` - несложный класс, использующий мьютекс и обеспечивающий возможность приостановки задачи вызовом `await()`.<br/>
-Чтобы оповестить, что задачу можно продолжать, вызывается `signal()` или `signalAll()`<br/>
-Так можно переписать пример с рейдом на босса с использованим `Lock` и `Condition`
-```java
 
-```
-_Эккель Б. Философия Java. 4-е полное изд. Стр. 969_
 
 [Назад к многопточности](MultiThreading)
