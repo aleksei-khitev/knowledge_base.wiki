@@ -214,6 +214,77 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 985
 Объект может быть извлечен из очереди только по истечении назначенной задержки. Очередь сортируется таким образом, что в ее начале размещается объект, с момента истечения задержки которого прошло наибольшее время.<br/>
 Можно сказать, что речь идет о формировании задач по степени неотложности. Получается разновидность приоритетной очереди<br/>
 Если ни у одного элемента задержка не прошла, начальный элемент остутствует, и вызов `poll()` вернет `null` (по этой причине нельзя помещать элементы `null`)
+```java
+public class DelayedTask implements Delayed {
+    private final int id;
+    private long startTime;
+
+    DelayedTask(int id, long startTime) {
+        this.id = id;
+        this.startTime = startTime;
+    }
+
+    @Override
+    public long getDelay(TimeUnit unit) {
+        long diff = startTime - System.currentTimeMillis();
+        return unit.convert(diff, TimeUnit.MILLISECONDS);
+    }
+
+    @Override
+    public int compareTo(Delayed o) {
+        return Comparator
+                .comparingLong(DelayedTask::getStartTime)
+                .compare(this, ( DelayedTask) o);
+    }
+
+    long getStartTime() {
+        return startTime;
+    }
+
+    @Override
+    public String toString() { return "DelayedTask{ id=" + id + ", startTime=" + startTime + '}'; }
+}
+```
+```java
+class DelayedTaskExecutor implements Runnable {
+    private final DelayQueue<DelayedTask> queue;
+
+    DelayedTaskExecutor(DelayQueue<DelayedTask> queue) {
+        this.queue = queue;
+    }
+
+    @Override
+    public void run() {
+        try {
+            while (!Thread.interrupted()) {
+                DelayedTask task = queue.take();
+                System.out.println("Выполнена задача " + task);
+            }
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+public class QueueLauncher {
+    public static void main(String[] args) {
+        DelayQueue<DelayedTask> queue = new DelayQueue<>();
+        ExecutorService executorService = Executors.newCachedThreadPool();
+        executorService.execute(new DelayedTaskExecutor(queue));
+        queue.add(new DelayedTask(3, 100));
+        queue.add(new DelayedTask(1, 70));
+        queue.add(new DelayedTask(4, 110));
+        executorService.shutdown();
+    }
+}
+```
+Вывод
+```
+Выполнена задача DelayedTask{ id=1, startTime=70}
+Выполнена задача DelayedTask{ id=3, startTime=100}
+Выполнена задача DelayedTask{ id=4, startTime=110}
+```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 987_
 
 [Назад к Многопоточности](MultiThreading)
