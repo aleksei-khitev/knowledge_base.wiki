@@ -6,7 +6,125 @@
 **Идея:** есть задачи, который должны выполнятся только после выполнения других нескольких задач (`n`). Создается `CountDownLatch` со значением `n`. Задачи, которые должны ожидать, вызывают `await()`, а задачи, от которых зависят первые - `CountDown()`
 `CountDownLatch` спроектирован для **одноразового** использования - сбросить его уже невозможно.
 ```java
+class Tank implements Runnable {
+    private final CountDownLatch countDownLatch;
 
+    Tank(CountDownLatch countDownLatch) {
+        this.countDownLatch = countDownLatch;
+    }
+
+    @Override
+    public void run() {
+        try {
+            System.out.println("Tank: generating agro");
+            TimeUnit.MILLISECONDS.sleep(100);
+            countDownLatch.countDown();
+            System.out.println("Tank: Ok, Boss and adds on me");
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+@Override
+public class Captain implements Runnable {
+...
+    @Override
+    public void run() {
+        try {
+            System.out.println("Captain: placing mark");
+            System.out.println("Captain: placing banner");
+            System.out.println("Captain: buffing");
+            System.out.println("Captain: starting oath breakers");
+            TimeUnit.MILLISECONDS.sleep(100);
+            countDownLatch.countDown();
+            System.out.println("Captain: I've finished!");
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+public class LoreMaster implements Runnable {
+...
+    @Override
+    public void run() {
+        try {
+            System.out.println("Lore Master: debuffing");
+            System.out.println("Lore Master: buffing");
+            System.out.println("Lore Master: controlling");
+            TimeUnit.MILLISECONDS.sleep(100);
+            countDownLatch.countDown();
+            System.out.println("Lore Master: I've finished!");
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+public class Champion implements Runnable {
+...
+    @Override
+    public void run() {
+        try {
+            System.out.println("Champion: Waiting");
+            countDownLatch.await();
+            System.out.println("Champion: Fight!!!");
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+public class Hunter implements Runnable {
+...
+    @Override
+    public void run() {
+        try {
+            System.out.println("Hunter: Waiting");
+            countDownLatch.await();
+            System.out.println("Hunter: Fight!!!");
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+public class Raid {
+    public static void main(String[] args) {
+        // ждем агро танка, бафы/дебафы/контроль от рц и хм
+        CountDownLatch countDownLatch = new CountDownLatch(3);
+        ExecutorService executorService = Executors.newCachedThreadPool();
+        executorService.execute(new Hunter(countDownLatch));
+        executorService.execute(new Champion(countDownLatch));
+        executorService.execute(new Tank(countDownLatch));
+        executorService.execute(new Captain(countDownLatch));
+        executorService.execute(new LoreMaster(countDownLatch));
+        executorService.shutdown();
+    
+```
+Вывод:
+```
+Hunter: Waiting
+Champion: Waiting
+Tank: generating agro
+Captain: placing mark
+Captain: placing banner
+Captain: buffing
+Captain: starting oath breakers
+Lore Master: debuffing
+Lore Master: buffing
+Lore Master: controlling
+Tank: Ok, Boss and adds on me
+Captain: I've finished!
+Lore Master: I've finished!
+Hunter: Fight!!!
+Champion: Fight!!!
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 916_
 
