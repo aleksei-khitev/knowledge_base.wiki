@@ -444,7 +444,47 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 989
 Обычная блокировка (`Lock`) или встроенная блокировка `synchronized` разрешает обращаться к ресурсу в любой момент времени только одной задаче.<br/>
 _Семафор со счетчиком_ разрешает `n` задачами обращаться к ресурсу одновременно. При этом объекты разрешений не используются
 ```java
+class WorkWithTicket implements Runnable {
+    private final int key;
+    private final Semaphore semaphore;
 
+    WorkWithTicket(int key, Semaphore semaphore) {
+        this.key = key;
+        this.semaphore = semaphore;
+    }
+
+    @Override
+    public void run() {
+        try {
+            semaphore.acquire();
+            System.out.println("Took in progress " + toString());
+            TimeUnit.MILLISECONDS.sleep(200);
+            System.out.println("Resolved " + toString());
+            semaphore.release();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public String toString() { return "Ticket{ key=" + key + '}'; }
+}
+```
+```java
+class KanbanBoard {
+    private static final int wipLimit = 3;
+
+    public static void main(String[] args) {
+        Semaphore semaphore = new Semaphore(wipLimit);
+        ExecutorService executorService = Executors.newCachedThreadPool();
+        for (int i=1; i<= 10; i++) {
+            WorkWithTicket workWithTicket = new WorkWithTicket(i, semaphore);
+            System.out.println("Заведен " + workWithTicket);
+            executorService.execute(workWithTicket);
+        }
+        executorService.shutdown();
+    }
+}
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 995_
 
