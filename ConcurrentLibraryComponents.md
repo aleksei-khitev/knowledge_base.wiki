@@ -420,6 +420,24 @@ public class Team {
     }
 }
 ```
+Вывод
+```
+PM: opened Ticket{key=1, name='Repair emailing', priority=HIGH, status=OPENED}
+PM: opened Ticket{key=2, name='Change label', priority=LOW, status=OPENED}
+PM: opened Ticket{key=3, name='Fix memory issue', priority=BLOCKER, status=OPENED}
+D: started working with Ticket{key=3, name='Fix memory issue', priority=BLOCKER, status=IN_PROGRESS}
+D: fixed Ticket{key=3, name='Fix memory issue', priority=BLOCKER, status=RESOLVED}
+D: started working with Ticket{key=1, name='Repair emailing', priority=HIGH, status=IN_PROGRESS}
+QA: started verification of Ticket{key=3, name='Fix memory issue', priority=BLOCKER, status=RESOLVED}
+D: fixed Ticket{key=1, name='Repair emailing', priority=HIGH, status=RESOLVED}
+D: started working with Ticket{key=2, name='Change label', priority=LOW, status=IN_PROGRESS}
+QA: closed Ticket{key=3, name='Fix memory issue', priority=BLOCKER, status=ACCEPTED}
+QA: started verification of Ticket{key=1, name='Repair emailing', priority=HIGH, status=RESOLVED}
+D: fixed Ticket{key=2, name='Change label', priority=LOW, status=RESOLVED}
+QA: closed Ticket{key=1, name='Repair emailing', priority=HIGH, status=ACCEPTED}
+QA: started verification of Ticket{key=2, name='Change label', priority=LOW, status=RESOLVED}
+QA: closed Ticket{key=2, name='Change label', priority=LOW, status=ACCEPTED}
+```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 989_
 
 [Назад к Многопоточности](MultiThreading)
