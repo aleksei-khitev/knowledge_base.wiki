@@ -492,7 +492,92 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 995
 `Exchanger` - это барьер, который меняет местами объекты двух задач. Когда задача входит в барьер, она использует один объект,а при выходе его место занимает объект, ранее удерживаемый другой задачей.<br/>
 Как правило, это используетс, когда одна задача выполняет затратные операции на создание объектов, а другая задача эти объекты потребляет. Таким образом, использование объектов может быть паралельно с созданием новых.
 ```java
+class Ship {
+    private final int shipSerialNumber;
 
+    Ship(int shipSerialNumber) {
+        this.shipSerialNumber = shipSerialNumber;
+    }
+
+    @Override
+    public String toString() { return "Ship{shipSerialNumber=" + shipSerialNumber + '}'; }
+}
+```
+```java
+class ShipYard implements Runnable {
+    private final Exchanger<Ship> exchanger;
+    private int shipSerialNumber = 1;
+
+    ShipYard(Exchanger<Ship> exchanger) {
+        this.exchanger = exchanger;
+    }
+
+    @Override
+    public void run() {
+        try {
+            while (!Thread.interrupted()) {
+                Ship newShip = new Ship(shipSerialNumber++);
+                TimeUnit.MILLISECONDS.sleep(100);
+                exchanger.exchange(newShip);
+            }
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+class Fleet implements Runnable {
+    private final Exchanger<Ship> exchanger;
+    private final List<Ship> ships;
+
+    Fleet(Exchanger<Ship> exchanger) {
+        this.exchanger = exchanger;
+        this.ships = new ArrayList<>();
+    }
+
+    @Override
+    public void run() {
+        try {
+            while (!Thread.interrupted()) {
+                Ship ship = exchanger.exchange(null);
+                ships.add(ship);
+                System.out.println("Fleet elements: " + ships);
+                System.out.println("Fleet moved to an operation");
+                TimeUnit.MILLISECONDS.sleep(50);
+                System.out.println("Fleet returned");
+            }
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+class HeadQuarters {
+    public static void main(String[] args) throws InterruptedException {
+        Exchanger<Ship> exchanger = new Exchanger<>();
+        ExecutorService executorService = Executors.newCachedThreadPool();
+        executorService.execute(new ShipYard(exchanger));
+        executorService.execute(new Fleet(exchanger));
+        TimeUnit.SECONDS.sleep(2);
+        executorService.shutdownNow();
+    }
+}
+```
+Вывод
+```
+Fleet elements: [Ship{shipSerialNumber=1}]
+Fleet moved to an operation
+Fleet returned
+Fleet elements: [Ship{shipSerialNumber=1}, Ship{shipSerialNumber=2}]
+Fleet moved to an operation
+Fleet returned
+...
+Fleet elements: [Ship{shipSerialNumber=1}, Ship{shipSerialNumber=2}, Ship{shipSerialNumber=3}, Ship{shipSerialNumber=4}, Ship{shipSerialNumber=5}, Ship{shipSerialNumber=6}, Ship{shipSerialNumber=7}, Ship{shipSerialNumber=8}, Ship{shipSerialNumber=9}, Ship{shipSerialNumber=10}, Ship{shipSerialNumber=11}, Ship{shipSerialNumber=12}, Ship{shipSerialNumber=13}, Ship{shipSerialNumber=14}, Ship{shipSerialNumber=15}, Ship{shipSerialNumber=16}, Ship{shipSerialNumber=17}, Ship{shipSerialNumber=18}, Ship{shipSerialNumber=19}]
+Fleet moved to an operation
+Fleet returned
+java.lang.InterruptedException: sleep interrupted
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 998_
 
