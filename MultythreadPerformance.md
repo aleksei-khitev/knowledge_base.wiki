@@ -5,4 +5,7 @@
 В итоге, решения с `Lock` обычно существенно превосходят по эффективности решения с `synchronized`, а дополнительные затраты при использовании `synchronized` изменяются в широких пределах, тогда как в решениях с `Lock` они относительно постоянны.<br/>
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 1020-1021_
 
+## Сравнение Производительности java.util.concurrent и synchronized-контейнеров
+https://github.com/aleksei-khitev/knowledge_base/wiki/ConcurrentDataStructures
+
 [Назад к многопточности](MultiThreading)
