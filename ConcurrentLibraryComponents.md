@@ -290,7 +290,135 @@ _Эккель Б. Философия Java. 4-е полное изд. Стр. 987
 ## PriorityBlockingQueue
 По сути это приоритетная очередь с блокирующими операциями выборки.
 ```java
+public enum TicketStatus { OPENED, IN_PROGRESS, RESOLVED, ACCEPTED }
+```
+```java
+enum TicketPriority { LOW, MIDDLE, HIGH, BLOCKER }
+```
+```java
+class Ticket implements Comparable<Ticket> {
+    private final int key;
+    private final String name;
+    private final TicketPriority priority;
+    private TicketStatus status;
 
+    Ticket(int key, String name, TicketPriority priority) {
+        this.key = key;
+        this.name = name;
+        this.priority = priority;
+        status = TicketStatus.OPENED;
+    }
+
+    void setStatus(TicketStatus status) { this.status = status; }
+
+    TicketPriority getPriority() { return priority; }
+
+    @Override
+    public String toString() {
+        return "Ticket{key=" + key + ", name='" + name + '\'' +
+                ", priority=" + priority + ", status=" + status + '}'; }
+
+    @Override
+    public int compareTo(Ticket o) {
+        return Comparator.comparing(Ticket::getPriority).reversed()
+                .compare(this, o);
+    }
+}
+```
+```java
+class ProjectManager implements Runnable {
+    private final PriorityBlockingQueue<Ticket> developmentQueue;
+
+    ProjectManager(PriorityBlockingQueue<Ticket> developmentQueue) {
+        this.developmentQueue = developmentQueue;
+    }
+
+    @Override
+    public void run() {
+        try {
+            Ticket ticket1 = new Ticket(1, "Repair emailing", HIGH);
+            System.out.println("PM: opened " + ticket1);
+            developmentQueue.add(ticket1);
+            TimeUnit.MILLISECONDS.sleep(200);
+            Ticket ticket2 = new Ticket(2, "Change label", LOW);
+            System.out.println("PM: opened " + ticket2);
+            developmentQueue.add(ticket2);
+            TimeUnit.MILLISECONDS.sleep(200);
+            Ticket ticket3 = new Ticket(3, "Fix memory issue", BLOCKER);
+            System.out.println("PM: opened " + ticket3);
+            developmentQueue.add(ticket3);
+            TimeUnit.MILLISECONDS.sleep(200);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+class Developer implements Runnable {
+    private final PriorityBlockingQueue<Ticket> developmentQueue;
+    private final PriorityBlockingQueue<Ticket> testingQueue;
+
+    Developer(PriorityBlockingQueue<Ticket> developmentQueue, PriorityBlockingQueue<Ticket> testingQueue) {
+        this.developmentQueue = developmentQueue;
+        this.testingQueue = testingQueue;
+    }
+
+    @Override
+    public void run() {
+        try {
+            while(!Thread.interrupted()) {
+                Ticket ticket = developmentQueue.take();
+                ticket.setStatus(IN_PROGRESS);
+                System.out.println("D: started working with " + ticket);
+                TimeUnit.MILLISECONDS.sleep(200);
+                ticket.setStatus(RESOLVED);
+                System.out.println("D: fixed " + ticket);
+                testingQueue.add(ticket);
+            }
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+class QaEngineer implements Runnable {
+    private final PriorityBlockingQueue<Ticket> testingQueue;
+
+    QaEngineer(PriorityBlockingQueue<Ticket> testingQueue) {
+        this.testingQueue = testingQueue;
+    }
+
+    @Override
+    public void run() {
+        try {
+            while (!Thread.interrupted()) {
+                Ticket ticket = testingQueue.take();
+                System.out.println("QA: started verification of " + ticket);
+                TimeUnit.MILLISECONDS.sleep(200);
+                ticket.setStatus(ACCEPTED);
+                System.out.println("QA: closed " + ticket);
+            }
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+```java
+public class Team {
+    public static void main(String[] args) throws InterruptedException {
+        PriorityBlockingQueue<Ticket> developmentQueue = new PriorityBlockingQueue<>();
+        PriorityBlockingQueue<Ticket> testingQueue = new PriorityBlockingQueue<>();
+        ExecutorService executorService = Executors.newCachedThreadPool();
+        executorService.execute(new ProjectManager(developmentQueue));
+        TimeUnit.SECONDS.sleep(3);
+        executorService.execute(new Developer(developmentQueue, testingQueue));
+        executorService.execute(new QaEngineer(testingQueue));
+        executorService.shutdown();
+    }
+}
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 989_
 
