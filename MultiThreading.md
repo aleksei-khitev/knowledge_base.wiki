@@ -5,6 +5,7 @@
 * [Состояния потока, завершение при блокировке](ThreadStatesAndInterrupting)
 * [Взаимодействие с помощью wait, notify, signal, await](InteractionWithWaitNotifySignalAwait)
 * [Компоненты java.util.concurrent.library](ConcurrentLibraryComponents)
+* [Структуры данных java.util.concurrent](ConcurrentDataStructures)
 * [Производительность](MultythreadPerformance)
 
 ## Группы потоков
