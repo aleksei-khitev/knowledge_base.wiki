@@ -71,28 +71,40 @@ _Шилдт Г. Java. Полное руководство. 8-е изд. Стр. 
 Преимущество стратегии заключается в том, что обработка может осуществляться паралельно.<br/>
 Одним из ключевых моментов наилучшего использования тратегии является правильное определение порогового значения, после которого прекращается деление и начинается последовательная обработка.
 ```java
-class CrowdToRaidGroups extends RecursiveTask<Integer> {
-    static final int RAID_GROUP_MATE_LIMIT = 6;
+public interface GroupToRaidDivider {
+    default Integer mateCountInFirstHalf(Integer crowd) { return crowd / 2; }
+
+    default Integer mateCountInSecondHalf(Integer crowd, Integer forstPartMateCount) {
+        return crowd - forstPartMateCount;
+    }
+
+    default boolean underRaidGroupMateLimit (Integer crowd) {
+        return crowd <= RAID_GROUP_MATE_LIMIT;
+    }
+}
+```
+```java
+class CrowdToRaidGroupsTask extends RecursiveTask<Integer> implements GroupToRaidDivider {
     private final Integer crowd;
 
-    CrowdToRaidGroups(Integer crowd) {
+    CrowdToRaidGroupsTask(Integer crowd) {
         this.crowd = crowd;
     }
 
     @Override
     protected Integer compute() {
-        if (crowd <= RAID_GROUP_MATE_LIMIT) {
+        if (underRaidGroupMateLimit(crowd)) {
             return 1;
         } else {
-            Integer firstHalfOfMates = mateCountInFirstHalf();
-            Integer secondHalfOfMates = mateCountInSecondHalf(firstHalfOfMates);
-            CrowdToRaidGroups firstPartTask = prepareTaskForHalfMates(firstHalfOfMates);
-            CrowdToRaidGroups secondPartTask = prepareTaskForHalfMates(secondHalfOfMates);
-            
+            Integer firstHalfOfMates = mateCountInFirstHalf(crowd);
+            Integer secondHalfOfMates = mateCountInSecondHalf(crowd, firstHalfOfMates);
+            CrowdToRaidGroupsTask firstPartTask = prepareTaskForHalfMates(firstHalfOfMates);
+            CrowdToRaidGroupsTask secondPartTask = prepareTaskForHalfMates(secondHalfOfMates);
+
             // Запуск подзадач ветвления
             firstPartTask.fork();
             secondPartTask.fork();
-            
+
             // Ожидание заверения и получение результата
             Integer firstPartGroupsNumber = firstPartTask.join();
             Integer secondPartGroupsNumber = secondPartTask.join();
@@ -100,25 +112,48 @@ class CrowdToRaidGroups extends RecursiveTask<Integer> {
         }
     }
 
-    private CrowdToRaidGroups prepareTaskForHalfMates(Integer halfOfMates) {
-        return new CrowdToRaidGroups(halfOfMates);
+    private CrowdToRaidGroupsTask prepareTaskForHalfMates(Integer halfOfMates) {
+        return new CrowdToRaidGroupsTask(halfOfMates);
+    }
+}
+```
+```java
+class CrowdToRaidGroupsAction extends RecursiveAction implements GroupToRaidDivider {
+    private final Integer crowd;
+
+    CrowdToRaidGroupsAction(Integer crowd) { this.crowd = crowd; }
+
+    @Override
+    protected void compute() {
+        if (underRaidGroupMateLimit(crowd)) {
+            System.out.println("В группе " + crowd + " человек");
+        } else {
+            Integer firstHalfOfMates = mateCountInFirstHalf(crowd);
+            Integer secondHalfOfMates = mateCountInSecondHalf(crowd, firstHalfOfMates);
+            CrowdToRaidGroupsAction firstPartTask = prepareActionForHalfMates(firstHalfOfMates);
+            CrowdToRaidGroupsAction secondPartTask = prepareActionForHalfMates(secondHalfOfMates);
+            invokeAll(firstPartTask, secondPartTask);
+        }
     }
 
-    private Integer mateCountInFirstHalf() { return crowd / 2; }
-
-    private Integer mateCountInSecondHalf(Integer forstPartMateCount) { return crowd - forstPartMateCount; }
+    private CrowdToRaidGroupsAction prepareActionForHalfMates(Integer halfOfMates) {
+        return new CrowdToRaidGroupsAction(halfOfMates);
+    }
 }
 ```
 ```java
 class RaidFormer {
     private static final Integer crowdMateNumber = 23;
+    static final int RAID_GROUP_MATE_LIMIT = 6;
+
     public static void main(String[] args) {
         ForkJoinPool pool = new ForkJoinPool();
         System.out.println("Решили собрать пикапный рейд из " + crowdMateNumber);
         System.out.println("Максимальное число людей в группе "
-                + CrowdToRaidGroups.RAID_GROUP_MATE_LIMIT);
-        int raidGroupCount = pool.invoke(new CrowdToRaidGroups(crowdMateNumber));
+                + RAID_GROUP_MATE_LIMIT);
+        Integer raidGroupCount = pool.invoke(new CrowdToRaidGroupsTask(crowdMateNumber));
         System.out.println("Получился рейд из " + raidGroupCount + " груп");
+        pool.execute(new CrowdToRaidGroupsAction(crowdMateNumber));
     }
 }
 ```
@@ -127,6 +162,10 @@ class RaidFormer {
 Решили собрать пикапный рейд из 23
 Максимальное число людей в группе 6
 Получился рейд из 4 груп
+В группе 6 человек
+В группе 6 человек
+В группе 6 человек
+В группе 5 человек
 ```
 _Шилдт Г. Java. Полное руководство. 8-е изд. Стр. 904-905_
 
