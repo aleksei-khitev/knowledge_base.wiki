@@ -156,7 +156,7 @@ class RaidFormer {
                 + RAID_GROUP_MATE_LIMIT);
         Integer raidGroupCount = pool.invoke(new CrowdToRaidGroupsTask(crowdMateNumber));
         System.out.println("Получился рейд из " + raidGroupCount + " груп");
-        pool.execute(new CrowdToRaidGroupsAction(crowdMateNumber));
+        pool.invoke(new CrowdToRaidGroupsAction(crowdMateNumber));
     }
 }
 ```
@@ -176,7 +176,23 @@ class RaidFormer {
 _Шилдт Г. Java. Полное руководство. 8-е изд. Стр. 907, 912_
 
 ## Асинхронное выполнение задач
-
+при использовании у `ForkJoinPool` метода `invoke(...)` вызывающий поток не завершается, пока задача не закончится<br/>
+Чтобы запустить задачу асинхронно, нужно использовать `execute(...)`<br/>
+Если в `CrowdToRaidGroupsAction` добавить 
+```java
+        try { TimeUnit.MILLISECONDS.sleep(100);
+        } catch (InterruptedException e) { e.printStackTrace(); }
+```
+и в `RaidFormer` зименить вызов `CrowdToRaidGroupsAction`с `invoke` на `execute`
+```java
+pool.execute(new CrowdToRaidGroupsAction(crowdMateNumber));
+```
+Ни один `Action` вывести ничего не успет, так как это поток демон и при использовании `execute(...)`, демоны будут автоматически завершены при завершении пользовательского потока. Вывод:
+```
+Решили собрать пикапный рейд из 23
+Максимальное число людей в группе 6
+Получился рейд из 4 груп
+```
 _Шилдт Г. Java. Полное руководство. 8-е изд. Стр. 912-913_
 
 [Назад к Многопоточности](MultiThreading)
