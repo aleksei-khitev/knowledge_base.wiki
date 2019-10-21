@@ -70,6 +70,48 @@ _Шилдт Г. Java. Полное руководство. 8-е изд. Стр. 
 Стратегия "разделяй и властвуй" подразумевает разделение адач на подзадачи, пока их размер не станет достаточно маленьким для последовательной обработки.<br/>
 Преимущество стратегии заключается в том, что обработка может осуществляться паралельно.<br/>
 Одним из ключевых моментов наилучшего использования тратегии является правильное определение порогового значения, после которого прекращается деление и начинается последовательная обработка.
+```java
+class CrowdToRaidGroups extends RecursiveTask<Integer> {
+    static final int RAID_GROUP_MATE_LIMIT = 6;
+    private final int crowd;
+
+    CrowdToRaidGroups(int crowd) {
+        this.crowd = crowd;
+    }
+
+    @Override
+    protected Integer compute() {
+        if (crowd <= RAID_GROUP_MATE_LIMIT) {
+            return 1;
+        } else {
+            int firstPart = crowd / 2;
+            int secondPart = crowd - firstPart;
+            int firstPartGroupsNumber = new CrowdToRaidGroups(firstPart).compute();
+            int secondPartGroupsNumber = new CrowdToRaidGroups(secondPart).compute();
+            return firstPartGroupsNumber + secondPartGroupsNumber;
+        }
+    }
+}
+```
+```java
+class RaidFormer {
+    private static final Integer crowdMateNumber = 23;
+    public static void main(String[] args) {
+        ForkJoinPool pool = new ForkJoinPool();
+        System.out.println("Решили собрать пикапный рейд из " + crowdMateNumber);
+        System.out.println("Максимальное число людей в группе "
+                + CrowdToRaidGroups.RAID_GROUP_MATE_LIMIT);
+        int raidGroupCount = pool.invoke(new CrowdToRaidGroups(crowdMateNumber));
+        System.out.println("Получился рейд из " + raidGroupCount + " груп");
+    }
+}
+```
+Вывод
+```
+Решили собрать пикапный рейд из 23
+Максимальное число людей в группе 6
+Получился рейд из 4 груп
+```
 _Шилдт Г. Java. Полное руководство. 8-е изд. Стр. 904-905_
 
 [Назад к Многопоточности](MultiThreading)
