@@ -73,9 +73,9 @@ _Шилдт Г. Java. Полное руководство. 8-е изд. Стр. 
 ```java
 class CrowdToRaidGroups extends RecursiveTask<Integer> {
     static final int RAID_GROUP_MATE_LIMIT = 6;
-    private final int crowd;
+    private final Integer crowd;
 
-    CrowdToRaidGroups(int crowd) {
+    CrowdToRaidGroups(Integer crowd) {
         this.crowd = crowd;
     }
 
@@ -84,10 +84,10 @@ class CrowdToRaidGroups extends RecursiveTask<Integer> {
         if (crowd <= RAID_GROUP_MATE_LIMIT) {
             return 1;
         } else {
-            int firstPart = crowd / 2;
-            int secondPart = crowd - firstPart;
-            int firstPartGroupsNumber = new CrowdToRaidGroups(firstPart).compute();
-            int secondPartGroupsNumber = new CrowdToRaidGroups(secondPart).compute();
+            Integer firstPart = crowd / 2;
+            Integer secondPart = crowd - firstPart;
+            Integer firstPartGroupsNumber = new CrowdToRaidGroups(firstPart).compute();
+            Integer secondPartGroupsNumber = new CrowdToRaidGroups(secondPart).compute();
             return firstPartGroupsNumber + secondPartGroupsNumber;
         }
     }
