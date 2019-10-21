@@ -84,13 +84,29 @@ class CrowdToRaidGroups extends RecursiveTask<Integer> {
         if (crowd <= RAID_GROUP_MATE_LIMIT) {
             return 1;
         } else {
-            Integer firstPart = crowd / 2;
-            Integer secondPart = crowd - firstPart;
-            Integer firstPartGroupsNumber = new CrowdToRaidGroups(firstPart).compute();
-            Integer secondPartGroupsNumber = new CrowdToRaidGroups(secondPart).compute();
+            Integer firstHalfOfMates = mateCountInFirstHalf();
+            Integer secondHalfOfMates = mateCountInSecondHalf(firstHalfOfMates);
+            CrowdToRaidGroups firstPartTask = prepareTaskForHalfMates(firstHalfOfMates);
+            CrowdToRaidGroups secondPartTask = prepareTaskForHalfMates(secondHalfOfMates);
+            
+            // Запуск подзадач ветвления
+            firstPartTask.fork();
+            secondPartTask.fork();
+            
+            // Ожидание заверения и получение результата
+            Integer firstPartGroupsNumber = firstPartTask.join();
+            Integer secondPartGroupsNumber = secondPartTask.join();
             return firstPartGroupsNumber + secondPartGroupsNumber;
         }
     }
+
+    private CrowdToRaidGroups prepareTaskForHalfMates(Integer halfOfMates) {
+        return new CrowdToRaidGroups(halfOfMates);
+    }
+
+    private Integer mateCountInFirstHalf() { return crowd / 2; }
+
+    private Integer mateCountInSecondHalf(Integer forstPartMateCount) { return crowd - forstPartMateCount; }
 }
 ```
 ```java
