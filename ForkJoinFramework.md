@@ -216,4 +216,34 @@ _Шилдт Г. Java. Полное руководство. 8-е изд. Стр. 
 Однако, любая модификация данных не будет отменена<br/>
 _Шилдт Г. Java. Полное руководство. 8-е изд. Стр. 913_
 
+## Преобразование Runnable и Callable к ForkJoinTask
+`Runnable` и `Callable` можно преобразовать в `ForkJoinTask` при помощи метода
+```java
+public abstract class ForkJoinTask<V> implements Future<V>, Serializable {
+...
+    public static <T> ForkJoinTask<T> adapt(Callable<? extends T> callable) {...}
+    public static ForkJoinTask<?> adapt(Runnable runnable) {...}
+...
+}
+```
+_Шилдт Г. Java. Полное руководство. 8-е изд. Стр. 914_
+
+## Получение примерного списка задач в очереди
+Для этого можно вызвать `getQueueTaskCount()` у `ForkJoinTask` или `ForkJoinPool`<br/>
+_Шилдт Г. Java. Полное руководство. 8-е изд. Стр. 914_
+
+## Тихий запуск
+Чтобы задача не передавала результат и не возвращала исключений, можно использовать методы `quietlyJoin()` и `quietlyInvoke()`<br/>
+_Шилдт Г. Java. Полное руководство. 8-е изд. Стр. 914_
+
+## Состояние пула
+| Метод | Описание |
+| --- | --- |
+| `isQuiescent()` | Не бездействует ли поток |
+| `getPoolSize()` | Количество рабочих потоков |
+| `isShutdown()` | Закрывается ли пулл |
+| `isTerminated()` | Закрыт ли пулл |
+
+_Шилдт Г. Java. Полное руководство. 8-е изд. Стр. 915_
+
 [Назад к Многопоточности](MultiThreading)
