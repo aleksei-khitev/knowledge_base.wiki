@@ -111,4 +111,23 @@ public class Fleet {
 ```
 _Коузен К. Современный Java: Рецепты программирования. Стр. 206-207_
 
+## Отличие get() и join()
+В методе `get()` объявлено проверяемое исключение `ExecutionException`<br/>
+Метод `join()` отличается только тем, что при исключительном завершении возбуждает неконтролируемое исключение `CompletionException` (причиной которого также является оригинальное исключение
+```java
+public class CompletableFuture<T> implements Future<T>, CompletionStage<T> {
+    ...
+    public T get() throws InterruptedException, ExecutionException
+    ...
+    /** ...
+     * @throws CancellationException if the computation was cancelled
+     * @throws CompletionException if this future completed
+     * exceptionally or a completion computation threw an exception
+     */
+    public T join()
+    ...
+}
+```
+_Коузен К. Современный Java: Рецепты программирования. Стр. 208_
+
 [назад к Многопоточности](MultiThreading)
