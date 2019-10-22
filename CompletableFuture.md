@@ -190,11 +190,67 @@ public class ShipCaptain {
 Видимо, по аналогии с [ForkJoinPool.execute(...)](https://github.com/aleksei-khitev/knowledge_base/wiki/ForkJoinFramework) асинхронные задачи являются демонами и завершаются, когда завершается вызывающий поток<br/>
 _Коузен К. Современный Java: Рецепты программирования. Стр. 209_
 
-## вязывание задач вместе через thenApply(), thenCompose(), thenRun()
+## Связывание задач вместе через thenApply(), thenCompose(), thenRun()
 Отличная особенность `CompletableFuture` состоит в том, что можно с его помощью связывать вместе объекты `Future`<br/>
 Можно создать несколько объектов `Future`, а замтем организовать их совместную работу так, что завершение одного станет сигналом для выполнени другого и так далее.<br/>
-```java
+_Коузен К. Современный Java: Рецепты программирования. Стр. 210_
 
+## thenApply(), когда ожидается какой то возврат
+```java
+public class PreparingScienceArticle {
+    public static void main(String[] args) {
+        Article printedArticle = CompletableFuture
+                .supplyAsync(() -> {
+                    Article article = new Article();
+                    article.theme = "Важная проблема";
+                    System.out.println("Оговорена тема с научным руководителем");
+                    return article;
+                })
+                .thenApply((article) -> {
+                    article.magazine = "Журнал ПИ";
+                    System.out.println("Найден подходящий журнал");
+                    return article;
+                })
+                .thenApply((article) -> {
+                    article.text = "Много умных идей";
+                    System.out.println("Статья написана");
+                    return article;
+                })
+                .thenApply((article) -> {
+                    article.recommendations = "Поправить тут и там";
+                    System.out.println("Научный руководитель составил рекоммендации");
+                    return article;
+                })
+                .thenApply((article) -> {
+                    article.text = "Правильно изложенный умные мысли";
+                    System.out.println("Проблемы в статье устранены");
+                    return article;
+                })
+                .thenApply((article) -> {
+                    System.out.println("Статья отправлена в печать");
+                    return article;
+                })
+                .join();
+        System.out.println(printedArticle);
+    }
+
+    private static class Article {
+        private String theme;
+        private String magazine;
+        private String text;
+        private String recommendations;
+
+        @Override
+        public String toString() {
+            return "Article{" +
+                    "theme='" + theme + '\'' +
+                    ", magazine='" + magazine + '\'' +
+                    ", text='" + text + '\'' +
+                    ", recommendations='" + recommendations + '\'' +
+                    '}';
+        }
+    }
+}
 ```
 _Коузен К. Современный Java: Рецепты программирования. Стр. 210_
 
