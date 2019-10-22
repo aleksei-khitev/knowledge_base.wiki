@@ -133,6 +133,30 @@ _Коузен К. Современный Java: Рецепты программи
 ## Отмена выполнения
 Объект `CompletableFuture` можно отменить методом `cancel()`, принимающим параметр `boolean`<br/>
 Если `Future` еще не завершен, , этот метод завершиться с исключением `CancellationException`<br/>
+Аргументна данный момент игнорируется
+```java
+public class CancelLongOperation {
+    public static void main(String[] args) {
+        CompletableFuture<String> lineFromTooSlowSource = CompletableFuture.supplyAsync(() -> {
+            try {
+                TimeUnit.SECONDS.sleep(5);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            return "Long wawited line";
+        });
+        lineFromTooSlowSource.cancel(true);
+        lineFromTooSlowSource.join();
+    }
+}
+```
+Вывод
+```
+Exception in thread "main" java.util.concurrent.CancellationException
+	at java.util.concurrent.CompletableFuture.cancel(CompletableFuture.java:2263)
+	at ru.akhitev.kb.java6.multithreading.completable_future.CancelLongOperation.main(CancelLongOperation.java:16)
+```
+Чтобы увидеть исключение, нужно вызвать `join()` или `get()`. Именно в этот момент станет ясно, что операция отменена<br/>
 _Коузен К. Современный Java: Рецепты программирования. Стр. 213_
 
 ## runAsync(...) и supplyAsync(...), общий ForkJoinPool и Executor
