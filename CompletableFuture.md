@@ -117,17 +117,37 @@ _Коузен К. Современный Java: Рецепты программи
 ```java
 public class CompletableFuture<T> implements Future<T>, CompletionStage<T> {
     ...
-    public T get() throws InterruptedException, ExecutionException
+    public T get() throws InterruptedException, ExecutionException {...}
     ...
     /** ...
-     * @throws CancellationException if the computation was cancelled
      * @throws CompletionException if this future completed
      * exceptionally or a completion computation threw an exception
      */
-    public T join()
+    public T join() {...}
     ...
 }
 ```
 _Коузен К. Современный Java: Рецепты программирования. Стр. 208_
+
+## runAsync(...) и supplyAsync(...), общий ForkJoinPool и Executor
+Методы `runAsync(...)` полезны, если возвращать ничего не нужно<br/>
+Методы `supplyAsync(...)` возвращают объект, получая его от заданного поставщика `Supplier`
+```java
+public class CompletableFuture<T> implements Future<T>, CompletionStage<T> {
+    ...
+    public static CompletableFuture<Void> runAsync(Runnable runnable) {...}
+    public static CompletableFuture<Void> runAsync(Runnable runnable,
+                                                   Executor executor) {...}
+    ...
+    public static <U> CompletableFuture<U> supplyAsync(Supplier<U> supplier) {...}
+    public static <U> CompletableFuture<U> supplyAsync(Supplier<U> supplier,
+                                                       Executor executor) {...}
+    ...
+}
+```
+В методах с одним аргументом используется общий пулл `ForkJoinPool`<br/>
+В версии с двумя аргументами, можно передать свой `Executor`<br/>
+
+_Коузен К. Современный Java: Рецепты программирования. Стр. 209_
 
 [назад к Многопоточности](MultiThreading)
