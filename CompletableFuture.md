@@ -1,0 +1,109 @@
+# CompletableFuture
+## Краткое описание CompletableFuture
+Класс `CompletableFuture` реализует интерфейсы `Future` и `CompletionStage` (содержащий методы на разные случаи жизни).<br/>
+Главное преимущество, `CompletableFuture` в том, что он позволяет координировать действия без написания вложенных обтаных вызовов<br/>
+_Коузен К. Современный Java: Рецепты программирования. Стр. 206_
+
+## Завершение CompletableFuture
+
+```java
+class Ship {
+    private final String name;
+    private int hull;
+
+    Ship(String name) { this.name = name; }
+
+    int getHull() { return hull; }
+
+    void setHull(int hull) { this.hull = hull; }
+
+    @Override
+    public String toString() {
+        return "Ship{name='" + name + "', hull=" + hull + '}';
+    }
+}
+```
+```java
+class ShipRepairYard {
+    private static final int REPAIRABLE_HULL_LIMIT = 15;
+    private static final int REPAIR_HULL_NOT_NEED_LIMIT = 80;
+
+    CompletableFuture<Ship> repairShip(Ship ship) {
+        CompletableFuture<Ship> completableFuture = new CompletableFuture<>();
+        if (ship.getHull() <= REPAIRABLE_HULL_LIMIT) {
+            completableFuture = unRepairable(ship);
+        } else if (ship.getHull() >= REPAIR_HULL_NOT_NEED_LIMIT) {
+            completableFuture = noNeedToRepair(ship);
+        } else {
+            completableFuture = repair(ship);
+        }
+        return completableFuture;
+    }
+
+    /** Вставляем исключение в CompletableFuture. Потом ловится как ExecutionException */
+    private CompletableFuture<Ship> unRepairable(Ship ship) {
+        CompletableFuture<Ship> completableFuture = new CompletableFuture<>();
+        completableFuture.completeExceptionally(
+                new RuntimeException(ship + " не поддается починка", null));
+        return completableFuture;
+    }
+
+    /** Создаем на основе уже выислинного значения */
+    private CompletableFuture<Ship> noNeedToRepair(Ship ship) {
+        System.out.println(ship + " не нуждается в ремонте на верфи");
+        return CompletableFuture.completedFuture(ship);
+    }
+
+    /** Записываем в существующий CompletableFuture */
+    private CompletableFuture<Ship> repair(Ship ship) {
+        CompletableFuture<Ship> completableFuture = new CompletableFuture<>();
+        System.out.println("Начало ремонта " + ship);
+        try { TimeUnit.MILLISECONDS.sleep(100);
+        } catch (InterruptedException e) { e.printStackTrace(); }
+        ship.setHull(100);
+        completableFuture.complete(ship);
+        return completableFuture;
+    }
+}
+```
+```java
+public class Fleet {
+    private static ShipRepairYard repairYard = new ShipRepairYard();
+
+    public static void main(String[] args) {
+        sendRepairableShip();
+        sendUnRepairableShip();
+        sendShipWithNoNeedInRepair();
+    }
+
+    private static void sendAndWaitShip(Ship ship) {
+        try {
+            CompletableFuture<Ship> repairedShip = repairYard.repairShip(ship);
+            System.out.println("С верфей вернулся " + repairedShip.get());
+        } catch (InterruptedException | ExecutionException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void sendRepairableShip() {
+        Ship ship = new Ship("Стойкий");
+        ship.setHull(50);
+        sendAndWaitShip(ship);
+    }
+
+    private static void sendUnRepairableShip() {
+        Ship ship = new Ship("Героический");
+        ship.setHull(12);
+        sendAndWaitShip(ship);
+    }
+
+    private static void sendShipWithNoNeedInRepair() {
+        Ship ship = new Ship("Молненосный");
+        ship.setHull(94);
+        sendAndWaitShip(ship);
+    }
+}
+```
+_Коузен К. Современный Java: Рецепты программирования. Стр. 206-207_
+
+[назад к Многопоточности](MultiThreading)
