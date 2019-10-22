@@ -146,8 +146,56 @@ public class CompletableFuture<T> implements Future<T>, CompletionStage<T> {
 }
 ```
 В методах с одним аргументом используется общий пулл `ForkJoinPool`<br/>
-В версии с двумя аргументами, можно передать свой `Executor`<br/>
+В версии с двумя аргументами, можно передать свой `Executor`
+```java
+class StatusReportProvider {
+    void prepareAndSendStatusReport() {
+        CompletableFuture.runAsync(()-> {
+            System.out.println("Начали отправку текущего статуса корабля");
+            try {
+                TimeUnit.MILLISECONDS.sleep(200);
+            } catch (InterruptedException e) { e.printStackTrace(); }
+            System.out.println("Отправка текущего статуса корабля окончена");
+        });
+    }
+}
+```
+```java
+class InformationQueryProvider {
+    CompletableFuture<String> queryForInformation(String query) {
+        return CompletableFuture.supplyAsync(()-> {
+            System.out.println("Начали отправку запроса: " + query);
+            try {
+                TimeUnit.MILLISECONDS.sleep(200);
+            } catch (InterruptedException e) { e.printStackTrace(); }
+            System.out.println("По запросу [" + query + "] получен ответ");
+            return "Ответ на запрос: " + query;
+        });
+    }
+}
+```
+```java
+public class ShipCaptain {
+    private static StatusReportProvider reportProvider = new StatusReportProvider();
+    private static InformationQueryProvider queryProvider = new InformationQueryProvider();
 
+    public static void main(String[] args) {
+        reportProvider.prepareAndSendStatusReport();
+        CompletableFuture<String> replyToQuery = queryProvider.queryForInformation("Где последний раз был замечен противник в районе xyz?");
+        System.out.println(replyToQuery.join());
+    }
+}
+```
+Вывод
+```
+Начали отправку текущего статуса корабля
+Начали отправку запроса: Где последний раз был замечен противник в районе xyz?
+Отправка текущего статуса корабля окончена
+По запросу [Где последний раз был замечен противник в районе xyz?] получен ответ
+Ответ на запрос: Где последний раз был замечен противник в районе xyz?
+```
+**Внимание:** если оставить в `main()` только `reportProvider.prepareAndSendStatusReport();`, ответа не будет!<br/>
+Видимо, по аналогии с Fork/Join асинхронные задачи являются демонами и завершаются, когда завершается вызывающий поток<br/>
 _Коузен К. Современный Java: Рецепты программирования. Стр. 209_
 
 [назад к Многопоточности](MultiThreading)
