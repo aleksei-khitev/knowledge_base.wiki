@@ -148,8 +148,15 @@ public class CompletableFuture<T> implements Future<T>, CompletionStage<T> {
 В методах с одним аргументом используется общий пулл `ForkJoinPool`<br/>
 В версии с двумя аргументами, можно передать свой `Executor`
 ```java
-class StatusReportProvider {
-    void prepareAndSendStatusReport() {
+public class ShipCaptain {
+
+    public static void main(String[] args) {
+        prepareAndSendStatusReport();
+        CompletableFuture<String> replyToQuery = queryForInformation("Где последний раз был замечен противник в районе xyz?");
+        System.out.println(replyToQuery.join());
+    }
+
+    static void prepareAndSendStatusReport() {
         CompletableFuture.runAsync(()-> {
             System.out.println("Начали отправку текущего статуса корабля");
             try {
@@ -158,11 +165,8 @@ class StatusReportProvider {
             System.out.println("Отправка текущего статуса корабля окончена");
         });
     }
-}
-```
-```java
-class InformationQueryProvider {
-    CompletableFuture<String> queryForInformation(String query) {
+
+    static CompletableFuture<String> queryForInformation(String query) {
         return CompletableFuture.supplyAsync(()-> {
             System.out.println("Начали отправку запроса: " + query);
             try {
@@ -171,18 +175,6 @@ class InformationQueryProvider {
             System.out.println("По запросу [" + query + "] получен ответ");
             return "Ответ на запрос: " + query;
         });
-    }
-}
-```
-```java
-public class ShipCaptain {
-    private static StatusReportProvider reportProvider = new StatusReportProvider();
-    private static InformationQueryProvider queryProvider = new InformationQueryProvider();
-
-    public static void main(String[] args) {
-        reportProvider.prepareAndSendStatusReport();
-        CompletableFuture<String> replyToQuery = queryProvider.queryForInformation("Где последний раз был замечен противник в районе xyz?");
-        System.out.println(replyToQuery.join());
     }
 }
 ```
@@ -197,5 +189,13 @@ public class ShipCaptain {
 **Внимание:** если оставить в `main()` только `reportProvider.prepareAndSendStatusReport();`, ответа не будет!<br/>
 Видимо, по аналогии с [ForkJoinPool.execute(...)](https://github.com/aleksei-khitev/knowledge_base/wiki/ForkJoinFramework) асинхронные задачи являются демонами и завершаются, когда завершается вызывающий поток<br/>
 _Коузен К. Современный Java: Рецепты программирования. Стр. 209_
+
+## вязывание задач вместе через thenApply(), thenCompose(), thenRun()
+Отличная особенность `CompletableFuture` состоит в том, что можно с его помощью связывать вместе объекты `Future`<br/>
+Можно создать несколько объектов `Future`, а замтем организовать их совместную работу так, что завершение одного станет сигналом для выполнени другого и так далее.<br/>
+```java
+
+```
+_Коузен К. Современный Java: Рецепты программирования. Стр. 210_
 
 [назад к Многопоточности](MultiThreading)
