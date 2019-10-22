@@ -7,6 +7,7 @@
 * [Компоненты java.util.concurrent.library](ConcurrentLibraryComponents)
 * [Структуры данных java.util.concurrent](ConcurrentDataStructures)
 * [Fork/Join Framework](ForkJoinFramework)
+* [CompletableFuture](CompletableFuture)
 * [Производительность](MultythreadPerformance)
 
 ## Группы потоков
