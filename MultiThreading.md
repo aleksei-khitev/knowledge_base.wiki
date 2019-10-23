@@ -7,8 +7,8 @@
 * [Компоненты java.util.concurrent.library](ConcurrentLibraryComponents)
 * [Структуры данных java.util.concurrent](ConcurrentDataStructures)
 * [Производители и потребители (wait/notifyAll, очередь, несколько очередей)](ProducerConsumer)
-* [Fork/Join Framework](ForkJoinFramework)
-* [CompletableFuture](CompletableFuture)
+* [Fork/Join Framework (Java 7)](ForkJoinFramework)
+* [CompletableFuture (Java 8)](CompletableFuture)
 * [Производительность](MultythreadPerformance)
 
 ## Группы потоков
