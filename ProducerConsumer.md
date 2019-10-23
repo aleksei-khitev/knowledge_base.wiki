@@ -347,4 +347,4 @@ https://github.com/aleksei-khitev/knowledge_base/wiki/ConcurrentLibraryComponent
 ```
 _Эккель Б. Философия Java. 4-е полное изд. Стр. 975-977_
 
-[Назад к Взаимодействию с помощью wait, notify, signal, await](InteractionWithWaitNotifySignalAwait)
+[Назад к Многопоточности](MultiThreading)
