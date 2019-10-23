@@ -220,7 +220,7 @@ public class ShipCaptain {
 Видимо, по аналогии с [ForkJoinPool.execute(...)](https://github.com/aleksei-khitev/knowledge_base/wiki/ForkJoinFramework) асинхронные задачи являются демонами и завершаются, когда завершается вызывающий поток<br/>
 _Коузен К. Современный Java: Рецепты программирования. Стр. 209_
 
-## Связывание задач вместе через thenApply(), thenCompose(), thenRun()
+## Связывание задач вместе через thenRun(), thenApply(), thenAccept(), thenCompose(), thenCombine()
 Отличная особенность `CompletableFuture` состоит в том, что можно с его помощью связывать вместе объекты `Future`<br/>
 Можно создать несколько объектов `Future`, а замтем организовать их совместную работу так, что завершение одного станет сигналом для выполнени другого и так далее.
 ### thenRun(...), когда нет ничего на входи и на выходе
@@ -454,5 +454,59 @@ public class CombineOfSaving {
 _Коузен К. Современный Java: Рецепты программирования. Стр. 210-212_<br/>
 _[Vertex Academy: Java 8 CompletableFuture. Часть 1](https://vertex-academy.com/tutorials/ru/java-8-completablefuture/)_<br/>
 _[Vertex Academy: Java 8 CompletableFuture. Часть 2](https://vertex-academy.com/tutorials/ru/java-8-completablefuture-part-2/)_
+
+## Координация нескольких CompletableFuture
+Для ожидания завершения нескольких или всех задач можно использовать методы:
+* `allOf()`
+* `anyOf()`
+
+К слову, так можно заменить `CountDownLatch`
+```java
+class RaidToBoss {
+    public static void main(String[] args) {
+        CompletableFuture agro = CompletableFuture.runAsync(RaidToBoss::agro);
+        CompletableFuture buff = CompletableFuture.runAsync(RaidToBoss::buff);
+        CompletableFuture deBuff = CompletableFuture.runAsync(RaidToBoss::deBuff);
+        CompletableFuture.allOf(agro, buff, deBuff);
+        CompletableFuture<Boolean> isBossDefeated = CompletableFuture.runAsync(RaidToBoss::attack)
+                .thenApply((attackResult) -> defeatBoss());
+        System.out.println("Босс повержен " + isBossDefeated.join());
+    }
+
+    private static void agro() {
+        System.out.println("Такни начали агрить");
+        try { TimeUnit.MILLISECONDS.sleep(50);
+        } catch (InterruptedException e) { e.printStackTrace(); }
+        System.out.println("Все сидят на танках");
+    }
+
+    private static void buff() {
+        System.out.println("Рыцари, менсы и прочие начали бафать");
+        try { TimeUnit.MILLISECONDS.sleep(100);
+        } catch (InterruptedException e) { e.printStackTrace(); }
+        System.out.println("Рейд пробаффан");
+    }
+
+    private static void deBuff() {
+        System.out.println("ХМы, бурги и прочие начали дебафать");
+        try { TimeUnit.MILLISECONDS.sleep(100);
+        } catch (InterruptedException e) { e.printStackTrace(); }
+        System.out.println("Противники отдебаффаны");
+    }
+
+    private static void attack() { System.out.println("Рейд пошел в атаку"); }
+
+    private static boolean defeatBoss() { return true; }
+}
+```
+Вывод
+```
+Такни начали агрить
+Рыцари, менсы и прочие начали бафать
+ХМы, бурги и прочие начали дебафать
+Рейд пошел в атаку
+Босс повержен true
+```
+_Коузен К. Современный Java: Рецепты программирования. Стр. 211, 220_
 
 [назад к Многопоточности](MultiThreading)
