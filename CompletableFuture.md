@@ -343,7 +343,15 @@ public class WorkWithProblemTicket {
 Добавляю комментарий от Perl-разработчика: Проблему тут
 ```
 Если в конце не поставить `join()`, то в выводе ничего не будет или он будет не полным, так как основной поток завершиться и потоки `ForkJoinPool` закроются сразу после этого.
-## thenRunAsync(), thenAcceptAsync(), thenApplyAsync(), thenCombineAsync(), thenComposeAsync()
+### thenCompose()
+Альтернативой для `thenApply()` в объединении нескольких `CompletableFuture` является `thenCompose()`.<br/>
+`thenApply()` можно представить аналогом `Optional.map()`, который возвращает новый `CompletionStage`, которое выполняется с результатом этого этапа.<br/>
+`thenCompose()` можно представть, как `Optional.flatMap()`, который возвращает новый `CompletionStage` которое выполняется на этом этапе в качестве аргумента для функции.<br/>
+Аргументом для `thenCompose()` является функция, которая принимает результат первого объекта `Future` и преобразует его в выход для второго.
+```java
+
+```
+### thenRunAsync(), thenAcceptAsync(), thenApplyAsync(), thenCombineAsync(), thenComposeAsync()
 `thenAccept()`, `thenApply()` и другие выполняются  том же потоке, что и `supplyAsync()`.<br/>
 Если вызвать `thenApplyAsync()` (или любой из перечисленных), то его задача будет передана в пулл и будет запущена в отдельном потоке<br/>
 _Коузен К. Современный Java: Рецепты программирования. Стр. 210-212_<br/>
