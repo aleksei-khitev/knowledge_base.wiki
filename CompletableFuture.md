@@ -356,11 +356,8 @@ class Email {
     Email(String from) { this.from = from; }
 
     String getFrom() { return from; }
-
     boolean isAutoRead() { return autoRead; }
-
     boolean isEmailForRead() { return !autoRead; }
-
     void setAutoRead(boolean autoRead) { this.autoRead = autoRead; }
 
     @Override
@@ -404,13 +401,17 @@ public class InboxRule {
 ```
 [Email{ from='donotreply@customer.com', autoRead=false}, Email{ from='info@work.ru', autoRead=false}, Email{ from='chief@work.ru', autoRead=false}]
 ```
+### thenCombine()
+Если нужно по завершению двух задачи выполнить треью, то нужно использовать `thenCombine()`<br/>
+Метод `thenCombine()` принимает `Future` и `BiFunction`, причем результаты обоих `Future` доступны в функции, выислящей результат.
+```java
+
+```
 ### thenRunAsync(), thenAcceptAsync(), thenApplyAsync(), thenCombineAsync(), thenComposeAsync()
 `thenAccept()`, `thenApply()` и другие выполняются  том же потоке, что и `supplyAsync()`.<br/>
 Если вызвать `thenApplyAsync()` (или любой из перечисленных), то его задача будет передана в пулл и будет запущена в отдельном потоке<br/>
 _Коузен К. Современный Java: Рецепты программирования. Стр. 210-212_<br/>
-_[Vertex Academy: Java 8 CompletableFuture. Часть 1](https://vertex-academy.com/tutorials/ru/java-8-completablefuture/)_
-
-
-_Коузен К. Современный Java: Рецепты программирования. Стр. 210_
+_[Vertex Academy: Java 8 CompletableFuture. Часть 1](https://vertex-academy.com/tutorials/ru/java-8-completablefuture/)_<br/>
+_[Vertex Academy: Java 8 CompletableFuture. Часть 2](https://vertex-academy.com/tutorials/ru/java-8-completablefuture-part-2/)_
 
 [назад к Многопоточности](MultiThreading)
