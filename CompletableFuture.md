@@ -349,7 +349,60 @@ public class WorkWithProblemTicket {
 `thenCompose()` можно представть, как `Optional.flatMap()`, который возвращает новый `CompletionStage` которое выполняется на этом этапе в качестве аргумента для функции.<br/>
 Аргументом для `thenCompose()` является функция, которая принимает результат первого объекта `Future` и преобразует его в выход для второго.
 ```java
+class Email {
+    private final String from;
+    private boolean autoRead;
 
+    Email(String from) { this.from = from; }
+
+    String getFrom() { return from; }
+
+    boolean isAutoRead() { return autoRead; }
+
+    boolean isEmailForRead() { return !autoRead; }
+
+    void setAutoRead(boolean autoRead) { this.autoRead = autoRead; }
+
+    @Override
+    public String toString() {
+        return "Email{ from='" + from + '\'' +
+                ", autoRead=" + autoRead + '}';
+    }
+}
+```
+```java
+public class InboxRule {
+    private static String[] almostSpamList = new String[]{"donotreply@usefyl.com", "info@notbad.org"};
+    public static void main(String[] args) {
+        CompletableFuture<List<Email>> emailsAfterRules = CompletableFuture
+                .supplyAsync(InboxRule::readInbox)
+                .thenCompose(inbox ->
+                        CompletableFuture.supplyAsync(() ->
+                                inbox.stream().peek(email -> {
+                                    for (String almostSpam : almostSpamList) {
+                                        if (email.getFrom().equals(almostSpam)) {
+                                            email.setAutoRead(true);
+                                        }
+                                    }
+                                }).filter(Email::isEmailForRead).collect(Collectors.toList())));
+        System.out.println(emailsAfterRules.join());
+    }
+
+    private static List<Email> readInbox() {
+        List<Email> inbox = new ArrayList<>();
+        Collections.addAll(inbox,
+                new Email("donotreply@usefyl.com"),
+                new Email("donotreply@customer.com"),
+                new Email("info@notbad.org"),
+                new Email("info@work.ru"),
+                new Email("chief@work.ru"));
+        return inbox;
+    }
+}
+```
+Вывод
+```
+[Email{ from='donotreply@customer.com', autoRead=false}, Email{ from='info@work.ru', autoRead=false}, Email{ from='chief@work.ru', autoRead=false}]
 ```
 ### thenRunAsync(), thenAcceptAsync(), thenApplyAsync(), thenCombineAsync(), thenComposeAsync()
 `thenAccept()`, `thenApply()` и другие выполняются  том же потоке, что и `supplyAsync()`.<br/>
