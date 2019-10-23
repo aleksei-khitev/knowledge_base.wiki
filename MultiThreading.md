@@ -6,6 +6,7 @@
 * [Взаимодействие с помощью wait, notify, signal, await](InteractionWithWaitNotifySignalAwait)
 * [Компоненты java.util.concurrent.library](ConcurrentLibraryComponents)
 * [Структуры данных java.util.concurrent](ConcurrentDataStructures)
+* [Производители и потребители (wait/notifyAll, очередь, несколько очередей)](ProducerConsumer)
 * [Fork/Join Framework](ForkJoinFramework)
 * [CompletableFuture](CompletableFuture)
 * [Производительность](MultythreadPerformance)
