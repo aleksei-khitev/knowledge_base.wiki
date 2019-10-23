@@ -509,4 +509,16 @@ class RaidToBoss {
 ```
 _Коузен К. Современный Java: Рецепты программирования. Стр. 211, 220_
 
+## Обработка исключений
+```java
+CompletableFuture<Integer> future = CompletableFuture
+        .supplyAsync(() -> {
+            throw new RuntimeException("error in async running");
+        }).handle((obj, err) -> {
+            System.out.print(err.getMessage());
+            return 10;
+        });
+```
+_[Vertex Academy: Java 8 CompletableFuture. Часть 2](https://vertex-academy.com/tutorials/ru/java-8-completablefuture-part-2/)_
+
 [назад к Многопоточности](MultiThreading)
