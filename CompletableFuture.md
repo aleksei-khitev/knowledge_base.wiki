@@ -8,7 +8,7 @@ _Коузен К. Современный Java: Рецепты программи
 | Метод | Комментарий |
 | --- | --- |
 | `public boolean complete(T value)` | Используется, когдауже имеется экземпляр `CompletableFuture`<br/>и нужно записать в него значение |
-| `public static <U> CompletableFuture<U>'<br/>'   completedFuture(U value)` | Создает объект `CompletableFuture`, содержащий уже вычисленное значение |
+| `public static <U> CompletableFuture<U>`<br/>`   completedFuture(U value)` | Создает объект `CompletableFuture`, содержащий уже вычисленное значение |
 | `public boolean completeExceptionally(Throwable ex)` | Завершает объект `Future`, заисывая в него указанное исключение<br/>Ловится, как `ExecutionException` |
 
 ```java
