@@ -343,6 +343,13 @@ public class WorkWithProblemTicket {
 Добавляю комментарий от Perl-разработчика: Проблему тут
 ```
 Если в конце не поставить `join()`, то в выводе ничего не будет или он будет не полным, так как основной поток завершиться и потоки `ForkJoinPool` закроются сразу после этого.
+## thenApplyAsync()
+`thenAccept()`, `thenApply()` выполняются  том же потоке, что и `supplyAsync()`.<br/>
+Если вызвать `thenApplyAsync()`, то его задача будет передана в пулл и будет запущена в отдельном потоке<br/>
+_Коузен К. Современный Java: Рецепты программирования. Стр. 210-212_<br/>
+_[Vertex Academy: Java 8 CompletableFuture. Часть 1](https://vertex-academy.com/tutorials/ru/java-8-completablefuture/)_
+
+
 _Коузен К. Современный Java: Рецепты программирования. Стр. 210_
 
 [назад к Многопоточности](MultiThreading)
