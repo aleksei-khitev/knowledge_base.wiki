@@ -2,7 +2,7 @@
 * [Планировщик потоков, yield,sleep,join](ThreadPlannerYieldSleepJoin)
 * [Runnable, Callable, Thread, Executor, Приоритеты, демоны](RunnableCallableThreadExecutor)
 * [Совместное использование ресурсов](SharedAccessToResources)
-* [Состояния потока, завершение при блокировке](ThreadStatesAndInterrupting)
+* [Состояния потока, прерывание](ThreadStatesAndInterrupting)
 * [Взаимодействие с помощью wait, notify, signal, await](InteractionWithWaitNotifySignalAwait)
 * [Компоненты java.util.concurrent.library](ConcurrentLibraryComponents)
 * [Структуры данных java.util.concurrent](ConcurrentDataStructures)
