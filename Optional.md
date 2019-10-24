@@ -68,7 +68,57 @@ Optional[Optional.empty]
 _Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 293_
 
 ## Optional.flatMap()
-
+```java
+class QaEngineer {
+    Boolean isAutomationQa() { return true; }
+}
+```
+```java
+private static void mapFailureExample(Optional<Team> team) {
+    System.out.println("--- mapFailureExample ---");
+    System.out.println(team.map(Team::getQaEngineer).map(QaEngineer::isAutomationQa));
+// Ошибка компиялции
+}
+```
+```
+error: method map in class Optional<T> cannot be applied to given types;
+        System.out.println(team.map(Team::getQaEngineer).map(QaEngineer::isAutomationQa));
+                                                        ^
+  required: Function<? super Optional<QaEngineer>,? extends U>
+  found: QaEngineer[...]ionQa
+  reason: cannot infer type-variable(s) U
+    (argument mismatch; invalid method reference
+      method isAutomationQa in class QaEngineer cannot be applied to given types
+        required: no arguments
+        found: Optional<QaEngineer>
+        reason: actual and formal argument lists differ in length)
+  where U,T are type-variables:
+    U extends Object declared in method <U>map(Function<? super T,? extends U>)
+    T extends Object declared in class Optional
+```
+Можно исправить, использовав `flatMap()`
+```java
+private static void flatMapExample(Optional<Team> team) {
+    System.out.println("--- flatMapExample ---");
+    System.out.println(team.flatMap(Team::getQaEngineer).map(QaEngineer::isAutomationQa));
+}
+```
+```java
+    public static void main(String[] args) {
+        mapExample(prepareNullTeam());
+        mapExample(prepareTeamWithDeveloperOnly());
+        flatMapExample(prepareTeamWithDeveloperAndQaAndMayBeBa(null));
+    }
+...
+    private static Optional<Team> prepareTeamWithDeveloperAndQaAndMayBeBa(BusinessAnalyst ba) {
+        return Optional.of(new Team(new Developer(), Optional.ofNullable(ba), Optional.of(new QaEngineer())));
+    }
+```
+Вывод
+```
+--- flatMapExample ---
+Optional[true]
+```
 _Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 294-296_
 
 [Назад к Java 8](CoreJava)
