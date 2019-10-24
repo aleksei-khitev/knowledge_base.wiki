@@ -2,7 +2,8 @@
 ## LocalDate
 Можно создать через `LocalDate.now()`, через `LocalDate.of()`<br/>
 После создания, легко получить интересные данные, как количство дней в месяце/годе, год/день/месяц, день недели. день года, високосный ли это год и прочее.<br/>
-Кроме того, можно использовать метод `int get(TemporalField field)`
+Кроме того, можно использовать метод `int get(TemporalField field)`<br/>
+И в завершение, можно использовать метод `parse()`
 ```java
 private static void playWithLocalDate() {
     LocalDate localDate = LocalDate.of(2019, 10, 20);
@@ -20,6 +21,8 @@ private static void playWithLocalDate() {
     int month = localDate.get(ChronoField.MONTH_OF_YEAR);
     int day = localDate.get(ChronoField.DAY_OF_MONTH);
     System.out.println(year + " " + month + " " + day);
+    localDate = LocalDate.parse("2018-11-19");
+    System.out.println("On last year Gussic burthday " + localDate);
 }
 ```
 Вывод
@@ -34,11 +37,43 @@ localDate.lengthOfYear() 365
 localDate.isLeapYear() false
 Now 2019-10-24
 2019 10 24
+On last year Gussic burthday 2018-11-19
 ```
 _Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 345_
 
 ## LocalTime
-
+`LocalTime` можно получить, используя `LocalTime.now()` или используя перегруженный `LocalTime.of()`
+```java
+public static LocalTime of(int hour, int minute){...}
+public static LocalTime of(int hour, int minute, int second){...}
+public static LocalTime of(int hour, int minute, int second, int nanoOfSecond){...}
+```
+Так же, время можно получить через метод `LocalTime.parse(...)`<br/>
+Получить разные элементы времени можно через соотвествующие get-еры или через `int get(TemporalField field)`
+```java
+private static void playWithLocalTime() {
+    LocalTime localTime = LocalTime.of(12, 20, 10, 11);
+    System.out.println("localTime.getHour() " + localTime.getHour());
+    System.out.println("localTime.getMinute() " + localTime.getMinute());
+    System.out.println("localTime.getSecond() " + localTime.getSecond());
+    System.out.println("localTime.getNano() " + localTime.getNano());
+    System.out.println("localTime.get(ChronoField.HOUR_OF_DAY) " + localTime.get(ChronoField.HOUR_OF_DAY));
+    localTime = LocalTime.now();
+    System.out.println(localTime);
+    localTime = LocalTime.parse("15:30");
+    System.out.println(localTime);
+}
+```
+Вывод
+```
+localTime.getHour() 12
+localTime.getMinute() 20
+localTime.getSecond() 10
+localTime.getNano() 11
+localTime.get(ChronoField.HOUR_OF_DAY) 12
+11:25:42.303
+15:30
+```
 _Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 345-346_
 
 [Назад к Java 8](CoreJava)
