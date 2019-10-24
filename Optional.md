@@ -97,6 +97,7 @@ error: method map in class Optional<T> cannot be applied to given types;
     T extends Object declared in class Optional
 ```
 Можно исправить, использовав `flatMap()`
+Если где то пустой `Optional`, то ничего не падает. Просто возвращается `Optional.empty`
 ```java
 private static void flatMapExample(Optional<Team> team) {
     System.out.println("--- flatMapExample ---");
@@ -105,8 +106,7 @@ private static void flatMapExample(Optional<Team> team) {
 ```
 ```java
     public static void main(String[] args) {
-        mapExample(prepareNullTeam());
-        mapExample(prepareTeamWithDeveloperOnly());
+        flatMapExample(prepareNullTeam());
         flatMapExample(prepareTeamWithDeveloperAndQaAndMayBeBa(null));
     }
 ...
@@ -116,6 +116,8 @@ private static void flatMapExample(Optional<Team> team) {
 ```
 Вывод
 ```
+--- flatMapExample ---
+Optional.empty
 --- flatMapExample ---
 Optional[true]
 ```
