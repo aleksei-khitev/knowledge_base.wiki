@@ -18,6 +18,7 @@
 * [Аннотации](Annotation)
 * [Многопоточность](MultiThreading)
 * [Лямбда и ссылка на метод](LambdaAndMethodReference)
+* [Optional](Optional)
 * [Безопасность в Java](Security)
 
 ***
