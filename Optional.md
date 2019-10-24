@@ -68,6 +68,8 @@ Optional[Optional.empty]
 _Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 293_
 
 ## Optional.flatMap()
+Если есть `Optional`, в котором есть поле `Optional`, у которого есть нужное нам поле, то использовать `map()` в таком случае не правильно. Нужно использовать `flatMap()`, который "разгладит" лишние `Optional`<br/>
+Если где то пустой `Optional`, то ничего не падает. Просто возвращается `Optional.empty`
 ```java
 class QaEngineer {
     Boolean isAutomationQa() { return true; }
@@ -97,7 +99,6 @@ error: method map in class Optional<T> cannot be applied to given types;
     T extends Object declared in class Optional
 ```
 Можно исправить, использовав `flatMap()`
-Если где то пустой `Optional`, то ничего не падает. Просто возвращается `Optional.empty`
 ```java
 private static void flatMapExample(Optional<Team> team) {
     System.out.println("--- flatMapExample ---");
