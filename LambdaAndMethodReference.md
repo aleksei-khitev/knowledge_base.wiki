@@ -2,11 +2,11 @@
 ## Понимание лямбды
 Лямбда-выражение можно понимать, как краткое представление анонимной функции, которое может быть передана, как аргумент метода или соранено в переменную.<br/>
 Лямбда состоит из [параметров лаямбды], [стрелки] и [тела лямбды]<br/>
-_Urma R.G. and others. Java 8 in Action: Lambdas, streams, and functional-style programming. Page 57_
+_Urma R.G.,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 57_
 
 ## Понимание Ссылки на метод
 Ссылка на метод позволяет переиспользовать существующее определение метода и передать его просто как лямбду.<br/>
 Это повышает читаемость.<br/>
-_Urma R.G. and others. Java 8 in Action: Lambdas, streams, and functional-style programming. Page 82_
+_Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 82_
 
 [Назад к Java 8](CoreJava)
