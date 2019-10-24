@@ -17,6 +17,7 @@
 * [Перечислимые типы: Enum, EnumSet, EnumMap](EnumAndEnumSetEnumMap)
 * [Аннотации](Annotation)
 * [Многопоточность](MultiThreading)
+* [Лямбда и ссылка на метод](LambdaAndMethodReference)
 * [Безопасность в Java](Security)
 
 ***
