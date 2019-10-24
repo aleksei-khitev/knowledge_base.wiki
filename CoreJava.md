@@ -19,6 +19,7 @@
 * [Многопоточность](MultiThreading)
 * [Лямбда и ссылка на метод](LambdaAndMethodReference)
 * [Optional](Optional)
+* [java.time](JavaTime)
 * [Безопасность в Java](Security)
 
 ***
