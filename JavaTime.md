@@ -165,7 +165,37 @@ Exception in thread "main" java.time.temporal.UnsupportedTemporalTypeException: 
 _Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 347_
 
 ## Duration
+`Duration` можно задать вручную, используя `of(...)` или получить, как разницу между `LocalDate`, `LocalTime`, `LocalDateTime` через меттод `between(...)`
+```java
+private static void playWithDuration() {
+    LocalDateTime nowIs = LocalDateTime.of(2019, Month.OCTOBER, 24, 11, 50);
+    LocalDateTime jokerRegistrationAt = LocalDateTime.of(2019, Month.OCTOBER, 25, 9, 0);
+    Duration duration = Duration.between(nowIs, jokerRegistrationAt);
+    System.out.println("duration.getSeconds() " + duration.getSeconds());
+    duration = Duration.ofDays(10);
+    System.out.println("10 days " + duration);
+    System.out.println("3 weeks " + duration);
+}
+```
+```
+duration.getSeconds() 76200
+10 days PT240H
+3 weeks PT240H
+```
+_Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 348_
 
+## Period
+`Period` можно получить через методы `of(...)` (год, месяц, день), `ofWeeks()`, `ofDays(...)`, `ofMonth(..)`, `ofYears(...)`
+```java
+private static void playWithPeriod() {
+    Period period = Period.ofWeeks(3);
+    System.out.println("period.getDays() " + period.getDays());
+}
+```
+Вывод
+```
+period.getDays() 21
+```
 _Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 348_
 
 [Назад к Java 8](CoreJava)
