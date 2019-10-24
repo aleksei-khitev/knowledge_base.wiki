@@ -77,7 +77,75 @@ localTime.get(ChronoField.HOUR_OF_DAY) 12
 _Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 345-346_
 
 ## LocalDatetime
+`LocalDateTime` можно получить через `LocalDateTime.now()` или через перегруженный `LocalDateTime.of(...)`
+```java
+public static LocalDateTime of(LocalDate date, LocalTime time) {...}
 
+public static LocalDateTime of(int year, Month month, int dayOfMonth, int hour, int minute){...}
+public static LocalDateTime of(int year, Month month, int dayOfMonth, int hour, int minute, int second) {...}
+public static LocalDateTime of(int year, Month month, int dayOfMonth, int hour, int minute, int second, int nanoOfSecond) {...}
+
+public static LocalDateTime of(int year, int month, int dayOfMonth, int hour, int minute) {...}
+public static LocalDateTime of(int year, int month, int dayOfMonth, int hour, int minute, int second) {...}
+public static LocalDateTime of(int year, int month, int dayOfMonth, int hour, int minute, int second, int nanoOfSecond) {...}
+```
+Из фрагмента выше видно, что можно получить `LocalDateTime` из объектов `LocalDate` и `LocalTime`, а так же из года/месяца/дня/времени. При этом, месяц может задаваться его номером или взят из перечисления.<br/>
+`LocalDateTime` можно легко привести к `LocalDate` или `LocalTime` (к примеру, чтобы использовать спецефические методы вроде `lengthOfMonth()`) через `toLocalDate()` или `toLocalTime()`<br/>
+Объекты `LocalDate` и`LocalTime` можно привести к `LocalDateTime` через методы:
+* `atTime(...)` для `LocalDate`
+* `atDate(...)` для `LocalTime`
+
+```java
+private static void playWithLocalDateTime() {
+    LocalDateTime localDateTime = LocalDateTime.of(2016, Month.MAY, 5, 12, 00);
+    System.out.println("localDateTime.getYear() " + localDateTime.getYear());
+    System.out.println("localDateTime.getMonth() " + localDateTime.getMonth());
+    System.out.println("localDateTime.getDayOfMonth() " + localDateTime.getDayOfMonth());
+    System.out.println("localDateTime.getDayOfWeek() " + localDateTime.getDayOfWeek());
+    System.out.println("localDateTime.getDayOfYear() " + localDateTime.getDayOfYear());
+    System.out.println("localDateTime.lengthOfMonth() " + localDateTime.toLocalDate().lengthOfMonth());
+    System.out.println("localDateTime.lengthOfYear() " + localDateTime.toLocalDate().lengthOfYear());
+    System.out.println("localDateTime.isLeapYear() " + localDateTime.toLocalDate().isLeapYear());
+    System.out.println("localTime.getHour() " + localDateTime.getHour());
+    System.out.println("localTime.getMinute() " + localDateTime.getMinute());
+    System.out.println("localTime.getSecond() " + localDateTime.getSecond());
+    System.out.println("localTime.getNano() " + localDateTime.getNano());
+    System.out.println("После преобразования к localDate:");
+    System.out.println("localDateTime.toLocalDate().lengthOfMonth() " + localDateTime.toLocalDate().lengthOfMonth());
+    System.out.println("localDateTime.toLocalDate().lengthOfYear() " + localDateTime.toLocalDate().lengthOfYear());
+    System.out.println("localDateTime.toLocalDate().isLeapYear() " + localDateTime.toLocalDate().isLeapYear());
+    localDateTime = LocalDateTime.now();
+    System.out.println("now " + localDateTime);
+    LocalDate localDate = LocalDate.of(2019, 10, 25);
+    LocalTime localTime = LocalTime.of(9, 0);
+    localDateTime = LocalDateTime.of(localDate, localTime);
+    System.out.println("Jocker registration at " + localDateTime);
+    localDateTime = localDate.atTime(10, 0);
+    System.out.println("Joker opening " + localDateTime);
+}
+```
+Вывод
+```
+localDateTime.getYear() 2016
+localDateTime.getMonth() MAY
+localDateTime.getDayOfMonth() 5
+localDateTime.getDayOfWeek() THURSDAY
+localDateTime.getDayOfYear() 126
+localDateTime.lengthOfMonth() 31
+localDateTime.lengthOfYear() 366
+localDateTime.isLeapYear() true
+localTime.getHour() 12
+localTime.getMinute() 0
+localTime.getSecond() 0
+localTime.getNano() 0
+После преобразования к localDate:
+localDateTime.toLocalDate().lengthOfMonth() 31
+localDateTime.toLocalDate().lengthOfYear() 366
+localDateTime.toLocalDate().isLeapYear() true
+now 2019-10-24T11:33:53.679
+Jocker registration at 2019-10-25T09:00
+Joker opening 2019-10-25T10:00
+```
 _Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 346_
 
 [Назад к Java 8](CoreJava)
