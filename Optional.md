@@ -5,6 +5,7 @@
 | `Optional<Car> optCar = Optional.empty()` | Пустой |
 | `Optional<Car> optCar = Optional.of(car)` | С существующим объектом |
 | `Optional<Car> optCar = Optional.ofNullable(car)` | С объектом, который может быть `null` |
+
 _Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 292_
 
 ## Optional.map()
@@ -65,5 +66,9 @@ Optional[Optional.empty]
 ------
 ```
 _Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 293_
+
+## Optional.flatMap()
+
+_Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 294-296_
 
 [Назад к Java 8](CoreJava)
