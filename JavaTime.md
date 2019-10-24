@@ -148,4 +148,24 @@ Joker opening 2019-10-25T10:00
 ```
 _Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 346_
 
+## Instant
+Машинные дата и время (секунды с 01.01.1970)<br/>
+Можно получить через метод `now()` и через `ofEpochSecond(...)`, `ofEpochMilli(...)`<br/>
+Для `Instant` нельзя просто получить значение через `get()` - получаем `UnsupportedTemporalTypeException`, но с ним можно работать через `Duration` и `Period`
+```java
+Instant instant = Instant.now();
+System.out.println("instant.get(ChronoField.DAY_OF_MONTH) " + instant.get(ChronoField.DAY_OF_MONTH));
+```
+```
+Exception in thread "main" java.time.temporal.UnsupportedTemporalTypeException: Unsupported field: DayOfMonth
+	at java.time.Instant.get(Instant.java:566)
+	at ru.akhitev.kb.java8.java_time.JavaTimeObserving.playWithInstant(JavaTimeObserving.java:77)
+	at ru.akhitev.kb.java8.java_time.JavaTimeObserving.main(JavaTimeObserving.java:11)
+```
+_Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 347_
+
+## Duration
+
+_Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 348_
+
 [Назад к Java 8](CoreJava)
