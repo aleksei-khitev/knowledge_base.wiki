@@ -1,4 +1,4 @@
-# Java 6 (Core Java)
+# Java 8 (Core Java)
 * [Операторы](Operators)
 * [Общие методы](CommonMethods)
 * [Управляющие конструкции](ControlStructures)
