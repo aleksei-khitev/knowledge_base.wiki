@@ -1,6 +1,6 @@
 # Tech Skills
 ## Java
-* [Java 6](CoreJava)
+* [Java 8](CoreJava)
 * [JavaFX](JavaFX)
 * [Java 8 Refactorings](Java8Refactorings)
 * [Java Enterprise Edition 8](JEE8)
