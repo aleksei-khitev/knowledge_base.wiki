@@ -76,4 +76,8 @@ localTime.get(ChronoField.HOUR_OF_DAY) 12
 ```
 _Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 345-346_
 
+## LocalDatetime
+
+_Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 346_
+
 [Назад к Java 8](CoreJava)
