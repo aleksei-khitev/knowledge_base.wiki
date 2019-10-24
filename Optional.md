@@ -8,6 +8,22 @@
 
 _Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 292_
 
+## Разные варианты получения результата Optional
+| Метод | Коммантарий |
+| --- | --- |
+| `get()` | Наименее безопасный метод.<br/>Возвращает значение или бросает `NoSuchElementException`<br/>Лучше использовать в связке с `isPresent()` или `ifPresent()` |
+| `orElse(T other)` | Позволяет определить значение по умолчанию, если основного значения нет |
+| `orElseGet(Supplier<? extends T> other)` | "ленивая" альтернатива `orElse()`,<br/>так как `Supplier` вызывается только если нет основного значения |
+| `orElseThrow(Supplier<? extends X> exceptionSupplier)` | Если значение пустое, то бросается определенное исключение |
+| `ifPresent(Consummer<? super T> consumer)` | Выполняется `Consumer`, если значение существует |
+
+_Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 299_
+
+## Optional.filter()
+Если значение `Optional` существует и совпадает с `Optional.filter(...)`, то возвращается значение `Optional`.<br/>
+В противном случае, возввращается `empty`<br/>
+_Urma R.G,.... Java 8 in Action: Lambdas, streams, and functional-style programming. Page 302_
+
 ## Optional.map()
 Метод `map()` схож с одноименным методом в `stream`.<br/>
 Если `Optional` пуст, то ничго не произойдет
