@@ -42,4 +42,15 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 `AnnotationConfigApplicationContext` для работы с файлом конфигурации Java (конфигурация с аннотациями`@Configuration`, `@Bean`)<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 77_
 
+## Версии в объявлении XSD не нужны
+Не включайте номер версии в объявления конкретного местоположения XSD файла в Spring.<br/>
+Каркас Spring уже поддерживает его распознавание как XSD-файла с конкретной версией, сконфигурированного по указателю в файле `spring.schemas`.
+```xml
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 94_
+
 [Tech Skills](TechSkills)
