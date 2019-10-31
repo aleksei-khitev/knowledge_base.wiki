@@ -71,7 +71,12 @@ public class Agency {
 Hunting in progress.
 Han Solo will be delivered. Dead or alive
 ```
+В этом примере используется `DefaultListableBeanFactory` в качестве одной из двух основных реализаций интерфейса `BeanFactory`, предоставляемых в Spring, а данные типа `BeanDefinition` читаются из XML средствами класса `XmlBeanDefinitionReader`<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 91-93_
+
+## Если нужно сделать свой механизм конфигурации
+Если нужно сделать свой механизм конфигурации, можно создать собственное средство чтения определений, разработав класс, расширяющий `DefaultListableBeanFactory` и реализующий интерфейс `BeanFactory`<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 94_
 
 ## BeanDefinition
 Внутренне конфигурация компонентов Spring Beans представлена экземплярами классов, реализующих интерфейс `BeanDefinition`<br/>
