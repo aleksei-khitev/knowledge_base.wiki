@@ -5,7 +5,93 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## Можно обойтись BeanFactory в простых случаях
 Если в приложении требуется лишь поддержка зависимостей, то с контейнером внедрения зависимостей в Spring можно взаимодействовать через интерфейс `BeanFactory`, и сконфигурировать его на основании сведений о компонентах Spring Beans и зависимостях.<br/>
+```java
+public interface BeanFactory {
+    Object getBean(String name) throws BeansException;
+    <T> T getBean(String name, @Nullable Class<T> requiredType) throws BeansException;
+    Object getBean(String name, Object... args) throws BeansException;
+    <T> T getBean(Class<T> requiredType) throws BeansException;
+    <T> T getBean(Class<T> requiredType, Object... args) throws BeansException;
+    boolean containsBean(String name);
+    boolean isSingleton(String name) throws NoSuchBeanDefinitionException;
+    boolean isPrototype(String name) throws NoSuchBeanDefinitionException;
+    boolean isTypeMatch(String name, ResolvableType typeToMatch) throws NoSuchBeanDefinitionException;
+    boolean isTypeMatch(String name, @Nullable Class<?> typeToMatch) throws NoSuchBeanDefinitionException;
+    Class<?> getType(String name) throws NoSuchBeanDefinitionException;
+    String[] getAliases(String name);
+}
+```
 Как только это будет сделано, компоненты Spring Beans могут быть доступны в приложении через интерфейс `BeanFactory` для последующей обработки.<br/>
+Несмотря на то, что `BeanFactory` можно сконфигурировать программно, более распространено внешнее конфигурирование с помощьюопределенного рода файла конфигурации.
+```java
+interface BountyHunter {
+    String status();
+}
+```
+```java
+class BobaFet implements BountyHunter {
+    private static final String STATUS_TEMPLATE = "Hunting in progress.\n" +
+            "%s will be delivered. Dead or alive";
+    private String target;
+
+    BobaFet(String target) { this.target = target; }
+
+    @Override
+    public String status() { return String.format(STATUS_TEMPLATE, target); }
+}
+```
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+    
+    <bean id="Boba Fet" class="ru.akhitev.kb.spring.bean_factory_example.BobaFet" >
+        <constructor-arg name="target" value="Han Solo" />
+    </bean>
+</beans>
+```
+```java
+public class Agency {
+    private static final String XML_CONFIG = "spring/bean-factory-example-cfg.xml";
+
+    public static void main(String[] args) {
+        DefaultListableBeanFactory factory = new DefaultListableBeanFactory();
+        XmlBeanDefinitionReader beanDefinitionReader = new XmlBeanDefinitionReader(factory);
+        beanDefinitionReader.loadBeanDefinitions(new ClassPathResource(XML_CONFIG));
+        BountyHunter bountyHunter = factory.getBean("Boba Fet", BountyHunter.class);
+        System.out.println(bountyHunter.status());
+    }
+}
+```
+Вывод
+```
+Hunting in progress.
+Han Solo will be delivered. Dead or alive
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 91-93_
+
+## BeanDefinition
+Внутренне конфигурация компонентов Spring Beans представлена экземплярами классов, реализующих интерфейс `BeanDefinition`<br/>
+В конфигурации компонента хранятся сведения не только о самом компоненте, но и тех компонентах, от которых он зависит.<br/>
+Длялюбых классов реализации `BeanFactory`, в которых также реализуется интерфейс `beanDefinitionReader`, данные типа `BeanDefinition` можно прочитать из файла конфигурации, используя
+* `PropertiesBeanDefinitionReader` (для чтения файлов свойств)
+* `XmlBeanDefinitionReader` (для чтения xml-конфигурации)
+
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 92_
+
+## Получение Spring Bean, идентификаторы, псевдонимы
+Каждому компоненту Spring bean может быть назначен идентификатор, имя или что то другое.<br/>
+Экземпляр можно получить и без идентификатора или имени<br/>
+У каждого компонента имеется по крайней мере одно имя, но их может быть несколько (через запятую). Все имена после первого - псевдонимы<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 92_
+
+## В ряде случаеввся подобного рода настройка производится автоматически.<br/>
+Напримеру, в web-приложени эземпляр типа `ApplicationContext` будет загружаться web-контейнером во время начальной загрузки приложения с помощью класса `ContextLoaderListener', предоставляемого в Spring и объявленного в дескрипторе `web.xml`<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 92_
+
+
 
 [Назад к Spring](Spring)
