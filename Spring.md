@@ -7,6 +7,14 @@
 Для его использования придется внести лишь минимальные изменения в прикладной код приложения.<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 30_
 
+## Транзитивные зависимости spring-context
+Добавив в gradle `compile ("org.springframework:spring-context:${springVersion}")`, также подтягиваются:
+* spring-aop
+* spring-beans
+* spring-core
+* spring-expressions
+* spring-jcl
+
 ## EL и SpEL
 EL (Expression Language) - это технология, позволяющая приложению манипулировать объектами Java во время выполнения.<br/>
 У технологий JSP и JSF имеются свои собственные языки EL, синтаксис которых отличается друг от друга.<br/>
