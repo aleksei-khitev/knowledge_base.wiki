@@ -85,6 +85,28 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 * `PropertiesBeanDefinitionReader` (для чтения файлов свойств)
 * `XmlBeanDefinitionReader` (для чтения xml-конфигурации)
 
+Если добавить в прошлый пример еще чтение `BeanDefinition`, то получится так
+```java
+public class Agency {
+    ...
+    public static void main(String[] args) {
+        ...
+        String bean = "Boba Fet";
+        ....
+        readBeanDefinition(factory, bean);
+    }
+
+    private static void readBeanDefinition(DefaultListableBeanFactory factory, String bean) {
+        BeanDefinition definition = factory.getBeanDefinition(bean);
+        System.out.println(definition);
+    }
+}
+```
+Вывод
+```
+...
+Generic bean: class [ru.akhitev.kb.spring.bean_factory_example.BobaFet]; scope=; abstract=false; lazyInit=false; autowireMode=0; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=null; factoryMethodName=null; initMethodName=null; destroyMethodName=null; defined in class path resource [spring/bean_factory_example/bean-factory-example-cfg.xml]
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 92_
 
 ## Получение Spring Bean, идентификаторы, псевдонимы
