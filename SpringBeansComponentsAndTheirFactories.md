@@ -104,8 +104,37 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 * i18n
 * обработка событий в приложениях
 
-При разработке рекомендуется взаимодействовать со Spring через него.<br/>
+При разработке _рекомендуется взаимодействовать_ со Spring _через него_.<br/>
 Начальная загрузка интерфейса `ApplicationContext` поддерживается в Spring посредствам ручного программирования (получение экземпляра вручную и загрузка нужной конфигурации)  или в среде web-контейнера через класс `ContextLoaderListener`<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 95_
+
+## Минимальна конфигурация XML
+Для конфигурирования с помощью XMl необходимо объявить  для приложения базовое пространство имен, предоставляемое в Spring
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+</beans>
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 96_
+
+## Дескриптор <context:component-scan>
+Дескриптор `<context:component-scan>` сообщает Spring о необходимости просмотра исходного кода на предмет внедряемых компонентов Spring Beans, снабженных аннотациями `@Component`, `@Controller`, `@Repository`, `@Service`, а так же поддерживающих аннотации `@Autowired` и `@Inject` в указанном пакете.<br/>
+В дескрипторе `<context:component-scan>` можно определить целый ряд пакетов через запятую<br/>
+В дескриптор `<context:component-scan>` можно добавить фильтр для пропуска каких то классов. В качестве типа фильтрации могут выступать:
+* annotation
+* regex
+* assignable
+* aspectj
+* custom
+
+Формат выражения `expression` зависит от заданного типа
+```xml
+
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 97-98_
 
 [Назад к Spring](Spring)
