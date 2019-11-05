@@ -122,6 +122,18 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 При разработке _рекомендуется взаимодействовать_ со Spring _через него_.<br/>
 Начальная загрузка интерфейса `ApplicationContext` поддерживается в Spring посредствам ручного программирования (получение экземпляра вручную и загрузка нужной конфигурации)  или в среде web-контейнера через класс `ContextLoaderListener`<br/>
+К примеру, для работы с конфигурацией xml можно использовать `GenericXmlApplicationContext` вместо используемого ранее `DefaultListableBeanFactory`
+```java
+    public static void main(String[] args) {
+        GenericXmlApplicationContext context = new GenericXmlApplicationContext();
+        context.load("classpath:spring/component_scan_xml_example/beans.xml");
+        context.refresh();
+        isShipIncluded(context, Agamemnon.class);
+        isShipIncluded(context, Rage.class);
+        isShipIncluded(context, Victory.class);
+        context.close();
+    }
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 95_
 
 [Назад к Spring](Spring)
