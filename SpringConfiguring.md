@@ -124,6 +124,7 @@ public class MobileGroupJavaConfig {
     }
 }
 ```
+Пакеты для сканирования можно указать строкой `basePackages = "ru.akhitev.kb.spring.component_scan_xml_example.ships"`, а можно по классу, что надежнее (нет опечаток) `basePackageClasses = ru.akhitev.kb.spring.component_scan_xml_example.ships.MilitaryShip.class`<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 104_
 
 ## Конфигурирование на Java
