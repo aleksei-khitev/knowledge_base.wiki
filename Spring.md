@@ -1,6 +1,7 @@
 # Spring
 * [IoC: поиск и внедрение зависимостей, IoC в Spring](IocSearchAndInjectDependenciesSPringIoc)
 * [Конпоненты Spring Beans и их фабрики](SpringBeansComponentsAndTheirFactories)
+* [Определение bean'ов](SpringBeans)
 
 ## Легковесность Spring
 **Легковесность** Spring обозначает не количество классов и библиотек, а общий подход - минимальное воздействие.<br/>
