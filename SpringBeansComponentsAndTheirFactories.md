@@ -134,6 +134,21 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
         context.close();
     }
 ```
+Для работы с конфигурацией на языке Java можно использовать `AnnotationConfigApplicationContext`
+```java
+@Configuration
+@ComponentScan(basePackageClasses = ru.akhitev.kb.spring.component_scan_xml_example.ships.MilitaryShip.class,
+        excludeFilters = {@ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = Victory.class) })
+public class MobileGroupJavaConfig {
+
+    public static void main(String[] args) {
+        AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(MobileGroupJavaConfig.class);
+        isShipIncluded(context, Agamemnon.class);
+        isShipIncluded(context, Rage.class);
+        isShipIncluded(context, Victory.class);
+        context.close();
+    }
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 95_
 
 [Назад к Spring](Spring)
