@@ -1,0 +1,99 @@
+# Конфигурирование Spring
+## Минимальна конфигурация XML
+Для конфигурирования с помощью XMl необходимо объявить  для приложения базовое пространство имен, предоставляемое в Spring
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+</beans>
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 96_
+
+## Дескриптор <context:component-scan>
+Дескриптор `<context:component-scan>` сообщает Spring о необходимости просмотра исходного кода на предмет внедряемых компонентов Spring Beans, снабженных аннотациями `@Component`, `@Controller`, `@Repository`, `@Service`, а так же поддерживающих аннотации `@Autowired` и `@Inject` в указанном пакете.<br/>
+Чтобы использовать этот дескриптор, нужно добавить в xml пространство имен `context`
+```xml
+<beans ...
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="...
+                           ...
+                           http://www.springframework.org/schema/context
+                           http://www.springframework.org/schema/context/spring-context.xsd">
+```
+В дескрипторе `<context:component-scan>` можно определить целый ряд пакетов через запятую<br/>
+В дескриптор `<context:component-scan>` можно добавить фильтр для пропуска каких то классов. В качестве типа фильтрации могут выступать:
+* annotation
+* regex
+* assignable
+* aspectj
+* custom
+
+Формат выражения `expression` зависит от заданного типа
+```java
+public interface MilitaryShip { }
+```
+```java
+@Component
+public class Agamemnon implements MilitaryShip { }
+```
+```java
+@Component
+public class Victory implements MilitaryShip { }
+```
+```java
+@Component
+public class Rage implements MilitaryShip { }
+```
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd
+                           http://www.springframework.org/schema/context
+                           http://www.springframework.org/schema/context/spring-context.xsd">
+    <context:component-scan
+            base-package="ru.akhitev.kb.spring.component_scan_xml_example.ships">
+        <context:exclude-filter type="assignable"
+                                expression="ru.akhitev.kb.spring.component_scan_xml_example.ships.Victory"/>
+    </context:component-scan>
+
+</beans>
+```
+```java
+public class MobileGroup {
+    public static void main(String[] args) {
+        GenericXmlApplicationContext context = new GenericXmlApplicationContext();
+        context.load("classpath:spring/component_scan_xml_example/beans.xml");
+        context.refresh();
+        isShipIncluded(context, Agamemnon.class);
+        isShipIncluded(context, Rage.class);
+        isShipIncluded(context, Victory.class);
+        context.close();
+    }
+
+    private static void isShipIncluded(ApplicationContext context, Class<? extends MilitaryShip> className) {
+        try {
+            MilitaryShip ship = context.getBean(className);
+            System.out.println("Ship " + className.getSimpleName() + " is here " + ship);
+        } catch (NoSuchBeanDefinitionException e) {
+            System.out.println("Ship " + className.getSimpleName() + " was destroyed or need to be repaired\n" + e.getMessage());
+        }
+    }
+}
+```
+Вывод
+```
+Ship Agamemnon is here ru.akhitev.kb.spring.component_scan_xml_example.ships.Agamemnon@821330f
+Ship Rage is here ru.akhitev.kb.spring.component_scan_xml_example.ships.Rage@6f43c82
+Ship Victory was destroyed or need to be repaired
+No qualifying bean of type 'ru.akhitev.kb.spring.component_scan_xml_example.ships.Victory' available
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 97-98_
+
+[Назад к Spring](Spring)
