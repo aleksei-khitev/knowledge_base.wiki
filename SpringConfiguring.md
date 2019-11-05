@@ -161,7 +161,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 Для конфигурирования внедрения зависимостей чрез метод установки с помощью разметки в формате XML необходимо ввести дескрипторы `<property>` в дескриптор `<bean>` для каждого свойства, в котором должна быть внедрена зависимость<br/>
 Взято из примера ниже
 ```xml
-    <bean class="ru.akhitev.kb.spring.java_config_example.servicies.PlanetDetails"<!-- --> >
+    <bean class="ru.akhitev.kb.spring.java_config_example.servicies.PlanetDetails"... >
         <property name="militaryDetailsService" ref="militaryDetailsService" />
         <property name="appLaunchDateTime" ref="appLaunchDateTime" />
     </bean>
@@ -169,11 +169,37 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 105_
 
 ## Пространство имен p не имеет schemaLocation
-Пространство имен `p` н определено в XSD-файле и существует только в ядре Spring. Поэтому XSD-файлы и не объявляются в атрибуте `schemaLocation`<br/>
+Пространство имен `p` н определено в XSD-файле и существует только в ядре Spring. Поэтому XSD-файлы и не объявляются в атрибуте `schemaLocation`
+```xml
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+```
+Стоит отметить, что Idea ругается на пространство имен `p`, так как у него не тсхемы<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 106_
 
 ## Внедрение зависимостей через метод установки в XML с подключением пространства имен p
 Если каркас Spring применяется с версии **2.5**, а в XML-файле конфигурации объявлено пространство имен `p`, то объявить внедрение зависимостей можно так<br/>
+Взято из примера ниже
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans ...
+       xmlns:p="http://www.springframework.org/schema/p"
+       ...>
+
+    ...
+    <bean name="civilDetailsService" class="ru.akhitev.kb.spring.java_config_example.servicies.CivilDetailsService" />
+    <bean class="ru.akhitev.kb.spring.java_config_example.servicies.PlanetDetails"
+          p:civilDetailsService-ref="civilDetailsService">
+        ...
+    </bean>
+
+</beans>
+```
+Стоит обратить внимание, что внедрение описано в теге `<bean>`, а не в контейнере `<bean>...</bean>`<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 105-106_
 
 ## Пример конфигурации Java с импортом xml, задачей через метод установки и пространство имен p
@@ -258,5 +284,8 @@ public class Launcher {
 Военных станций: 1; Военных судов: 5;Сухопутных сил: 20000;
 2019-11-05T09:37:04.349772
 ```
+Стоит обратить внимание, что в бин `PlanetDetails`, определенный в xml внедрена зависимость `appLaunchDateTime`, определенная в конфигурации Java.<br/>
+
+
 
 [Назад к Spring](Spring)
