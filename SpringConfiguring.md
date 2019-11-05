@@ -99,6 +99,31 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 ## Просмотри компонентов в конфигурации Java (аналог <context:component-scan>)
 Для того, чтобы найти определения компонентов Spring Beans в классах Java, придется активизировать просмотр этих компонентов.<br/>
 Это делается с помощью аннотации `@ComponentScanning`<br/>
+Ниже тот же пример, что и до этого с XML, только с новой аннотацией
+```java
+@Configuration
+@ComponentScan(basePackages = "ru.akhitev.kb.spring.component_scan_xml_example.ships",
+        excludeFilters = {@ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = Victory.class) })
+public class MobileGroupJavaConfig {
+
+    public static void main(String[] args) {
+        AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(MobileGroupJavaConfig.class);
+        isShipIncluded(context, Agamemnon.class);
+        isShipIncluded(context, Rage.class);
+        isShipIncluded(context, Victory.class);
+        context.close();
+    }
+
+    private static void isShipIncluded(ApplicationContext context, Class<? extends MilitaryShip> className) {
+        try {
+            MilitaryShip ship = context.getBean(className);
+            System.out.println("Ship " + className.getSimpleName() + " is here " + ship);
+        } catch (NoSuchBeanDefinitionException e) {
+            System.out.println("Ship " + className.getSimpleName() + " was destroyed or need to be repaired\n" + e.getMessage());
+        }
+    }
+}
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 104_
 
 ## Конфигурирование на Java
