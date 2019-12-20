@@ -155,12 +155,26 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 108_
 
 ## Указание индекса аргумента при внедрении через пространство имен c
-Если нужно указать индекс, то можно воспользоваться конструкцией `c_0=...`<br/>
+Если нужно указать индекс, то можно воспользоваться конструкцией `c:_0="SOS"`<br/>
+Пример [тут](https://github.com/aleksei-khitev/knowledge_base/blob/master/spring/src/main/resources/spring/value_annotation/beans.xml)<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 110_
 
 ## Аннотация @Value
 С помощью аннотации `@Value` можно определить внедряемое значение.<br/>
 Помимо внедрения простых символьных строк, можно воспользоваться языком `SpEL`<br/>
+```java
+@Component
+public class MessageBeam {
+    private final String message;
+
+    public MessageBeam(@Value("#{message}") String message) {
+        this.message = message;
+    }
+...
+}
+```
+[Full example (java code)](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/value_annotation)<br/>
+[Full example (resource folder)](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/value_annotation)<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 109_
 
 [Назад к Spring](Spring)
