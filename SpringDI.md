@@ -135,19 +135,6 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## Внедрение зависимостей через конструктор в XML с подключением пространства имен c
 Кроме пространства имен `p`, начиная со _Spring 3.1_ можно использовать пространство имен `c`
-```java
-package ru.akhitev.kb.spring.c_namespace;
-
-public class MessageBeam {
-    private final String message;
-
-    public MessageBeam(String message) { this.message = message; }
-
-    public void repeatMessage() {
-        for (int i = 0; i < 10; i++) { System.out.println(message); }
-    }
-}
-```
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 
@@ -163,17 +150,8 @@ public class MessageBeam {
 
 </beans>
 ```
-```java
-public class Launcher {
-    public static void main(String[] args) {
-        ApplicationContext context = new GenericXmlApplicationContext("spring/c_namespace/beans.xml");
-        MessageBeam messageBeam = context.getBean(MessageBeam.class);
-        messageBeam.repeatMessage();
-    }
-}
-```
 [Full example (java code)](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/c_namespace)<br/>
-[Full example (resource folder)](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/c_namespace)
+[Full example (resource folder)](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/c_namespace)<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 108_
 
 [Назад к Spring](Spring)
