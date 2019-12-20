@@ -154,4 +154,8 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 [Full example (resource folder)](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/c_namespace)<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 108_
 
+## Указание индекса при внедрении через пространство имен c
+Если нужно указать индекс, то можно воспользоваться конструкцией `c_0=...`<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 110_
+
 [Назад к Spring](Spring)
