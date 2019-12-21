@@ -147,7 +147,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 ## Сочетание конфигураций на Java и в XML
 Конфигурирование в формате XML можно по разному сочетать с конфигурированием на языке Java.<br/>
 К примеру, в конфигурационном классе можно испортировать определения компонентов из одного или нескольких XML-файлов, используя аннотацию `@ImportResource`<br/>
-Взято из примера ниже
+Взято из примера с [кодом](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/java_config_example) и [папкой ресурсов](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/java_config_example)
 ```java
 @Configuration
 @ImportResource("spring/java_config_example/beans.xml")
