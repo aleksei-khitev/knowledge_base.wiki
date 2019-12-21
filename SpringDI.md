@@ -173,9 +173,10 @@ public class MessageBeam {
 ...
 }
 ```
+Если бы message был в каком то классе, то можно было бы написать подобный SpEL, чтобы его получить `#{someComponent.message}`<br/>
 [Full example (java code)](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/value_annotation)<br/>
 [Full example (resource folder)](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/value_annotation)<br/>
-_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 109_
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 109, 123_
 
 ## Указание типа аргумента конструктора
 Если существует несколько конструкторов и передаваемый аргумент подходит к нескольким, можно разрешить ситуацию с помощью типа. К примеру,
