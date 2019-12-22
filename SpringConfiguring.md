@@ -191,6 +191,34 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## Обращение компоненту родительского контекста имеябин с этим именем в порожденном контексте
 В случае, если в порожденном контексте есть компонент Spring Beans с тем же именем, что и в родительском, а мы хотим получить именно компонент из родительского, то атрибут `bean` в дескрипторе `<ref>` нужно заменить на `parent`<br/>
+Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/get_from_parent_not_from_child_context) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/get_from_parent_not_from_child_context)<br/>
+```xml
+<bean id="message" class="java.lang.String" c:_0="May Die"/>
+
+<bean id="Beam" class="ru.akhitev.kb.spring.get_from_parent_not_from_child_context.MessageBeam">
+    <constructor-arg>
+        <ref parent="message" />
+    </constructor-arg>
+</bean>
+```
+В родительском контексте
+```xml
+<bean id="message" class="java.lang.String" c:_0="СОС"/>
+```
+Выведенно
+```
+СОС
+СОС
+...
+СОС
+```
+Если заменить `<ref parent="message" />` на `<ref bean="message" />`, то выведется ё0 раз _May Die_<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 128_
+
+## Где находится setParent?
+В `GenericXmlApplicationContext` метод `setParent(...)` переопределяется.<br/>
+Он есть у родителя `AbstractApplicationContext`, который его реализует<br/>
+Метод прописан в интерфейсе `ConfigurableApplicationContext`<br/>
+В этих примерах его можно было `GenericXmlApplicationContext` можно было бы заменить на `AbstractApplicationContext` или `ConfigurableApplicationContext`, но тогда становиться недоступен метод `load(...)`, а передача пути к файлу конфигурации напрямую в конструктор приведет к попытке сконструировать бин в порожденном контексте без заданного родительского контекста, что приведет к исключению (см. _Вложение одного контекста в GenericXmlApplicationContext_)
 
 [Назад к Spring](Spring)
