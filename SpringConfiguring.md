@@ -157,9 +157,32 @@ public class MapConfig {
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 104_
 
-## Вложение одного контекста в другой
-Чтобы вложить контекст `GenericXmlApplicationContext` в другой, достаточно вызвать метод `setPaernt(...)` в порожденном контексте типа `ApplicationContext`
-
+## Вложение одного контекста в GenericXmlApplicationContext
+Чтобы вложить контекст `GenericXmlApplicationContext` в другой, достаточно вызвать метод `setParent(...)` в порожденном контексте типа `ApplicationContext`
+```java
+ApplicationContext parentContext = new GenericXmlApplicationContext("spring/parent_context/parent.xml");
+GenericXmlApplicationContext childContext = new GenericXmlApplicationContext();
+childContext.load("spring/parent_context/child.xml");
+childContext.setParent(parentContext);
+childContext.refresh();
+MilitaryShip ship = childContext.getBean("ISD", MilitaryShip.class);
+System.out.println(ship);
+```
+Выведет
+```
+ImperialStartDestroyer{yard=Верфи Куата}
+```
+для примера c [кодом](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/parent_context) и его [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/parent_context)<br/>
+**ВНИМАНИЕ!**<br/>
+Если не сделать `childContext.refresh()`, то бины в порожденном контексте не будут видеть бины родительского контекста! В этом примере, если сделать так
+```java
+// Не правильно!
+ApplicationContext parentContext = new GenericXmlApplicationContext("spring/parent_context/parent.xml");
+GenericXmlApplicationContext childContext = new GenericXmlApplicationContext("spring/parent_context/child.xml");
+MilitaryShip ship = childContext.getBean("ISD", MilitaryShip.class);
+// Не правильно!
+```
+будет получено исключение о том, что не найти бин _kuat_<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 127_
 
 ## Доступность компонентов родительского контекста во вложенном
