@@ -41,6 +41,54 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 Помимо XML, для внедрения коллекций можно пользоваться аннотациями.<br/>
 Но ради простоты сопровождения, имеет смысл также вынести значения из коллекции в файл конфигурации<br/>
 Для создания коллекций удобно использовать пространство имен `util`
+```xml
+<beans ...
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="...
+                           http://www.springframework.org/schema/util
+                           http://www.springframework.org/schema/util/spring-util.xsd">
+    ...
+    <util:map id="scoutLineShips" map-class="java.util.HashMap" key-type="java.lang.String" value-type="java.lang.Integer">
+        <entry key="Nebulon-B 2" value="6" />
+        ...
+    </util:map>
+
+    <util:set id="scoutLineCapitalShips" set-class="java.util.HashSet" value-type="java.lang.String">
+        <value>Зоркий</value>
+        ...
+    </util:set>
+
+    <util:properties id="scoutLineSuperiorOfficers">
+        <prop key="Командир линии">Ушаков</prop>
+        ...
+    </util:properties>
+
+    <util:list id="scoutLineRout" list-class="java.util.ArrayList">
+        <value>Марс</value>
+        ...
+    </util:list>
+</beans>
+```
+При инъекции зависимостей нужно использовать аннотацию из JSR-250 `@Resource` (зависимость `javax.annotation:javax.annotation-api`), так как если заменить на `@Autowired`, то придется использовать `@Qualified`, чтобы указать на имя. В данном примере, это приводило к исключению.
+```java
+import javax.annotation.Resource;
+...
+@Component
+public class FleetUnit {
+    @Resource(name = "scoutLineShips")
+    private Map<String, Integer> ships;
+
+    @Resource(name = "scoutLineCapitalShips")
+    private Set<String> capitalShips;
+
+    @Resource(name = "scoutLineSuperiorOfficers")
+    private Properties superiorOfficers;
+
+    @Resource(name = "scoutLineRout")
+    private List<String> route;
+
+```
+[Код](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/collection_injecion_via_annotation) с [папкой ресурсов](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/collection_injecion_via_annotation)<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 136_
 
 [Назад к внедрению зависимостей](SpringDI)
