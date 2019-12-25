@@ -60,6 +60,7 @@ ru.akhitev.kb.spring.lookup_method.TurboLaserShellBelt@449a4f23 was ended
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 140_
 
 ## Аналогичный пример на аннотациях
+Полный [код](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/lookup_method_annotations) примера. Ресурсов нет, так как он на аннотациях<br/>
 ```java
 @Component
 @Scope("prototype")
