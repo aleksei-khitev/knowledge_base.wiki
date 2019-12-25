@@ -59,4 +59,50 @@ ru.akhitev.kb.spring.lookup_method.TurboLaserShellBelt@449a4f23 was ended
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 140_
 
+## Аналогичный пример на аннотациях
+```java
+@Component
+@Scope("prototype")
+public class MachineGunBelt {...}
+```
+```java
+@Component
+public class ProblematicTL50 implements MachineGun {
+    @Autowired
+    private MachineGunBelt shellBelt;
+...}
+```
+```java
+@Component
+public abstract class CorrectTL50 implements MachineGun {
+    @Lookup
+    public abstract MachineGunBelt getNewShellBelt();
+...}
+```
+Вывод
+```
+try Problematic TL50 Repeater
+ru.akhitev.kb.spring.lookup_method_annotations.MachineGunBelt@60f00693 was ended
+ru.akhitev.kb.spring.lookup_method_annotations.MachineGunBelt@60f00693 was ended
+ru.akhitev.kb.spring.lookup_method_annotations.MachineGunBelt@60f00693 was ended
+ru.akhitev.kb.spring.lookup_method_annotations.MachineGunBelt@60f00693 was ended
+ru.akhitev.kb.spring.lookup_method_annotations.MachineGunBelt@60f00693 was ended
+try Correct  TL50 Repeater
+ru.akhitev.kb.spring.lookup_method_annotations.MachineGunBelt@79207381 was ended
+ru.akhitev.kb.spring.lookup_method_annotations.MachineGunBelt@491b9b8 was ended
+ru.akhitev.kb.spring.lookup_method_annotations.MachineGunBelt@1a4927d6 was ended
+ru.akhitev.kb.spring.lookup_method_annotations.MachineGunBelt@7a6d7e92 was ended
+ru.akhitev.kb.spring.lookup_method_annotations.MachineGunBelt@aba625 was ended
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 146-147_
+
+## Производительность метода поиска
+100000 попыток внедрение компонента Spring Beans через метод поиска занимает **431мс**.<br/>
+100000 попыток внедрение того же компонента обычным способом занимает **1мс**<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 145_
+
+## Абстрактность метода для определения метода поиска
+Метод поиска не обязательно делать абстрактным, но это помогает не забыть сконфигурировать его , чтобы случайно не воспользоваться пустой реализацией<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 149_
+
 Назад к [внедрению зависимостей](SpringDI)
