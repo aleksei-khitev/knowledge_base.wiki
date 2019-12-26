@@ -156,7 +156,7 @@ public class UpdatedByKenobiMessageBeacon implements MethodReplacer {
 <bean id="withoutReplacement"
       class="ru.akhitev.kb.spring.replace_method.JediTempleMessageBeacon" />
 ```
-``java
+```java
 System.out.println(context.getBean("replacementTarget", JediTempleMessageBeacon.class).getMessage());
 System.out.println(context.getBean("withoutReplacement", JediTempleMessageBeacon.class).getMessage());
 ```
