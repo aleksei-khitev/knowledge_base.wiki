@@ -121,7 +121,50 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 * экземпляр типа `Method`, представлящий собой переопределеннй метод
 * массив аргуметов для данного метода
 
+Из примера с [кодом](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/replace_method) и [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/replace_method)
+```java
+public class JediTempleMessageBeacon {
+    public String getMessage() {
+        return "Всем джедаям вернуться в храм";
+    }
+}
+```
+```java
+public class UpdatedByKenobiMessageBeacon implements MethodReplacer {
+    private static final String METHOD_NAME = "getMessage";
 
+    @Override
+    public Object reimplement(Object obj, Method method, Object[] args) throws Throwable {
+        if (isNameSuits(method) && isArgumentsSuit(method) && isReturnTypeSuits(method)) {
+            return "Ни в коем случае не возвращайтесь в храм! Прячьтесь!";
+        } else {
+            throw new IllegalArgumentException("Нельзя заменить метод " + method.getName());
+        }
+    }
+...
+}
+```
+```xml
+<bean id="jediTempleMessageBeaconReplacer"
+      class="ru.akhitev.kb.spring.replace_method.UpdatedByKenobiMessageBeacon"/>
+
+<bean id="replacementTarget"
+      class="ru.akhitev.kb.spring.replace_method.JediTempleMessageBeacon">
+    <replaced-method name="getMessage" replacer="jediTempleMessageBeaconReplacer"/>
+</bean>
+
+<bean id="withoutReplacement"
+      class="ru.akhitev.kb.spring.replace_method.JediTempleMessageBeacon" />
+```
+``java
+System.out.println(context.getBean("replacementTarget", JediTempleMessageBeacon.class).getMessage());
+System.out.println(context.getBean("withoutReplacement", JediTempleMessageBeacon.class).getMessage());
+```
+Вывод
+```
+Ни в коем случае не возвращайтесь в храм! Прячьтесь!
+Всем джедаям вернуться в храм
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 150-151_
 
 Назад к [Внедрению зависимостей](SpringDI)
