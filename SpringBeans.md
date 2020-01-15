@@ -46,6 +46,15 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 Компонентам Spring Beans разрешается иметь не одно, а несколько имен, разделяемых _пробелами_, _запятыми_ или _точками с запятой_<br/>
 Это можно сделать вместо атрибута `id` или вместе с ним<br/>
 Чтобы нзначить псевдоним, можно также воспользоваться дескриптором `<alias>`, помимо атрибута `name`<br/>
+Фрагмент из [кода](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/aliases) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/aliases)
+```xml
+<bean class="ru.akhitev.kb.spring.aliases.ISD" id="ISD" name="ImperialSD, Imperial_I, Imperial_Star_Destroyer" />
+
+<bean class="ru.akhitev.kb.spring.aliases.ISD2" name="Imperial_II_SD Imperial_II Imperial_II_Star_Destroyer Imperial_2_Star_Destroyer" />
+
+<bean class="ru.akhitev.kb.spring.aliases.ISD" id="VSD" name="VictorySD; Victory_I" />
+<alias name="VSD" alias="Victory, Victory_Star_Destroyer" />
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 156_
 
 ## Извлечение списка псевдонимов у компонента
