@@ -50,6 +50,18 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## Извлечение списка псевдонимов у компонента
 Чтобы извлечь список псевдонимов у компонента, нужно вызвать метод `getAliases(...)` у контекста<br/>
+Стоит обратить внимание, что метод возвращает массив<br/>
+Фрагмент из [кода](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/aliases) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/aliases)
+```java
+System.out.println(Arrays.toString(context.getAliases("ISD")));
+System.out.println(Arrays.toString(context.getAliases("Imperial_I")));
+System.out.println(Arrays.toString(context.getAliases("VictorySD")));
+```
+```
+[ImperialSD, Imperial_I, Imperial_Star_Destroyer]
+[ISD, ImperialSD, Imperial_Star_Destroyer]
+[VSD, Victory, Victory_Star_Destroyer, Victory_I]
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 157_
 
 [Назад к Spring](Spring)
