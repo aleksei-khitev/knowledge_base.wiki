@@ -204,7 +204,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 Если же в контексте есть несколько компоненто типа `String`, то Spring не сможет выбрать подходящий и выбросит `NoSuchBeanDefinitionException`<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 176_
 
-## Параметр primary
+## Атрибут primary
 Если существует 2 компонента Spring Bean родственного типа, может возникнуть проблема с внедрением зависимостей.<br/>
 Одним из способов решения проблемы может быть применение аттрибута `primary` в определении `<bean .../>`
 Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/primary) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/primary)
@@ -240,5 +240,55 @@ Exception in thread "main" org.springframework.beans.factory.UnsatisfiedDependen
 ```
 Ошибка уходит
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 180-181_
+
+## Аннотация @Primary
+Из [примера]() с [ресурсами]()
+```java
+public interface OmegaDestroyer {}
+```
+```java
+@Component
+public class Agamemnon implements OmegaDestroyer  {}
+```
+```java
+@Component
+public class Agrippa implements OmegaDestroyer {}
+```
+```java
+@Component
+public class Nemesis implements OmegaDestroyer {}
+```
+```java
+@Component
+public class PatrolMission {
+    private OmegaDestroyer destroyer;
+
+    public PatrolMission(OmegaDestroyer destroyer) {...}
+
+    @Override
+    public String toString() {
+        return "PatrolMission{destroyer=" + destroyer.getClass().getSimpleName() + '}';
+    }
+}
+```
+```java
+ApplicationContext context = new AnnotationConfigApplicationContext(Launcher.class);
+PatrolMission mission = context.getBean(PatrolMission.class);
+System.out.println(mission);
+```
+Вывод
+```
+Exception in thread "main" org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'patrolMission' defined in file [/development/study/knowledge_base/spring/build/classes/java/main/ru/akhitev/kb/spring/primary_annotation/PatrolMission.class]: Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.NoUniqueBeanDefinitionException: No qualifying bean of type 'ru.akhitev.kb.spring.primary_annotation.ship.OmegaDestroyer' available: expected single matching bean but found 3: agamemnon,agrippa,nemesis
+```
+Аналогично примеру с xml, при добавлении аннотации `@Primary` ошибка уходит
+```java
+@Component
+@Primary
+public class Agamemnon implements OmegaDestroyer  {}
+```
+Вывод
+```
+PatrolMission{destroyer=Agamemnon}
+```
 
 [Назад к Spring](Spring)
