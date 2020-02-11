@@ -1,4 +1,5 @@
 # Определение bean'ов
+* [Имя и псевдонимы](NameAndAliases)
 * [Область видимости или scope](Scope)
 * [Режимы автосвязывания и выбор между компонентами родственных типов](AutowiringRegimesPrimaryQualifier)
 
