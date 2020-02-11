@@ -206,8 +206,39 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## Параметр primary
 Если существует 2 компонента Spring Bean родственного типа, может возникнуть проблема с внедрением зависимостей.<br/>
-Одним из способов решения проблемы может быть применение аттрибута `primary` в определении `<bean .../>`<br/>
-Однако, это решение пригодно, если имеются два родственных типа копонентов. Если больше, то избавиться от `UnsatisfiedDependencyException` с помощью `primary` не удастся<br/>
+Одним из способов решения проблемы может быть применение аттрибута `primary` в определении `<bean .../>`
+Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/primary) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/primary)
+```java
+public class OmegaDestroyer {}
+```
+```java
+public class PatrolMission {
+    private OmegaDestroyer destroyer;
+
+    public void setDestroyer(OmegaDestroyer destroyer) {...}
+}
+```
+```xml
+<bean id="Agamemnon" class="ru.akhitev.kb.spring.primary.OmegaDestroyer" />
+<bean id="Agrippa" class="ru.akhitev.kb.spring.primary.OmegaDestroyer" />
+
+<bean id="patrol" autowire="byType" lazy-init="true"
+      class="ru.akhitev.kb.spring.primary.PatrolMission"/>
+```
+```java
+ApplicationContext context = new GenericXmlApplicationContext("spring/primary/beans.xml");
+context.getBean("patrol");
+```
+```
+Exception in thread "main" org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'patrol' defined in class path resource [spring/primary/beans.xml]: Unsatisfied dependency expressed through bean property 'destroyer'; nested exception is org.springframework.beans.factory.NoUniqueBeanDefinitionException: No qualifying bean of type 'ru.akhitev.kb.spring.primary.OmegaDestroyer' available: expected single matching bean but found 2: Agamemnon,Agrippa
+...
+```
+Если добавить `primary`
+```xml
+<bean id="Agamemnon" class="ru.akhitev.kb.spring.primary.OmegaDestroyer" primary="true" />
+<bean id="Agrippa" class="ru.akhitev.kb.spring.primary.OmegaDestroyer" />
+```
+Ошибка уходит
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 180-181_
 
 [Назад к Spring](Spring)
