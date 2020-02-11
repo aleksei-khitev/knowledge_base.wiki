@@ -141,6 +141,62 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 * **default** - Spring автоматически делает выбор между `constructor` и `byType`. Если у компонента Spring Bean есть конструктор по умолчанию (без аргументов), то Spring выберет `byType`, а иначе - `constructor`
 * **no** - выбирается по умолчанию
 
+Из [примеру]() с [ресурсами]()
+```xml
+...
+<bean id="unitByName" autowire="byName"
+      class="ru.akhitev.kb.spring.autowire_regimes.unit.InspectionUnit"
+      lazy-init="true" />
+
+<bean id="unitByType" autowire="byType"
+      class="ru.akhitev.kb.spring.autowire_regimes.unit.InspectionUnit"
+      lazy-init="true" />
+
+<bean id="unitConstructor" autowire="constructor"
+      class="ru.akhitev.kb.spring.autowire_regimes.unit.InspectionUnit"
+      lazy-init="true" />
+...
+```
+```java
+public class InspectionUnit {
+    private TieFighter tieFighter;
+    private TieInterceptor tieInterceptor;
+    private TieBomber tieBomber;
+
+    public InspectionUnit() {}
+
+    public InspectionUnit(TieFighter tieFighter) {...}
+
+    public InspectionUnit(TieFighter tieFighter, TieInterceptor tieInterceptor) {...}
+
+    public InspectionUnit(TieFighter tieFighter, TieInterceptor tieInterceptor, TieBomber tieBomber) {...}
+
+    public void setTieFighter(TieFighter tieFighter) {...}
+
+    public void setTieInterceptor(TieInterceptor tieInterceptor) {...}
+
+    public void setTieBomber(TieBomber tieBomber) {...}
+}
+```
+```java
+context.getBean("unitByName");
+System.out.println("-----");
+context.getBean("unitByType");
+System.out.println("-----");
+context.getBean("unitConstructor");
+```
+Вывод
+```
+set Tie Bomber
+set Tie Fighter
+set Tie Interceptor
+-----
+set Tie Bomber
+set Tie Fighter
+set Tie Interceptor
+-----
+Constructor with 3 arguments
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 175-176_
 
 ## NoSuchBeanDefinitionException, если не понятно, какой компонент одного и того же типа внедрить
