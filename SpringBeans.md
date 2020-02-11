@@ -242,7 +242,7 @@ Exception in thread "main" org.springframework.beans.factory.UnsatisfiedDependen
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 180-181_
 
 ## Аннотация @Primary
-Из [примера]() с [ресурсами]()
+Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/primary_annotation)
 ```java
 public interface OmegaDestroyer {}
 ```
