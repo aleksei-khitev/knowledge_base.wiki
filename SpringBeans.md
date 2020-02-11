@@ -292,7 +292,32 @@ PatrolMission{destroyer=Agamemnon}
 ```
 
 ## Qualifier для выбора одного из компонентов родственных типов
+В [примере]() все аналогично предыдущему (включая аннотацию `@Primary` над Агаменоном), но внедрение компонента осуществляется с использованием `@Qualifier`
+```java
+@Component
+@Primary
+public class Agamemnon implements OmegaDestroyer {}
+```
+```java
+@Component
+public class Agrippa implements OmegaDestroyer {}
+```
+```java
+@Component
+public class PatrolMission {
+    @Autowired
+    @Qualifier("agrippa")
+    private OmegaDestroyer destroyer;
+...
+```
+Вывод
+```
+PatrolMission{destroyer=Agrippa}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 181_
 
+## Отложенная инициализация
+Для этого можно использовать атрибут `lazy-init` в `<bean .../>` или аннотацию `@Lazy`<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 181_
 
 [Назад к Spring](Spring)
