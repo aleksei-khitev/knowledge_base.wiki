@@ -291,4 +291,8 @@ public class Agamemnon implements OmegaDestroyer  {}
 PatrolMission{destroyer=Agamemnon}
 ```
 
+## Qualifier для выбора одного из компонентов родственных типов
+
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 181_
+
 [Назад к Spring](Spring)
