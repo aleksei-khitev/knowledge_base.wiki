@@ -292,7 +292,7 @@ PatrolMission{destroyer=Agamemnon}
 ```
 
 ## Qualifier для выбора одного из компонентов родственных типов
-В [примере]() все аналогично предыдущему (включая аннотацию `@Primary` над Агаменоном), но внедрение компонента осуществляется с использованием `@Qualifier`
+В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/qualifier) все аналогично предыдущему (включая аннотацию `@Primary` над Агаменоном), но внедрение компонента осуществляется с использованием `@Qualifier`
 ```java
 @Component
 @Primary
