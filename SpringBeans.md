@@ -61,6 +61,59 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 Трудности может вызвать, если компоненты должны совместно использовать общие параметры конфигурации.<br/>
 Процесс поддержки общих параметров конфигурации в синхронно состоянии подвержен ошибкам и может отнять не мало времени.<br/>
 Чтобы обойти подобное препятствие, Spring допускает определить в `<bean... />`компонент, от которого наслеюется определение свойств.<br/>
-_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 188_
+Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/parent) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/parent)
+```java
+public class Character {
+    private String name;
+    private String guild;
+    private boolean mainCharacter;
+
+    // setters
+
+    @Override
+    public String toString() {
+        return "Игрок {" +
+                "имя: '" + name + '\'' +
+                ", гильдия: '" + guild + '\'' +
+                ", основной персонаж: " + mainCharacter +
+                '}';
+    }
+}
+```
+```xml
+<bean id="ogzeMember"
+      class="ru.akhitev.kb.spring.parent.Character">
+    <property name="guild" value="Орден Героев Забытых Эпох" />
+    <property name="mainCharacter" value="true"/>
+</bean>
+
+<bean id="Endemeon" parent="ogzeMember"
+      class="ru.akhitev.kb.spring.parent.Character">
+    <property name="name" value="Эндемеон" />
+</bean>
+...
+<bean id="Konich" parent="ogzeMember"
+      class="ru.akhitev.kb.spring.parent.Character">
+    <property name="name" value="Коныч" />
+    <property name="mainCharacter" value="false"/>
+</bean>
+```
+```java
+ApplicationContext context = new GenericXmlApplicationContext("spring/parent/beans.xml");
+System.out.println(context.getBeansOfType(Character.class));
+```
+Вывод
+```
+{ogzeMember=Игрок {имя: 'null', гильдия: 'Орден Героев Забытых Эпох', основной персонаж: true}, Endemeon=Игрок {имя: 'Эндемеон', гильдия: 'Орден Героев Забытых Эпох', основной персонаж: true}, Sansheg=Игрок {имя: 'Саншег', гильдия: 'Орден Героев Забытых Эпох', основной персонаж: true}, Semetery=Игрок {имя: 'Семетери', гильдия: 'Орден Героев Забытых Эпох', основной персонаж: true}, Eglin=Игрок {имя: 'Эглин', гильдия: 'Орден Героев Забытых Эпох', основной персонаж: true}, Konich=Игрок {имя: 'Коныч', гильдия: 'Орден Героев Забытых Эпох', основной персонаж: false}}
+```
+Если не нужно, чтобы можно было отдельно создавать родительский компонент, его можно пометить, как абстрактный с помощью аттрибута `abstract`
+```xml
+<bean id="ogzeMember" abstract="true"
+```
+Тогда вывод
+```
+{Endemeon=Игрок {имя: 'Эндемеон', гильдия: 'Орден Героев Забытых Эпох', основной персонаж: true}, Sansheg=Игрок {имя: 'Саншег', гильдия: 'Орден Героев Забытых Эпох', основной персонаж: true}, Semetery=Игрок {имя: 'Семетери', гильдия: 'Орден Героев Забытых Эпох', основной персонаж: true}, Eglin=Игрок {имя: 'Эглин', гильдия: 'Орден Героев Забытых Эпох', основной персонаж: true}, Konich=Игрок {имя: 'Коныч', гильдия: 'Орден Героев Забытых Эпох', основной персонаж: false}}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 188-189_
 
 [Назад к Spring](Spring)
