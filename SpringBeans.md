@@ -141,7 +141,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 * **default** - Spring автоматически делает выбор между `constructor` и `byType`. Если у компонента Spring Bean есть конструктор по умолчанию (без аргументов), то Spring выберет `byType`, а иначе - `constructor`
 * **no** - выбирается по умолчанию
 
-Из [примеру]() с [ресурсами]()
+Из [примеру](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/autowire_regimes) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/autowire_regimes)
 ```xml
 ...
 <bean id="unitByName" autowire="byName"
