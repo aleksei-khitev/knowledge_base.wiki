@@ -141,7 +141,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 * **default** - Spring автоматически делает выбор между `constructor` и `byType`. Если у компонента Spring Bean есть конструктор по умолчанию (без аргументов), то Spring выберет `byType`, а иначе - `constructor`
 * **no** - выбирается по умолчанию
 
-Из [примеру](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/autowire_regimes) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/autowire_regimes)
+Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/autowire_regimes) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/autowire_regimes)
 ```xml
 ...
 <bean id="unitByName" autowire="byName"
@@ -203,5 +203,9 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 Если у целевого компонента Spring Bean есть свойство `String`, а в контексте есть компонент типа `String` - все хорошо.<br/>
 Если же в контексте есть несколько компоненто типа `String`, то Spring не сможет выбрать подходящий и выбросит `NoSuchBeanDefinitionException`<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 176_
+
+## Параметр primary
+
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 180_
 
 [Назад к Spring](Spring)
