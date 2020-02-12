@@ -103,7 +103,74 @@ context.getBean(Group.class);
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 202_
 
 ## default-init-method
-Если у нескольких бинов содержат один и тот же атрибут `init-method`, конфигурацию можно упростить, задав `default-init-method` в дескрипторе `<beans>.../<beans>`
+Если у нескольких бинов содержат один и тот же атрибут `init-method`, конфигурацию можно упростить, задав `default-init-method` в дескрипторе `<beans>.../<beans>`<br/>
+[Пример]() с [ресурсами]() аналогичен примеру из init-method, с добавлением метода инициализации у игроков
+```java
+public class Player {
+    private String role;
+    private boolean ready;
+    //set
+
+    public void init() throws InterruptedException {
+        System.out.println(role + " changing skills, sets and portions");
+        TimeUnit.MILLISECONDS.sleep(100);
+        ready = true;
+        System.out.println(role + " is ready");
+    }
+...
+}
+```
+```xml
+...
+<bean id="tank" init-method="init"
+      class="ru.akhitev.kb.spring.default_init_method.players.Player" c:role="Tank" />
+<bean id="heal" init-method="init"
+      class="ru.akhitev.kb.spring.default_init_method.players.Player" c:role="Heal" />
+<bean id="dd1" init-method="init"
+      class="ru.akhitev.kb.spring.default_init_method.players.Player" c:role="Damage Dealer" />
+<bean id="dd2" init-method="init"
+      class="ru.akhitev.kb.spring.default_init_method.players.Player" c:role="Damage Dealer" />
+
+<bean id="dungeonGroup" init-method="init"
+...
+```
+Если ввести `default-init-method`, куча copy/paste'ов можно убрать
+```xml
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:c="http://www.springframework.org/schema/c"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd"
+        default-lazy-init="true"
+        default-init-method="init">
+
+    <bean id="tank" class="ru.akhitev.kb.spring.default_init_method.players.Player" c:role="Tank" />
+    <bean id="heal" class="ru.akhitev.kb.spring.default_init_method.players.Player" c:role="Heal" />
+    <bean id="dd1" class="ru.akhitev.kb.spring.default_init_method.players.Player" c:role="Damage Dealer" />
+    <bean id="dd2" class="ru.akhitev.kb.spring.default_init_method.players.Player" c:role="Damage Dealer" />
+
+    <bean id="dungeonGroup" class="ru.akhitev.kb.spring.default_init_method.group.Group">
+...
+```
+Вывод
+```
+=====
+Tank changing skills, sets and portions
+Tank is ready
+Heal changing skills, sets and portions
+Heal is ready
+Damage Dealer changing skills, sets and portions
+Damage Dealer is ready
+Damage Dealer changing skills, sets and portions
+Damage Dealer is ready
+-------
+Ready Check:
+------
+Tank is ready
+Heal is ready
+Damage Dealer is ready
+Damage Dealer is ready
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 203_
 
 [Назад к Spring](Spring)
