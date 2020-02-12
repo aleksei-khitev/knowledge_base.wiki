@@ -29,7 +29,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/order_of_init_methods)
 ```java
-public class Captain implements InitializingBean {
+public class Captain implements InitializingBean, DisposableBean {
     public void init() {
         System.out.println("3. Use buff skills");
     }
@@ -43,6 +43,21 @@ public class Captain implements InitializingBean {
     public void initializing() {
         System.out.println("1. Check skills, set and weapon");
     }
+
+    public void deconstruct() {
+        System.out.println("3. Travel to a Bank");
+    }
+
+
+    @Override
+    public void destroy() throws Exception {
+        System.out.println("2. Roll valuable items from boss chest");
+    }
+
+    @PreDestroy
+    private void deconstructing() {
+        System.out.println("1. Wear lucky horseshoe");
+    }
 }
 ```
 Вывод
@@ -50,6 +65,10 @@ public class Captain implements InitializingBean {
 1. Check skills, set and weapon
 2. Eat food with regeneration and stats buffs
 3. Use buff skills
+=======
+1. Wear lucky horseshoe
+2. Roll valuable items from boss chest
+3. Travel to a Bank
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 198-199, 213_
 
