@@ -90,7 +90,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 Как и для обратных вызовов инициализации, в Spring предоставляется интерфейс `DisposableBean`, который может быть реализован в компонентах Spring Bean как механизм получения обратных вызовов при уничтожении<br/>
 В `DisposableBean` определен единственный метод `destroy()`<br/>
 Применение этого механизма такое же как и `InitializingBean`<br/>
-В [примере]() с [ресурсами]()
+В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/disposable_bean) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/disposable_bean)
 ```java
 public class Retro implements DisposableBean {
 
@@ -114,5 +114,40 @@ Copying new action points to the new board as previous action points
 Writing follow-up email with tickets, new action points and link to the new board
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 216_
+
+
+## @PreDestroy
+Третий способ уничтожения компонентов Spring Bean предусматривает применение аннотации `@PreDestroy`, которая определена в спецификации JSR-250 и полностью противополжна по своему действию `@PostConstruct`.<br/>
+Нельзя забывать про `<context:annotation-config/>`<br/>
+В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/pre_destroy) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/pre_destroy)
+```java
+public class Retro {
+
+    @PreDestroy
+    public void destruct() throws Exception {
+        System.out.println("Preparing new board");
+...
+```
+```xml
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd
+                           http://www.springframework.org/schema/context
+                           http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:annotation-config/>
+
+    <bean id="retro" class="ru.akhitev.kb.spring.pre_destroy.Retro" />
+```
+Вывод
+```
+Preparing new board
+Copying new action points to Retro Chronicle page
+Copying new action points to the new board as previous action points
+Writing follow-up email with tickets, new action points and link to the new board
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 218_
 
 [Назад к Управление жизненным циклом компонентов Spring Beans](SpringBeansComponentLifeCycle)
