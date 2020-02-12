@@ -16,7 +16,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
       class="ru.akhitev.kb.spring.autowire_regimes.unit.InspectionUnit"
       lazy-init="true" />
 ```
-Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/order_of_init_methods)
+Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/life_cycle/order_of_init_methods)
 ```java
 @Configuration
 @ComponentScan
@@ -42,7 +42,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 203_
 
 ## init-method
-Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/init_method) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/init_method)
+Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/life_cycle/init_method) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/life_cycle/init_method)
 ```java
 public class Player {
     private String role;
@@ -98,7 +98,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## default-init-method
 Если у нескольких бинов содержат один и тот же атрибут `init-method`, конфигурацию можно упростить, задав `default-init-method` в дескрипторе `<beans>.../<beans>`<br/>
-[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/default_init_method) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/default_init_method) аналогичен примеру из init-method, с добавлением метода инициализации у игроков
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/life_cycle/default_init_method) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/life_cycle/default_init_method) аналогичен примеру из init-method, с добавлением метода инициализации у игроков
 ```java
 public class Player {
     private String role;
@@ -175,7 +175,7 @@ public interface InitializingBean {
 	void afterPropertiesSet() throws Exception;
 }
 ```
-В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/initializing_bean) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/initializing_bean) (копия примера с `default-init-method`) методы `init()` были заменены на `afterPropertiesSet()`, а компоненты стали реализовывать `InitializingBean`
+В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/life_cycle/initializing_bean) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/life_cycle/initializing_bean) (копия примера с `default-init-method`) методы `init()` были заменены на `afterPropertiesSet()`, а компоненты стали реализовывать `InitializingBean`
 ```java
 public class Player implements InitializingBean {
     ...
@@ -226,7 +226,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 Достичь той же цели можно и с помощью аннотации `@PostConstruct`, определенной в спецификации JSR-250 (поддерживается с версии Spring 2.5)<br/>
 **Важно:** поскольку, применяется аннотация, нужно добавить дескриптор `<context:annotation-config/>`, иначе помеченные методы вызваны не будут<br/>
 Метод, помеченной этой аннотацией можно сделать приватным!<br/>
-[Пример]() с [ресурсами]() является копией примера с `default-init-method`, только в нем убран атрибут ``default-init-method``, а метод инициализации аннотирован с помощью `@PostConstruct`
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/life_cycle/post_construct) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/life_cycle/post_construct) является копией примера с `default-init-method`, только в нем убран атрибут ``default-init-method``, а метод инициализации аннотирован с помощью `@PostConstruct`
 ```java
 public class Group {
     ...
@@ -263,7 +263,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## Определение initMethod в @Bean
 Еще одним способом объявить метод инициализации состоит в том, чтобы указать в аннотации `@Bean` атрибут `initMethod` вместе с именем метода<br/>
-Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/order_of_init_methods)
+Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/life_cycle/order_of_init_methods)
 ```java
 @Configuration
 @ComponentScan
