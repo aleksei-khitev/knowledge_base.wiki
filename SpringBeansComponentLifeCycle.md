@@ -26,6 +26,27 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 Еще методы инициализации могут быть использованы, если требуется выполнить какие то действия автоматически, реагируя на свою конфигурацию<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 199_
 
+## Отложенная инициализация
+Для этого можно использовать атрибут `lazy-init` в `<bean .../>` или аннотацию `@Lazy`
+```xml
+<bean id="unitByName" autowire="byName"
+      class="ru.akhitev.kb.spring.autowire_regimes.unit.InspectionUnit"
+      lazy-init="true" />
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 181_
+
+## Отложенная инициализация по умолчанию
+аттрибут `default-lazy-init="true"` в дескрипторе `<beans ...></beans>` предписывает Spring получать экземпляры компонентов, определенных в файле конфигурации только при их запросе из приложения
+```xml
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:c="http://www.springframework.org/schema/c"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd"
+        default-lazy-init="true">
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 203_
+
 ## init-method
 Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/init_method) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/init_method)
 ```java
@@ -82,7 +103,7 @@ context.getBean(Group.class);
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 202_
 
 ## default-init-method
-
+Если у нескольких бинов содержат один и тот же атрибут `init-method`, конфигурацию можно упростить, задав `default-init-method` в дескрипторе `<beans>.../<beans>`
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 203_
 
 [Назад к Spring](Spring)
