@@ -33,4 +33,10 @@ Good day Kon65!!!!
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 224_
 
+## ApplicationContextAware
+Через интерфейс `ApplicationContextAware` компоненты Spring Bean могут получить ссылку на экземпляр контекста `ApplicationContext`, в котором они сконфигурированны.<br/>
+[Пример]()
+
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 226_
+
 [Назад к Управление жизненным циклом компонентов Spring Beans](SpringBeansComponentLifeCycle)
