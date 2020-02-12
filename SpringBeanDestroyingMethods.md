@@ -54,6 +54,36 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader
 	...
 ```
 
+## Недостаток перехватчиков завершения и выход через reqisterShutdownHook()
+Единственный недостаток обратных вызовов при уничтожении компонентов в Spring хаключается в том, что они не запускаются автоматически, т.е. перед закрытием приложения следует вызвать `AbstractApplicationContext.close()`<br/>
+Правда из этого положения есть выход. В Java допускается создание _перехватчиков завершения_ - потока, который исполняется непосредственно передзавершением приложения.<br/>
+Задествовать этот механизм можно с помощью метода `registerShutdownhook()` из класса, отнаследованного от `AbstractApplicationContext`<br/>
+Этот метод автоматически предписывает каркасу Spring зарегистрировать перехватчик завершения базовой исполняющей среды виртуальной машщины JVM<br/>
+Вот так он выглядит
+```java
+public abstract class AbstractApplicationContext extends DefaultResourceLoader
+		implements ConfigurableApplicationContext {
+	...
+	@Override
+	public void registerShutdownHook() {
+		if (this.shutdownHook == null) {
+			// No shutdown hook registered yet.
+			this.shutdownHook = new Thread() {
+				@Override
+				public void run() {
+					synchronized (startupShutdownMonitor) {
+						doClose();
+					}
+				}
+			};
+			Runtime.getRuntime().addShutdownHook(this.shutdownHook);
+		}
+	}
+	...
+}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 222_
+
 ## destroy-method
 Чтобы назначить метод, вызваемый в момент уничтожения компонента, достаточно в атрибуте `destroy-method` в дескрипторе `<bean.../>` указать его название<br/>
 В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/destroy_mehod) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/destroy_mehod)
