@@ -86,4 +86,33 @@ Writing follow-up email with tickets, new action points and link to the new boar
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 214_
 
+## DisposableBean и его метод destroy()
+Как и для обратных вызовов инициализации, в Spring предоставляется интерфейс `DisposableBean`, который может быть реализован в компонентах Spring Bean как механизм получения обратных вызовов при уничтожении<br/>
+В `DisposableBean` определен единственный метод `destroy()`<br/>
+Применение этого механизма такое же как и `InitializingBean`<br/>
+В [примере]() с [ресурсами]()
+```java
+public class Retro implements DisposableBean {
+
+    @Override
+    public void destroy() throws Exception {
+        System.out.println("Preparing new board");
+        System.out.println("Copying new action points to Retro Chronicle page");
+        System.out.println("Copying new action points to the new board as previous action points");
+        System.out.println("Writing follow-up email with tickets, new action points and link to the new board");
+    }
+}
+```
+```xml
+<bean id="retro" class="ru.akhitev.kb.spring.disposable_bean.Retro" />
+```
+Вывод
+```
+Preparing new board
+Copying new action points to Retro Chronicle page
+Copying new action points to the new board as previous action points
+Writing follow-up email with tickets, new action points and link to the new board
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 216_
+
 [Назад к Управление жизненным циклом компонентов Spring Beans](SpringBeansComponentLifeCycle)
