@@ -27,6 +27,58 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 199_
 
 ## init-method
+Из [примера]() с [ресурсами]()
+```java
+public class Player {
+    private String role;
+    private boolean ready;
+
+    public Player(String role) throws InterruptedException {
+        this.role = role;
+        TimeUnit.MILLISECONDS.sleep(100);
+        ready = true;
+    }
+
+    @Override
+    public String toString() {
+        return role + (ready ? " is ready" : " is not ready yet");
+    }
+}
+```
+```java
+public class Group {
+    List<Player> players;
+    // set
+
+    public void init() {
+        System.out.println("Ready Check:\n------");
+        players.forEach(System.out::println);
+    }
+}
+```
+```xml
+<bean id="tank" class="ru.akhitev.kb.spring.init_method.players.Player" c:role="Tank" />
+...
+
+<bean id="dungeonGroup" init-method="init"
+      class="ru.akhitev.kb.spring.init_method.group.Group">
+   <property name="players">
+       <list>
+           <ref bean="tank" />
+           ...
+       </list>
+   </property>
+</bean>
+```
+```java
+ApplicationContext context = new GenericXmlApplicationContext("spring/init_method/beans.xml");
+context.getBean(Group.class);
+```
+Вывод
+```
+ApplicationContext context = new GenericXmlApplicationContext("spring/init_method/beans.xml");
+context.getBean(Group.class);
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 202_
 
 [Назад к Spring](Spring)
