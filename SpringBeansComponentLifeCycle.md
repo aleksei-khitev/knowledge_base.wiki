@@ -185,7 +185,7 @@ public interface InitializingBean {
 	void afterPropertiesSet() throws Exception;
 }
 ```
-В [примере]() с [ресурсами]() (копия примера с `default-init-method`) методы `init()` были заменены на `afterPropertiesSet()`, а компоненты стали реализовывать `InitializingBean`
+В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/initializing_bean) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/initializing_bean) (копия примера с `default-init-method`) методы `init()` были заменены на `afterPropertiesSet()`, а компоненты стали реализовывать `InitializingBean`
 ```java
 public class Player implements InitializingBean {
     ...
