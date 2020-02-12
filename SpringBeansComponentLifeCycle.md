@@ -27,7 +27,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 199_
 
 ## init-method
-Из [примера]() с [ресурсами]()
+Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/init_method) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/init_method)
 ```java
 public class Player {
     private String role;
