@@ -116,6 +116,18 @@ Writing follow-up email with tickets, new action points and link to the new boar
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 214_
 
+## destroyMethod в @Bean
+Еще один способ объявить метод уничтожения состоит в указании атрибута `destroyMethod` в аннотации `@Bean`<br/>
+Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/order_of_init_methods)
+```java
+@Lazy
+@Bean(initMethod = "init", destroyMethod = "deconstruct")
+public Captain captain() {
+    return new Captain();
+}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 220_
+
 ## DisposableBean и его метод destroy()
 Как и для обратных вызовов инициализации, в Spring предоставляется интерфейс `DisposableBean`, который может быть реализован в компонентах Spring Bean как механизм получения обратных вызовов при уничтожении<br/>
 В `DisposableBean` определен единственный метод `destroy()`<br/>
