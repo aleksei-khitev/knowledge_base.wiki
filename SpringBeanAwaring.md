@@ -2,9 +2,34 @@
 ## BeanNameAware
 В интерфейсе `BeanNameAware`, который компонент Spring Bean может реализовывать, чтобы получить свое имя, определен единственный метод `setBeanName(String)`<br/>
 Spring вызывает `setBeanName(...)` по окончании конфигурирования компонента, ноперед любыми обратными вызовами жизненного цикла<br/>
-В [примере]() с [ресурсами]()
+В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/life_cycle/bean_name_aware)
 ```java
+public class User implements BeanNameAware, InitializingBean {
+    private String name;
 
+    @Override
+    public void setBeanName(String name) {
+        this.name = name;
+    }
+
+
+    @Override
+    public void afterPropertiesSet() throws Exception {
+        System.out.println("Good day " + name + "!!!!");
+    }
+}
+```
+```java
+...
+@Bean(name = "Kon65")
+public User user() {
+    return new User();
+}
+...
+```
+Вывод
+```
+Good day Kon65!!!!
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 224_
 
