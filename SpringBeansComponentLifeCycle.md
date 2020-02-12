@@ -177,7 +177,7 @@ Damage Dealer is ready
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 203_
 
-## Интерфейс InitializingBean
+## Интерфейс InitializingBean с методом afterPropertiesSet()
 В интерфейсе `InitializingBean` определен единственный метод `afterPropertiesSet()`, который служит той же цели, что и метод инициализации, определяемый в `init-method`<br/>
 Сигнатура:
 ```java
@@ -231,5 +231,43 @@ Damage Dealer is ready
 Damage Dealer is ready
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 205_
+
+## @PostConstruct по спецификации JSR-250
+Достичь той же цели можно и с помощью аннотации `@PostConstruct`, определенной в спецификации JSR-250 (поддерживается с версии Spring 2.5)<br/>
+**Важно:** поскольку, применяется аннотация, нужно добавить дескриптор `<context:annotation-config/>`, иначе помеченные методы вызваны не будут<br/>
+[Пример]() с [ресурсами]() является копией примера с `default-init-method`, только в нем убран атрибут ``default-init-method``, а метод инициализации аннотирован с помощью `@PostConstruct`
+```java
+public class Group {
+    ...
+    @PostConstruct
+    public void initialize() {
+...
+```
+```java
+public class Player {
+    ...
+    @PostConstruct
+    public void initialize() throws InterruptedException {
+...
+```
+Вывод
+```
+Tank changing skills, sets and portions
+Tank is ready
+Heal changing skills, sets and portions
+Heal is ready
+Damage Dealer changing skills, sets and portions
+Damage Dealer is ready
+Damage Dealer changing skills, sets and portions
+Damage Dealer is ready
+-------
+Ready Check:
+------
+Tank is ready
+Heal is ready
+Damage Dealer is ready
+Damage Dealer is ready
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 207_
 
 [Назад к Spring](Spring)
