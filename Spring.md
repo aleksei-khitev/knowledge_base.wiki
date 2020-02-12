@@ -4,6 +4,7 @@
 * [Конфигурирование Spring](SpringConfiguring)
 * [Определение bean'ов](SpringBeans)
 * [Внедрение зависимостей](SpringDI)
+* [Управление жизненным циклом компонентов Spring Beans](SpringBeansComponentLifeCycle)
 
 ## Легковесность Spring
 **Легковесность** Spring обозначает не количество классов и библиотек, а общий подход - минимальное воздействие.<br/>
