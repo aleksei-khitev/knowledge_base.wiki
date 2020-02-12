@@ -18,6 +18,12 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## Жизненный цикл компонентов Spring Beans
 ![spring-bean-lifecycle.png](https://github.com/aleksei-khitev/knowledge_base/blob/master/spring-bean-lifecycle.png)
+* сначала вызывается конструктор для создания компонента
+* затем вызываются методы установки для внедрения зависимостей
+* как только появляется компонент Spring Bean с внедренными зависимостями, делается запрос компонентов `BeanPostProcessor` из инфраструктуры предварительной инициализации, чтобы выяснить, требуется ли им вызвать что нибудь из данного компонента. Это специальные компоненты инфраструктуры Spring, выполняющие модификацию компонентов Spring Bean после их создания. Аннотация `@PostConstruct` регистрируется средствами `CommonAnnotationBeanPostProcessor`, и поэтому из данного компонента вызвается метод, снабженный этой аннотацией. Этот метод выполняется сразу же после построения компонента Spring Bean, но прежде вводе данного класса в действие и до фактической инициализации (до вызова `afterPropertiesSet()` и `init-method`)
+* метод `afterPropertiesSet()`, определяемый в интерфейсе `InitilizingBean`, выполняется сразу после внедрения зависимостей. Этот метод вызвается из интерфейса `BeanFactory` после установки всех предоставляемых свойств компонента Spring Bean и удовлетворения требований интерфейсоув `BeanFactoryAware` и `ApplicationContextAware`
+* Атрибут `init-method` вызывается в последнюю очередь, поскольку в нем фактически указан конкретный метод инициализации Spring bean
+
 Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/order_of_init_methods)
 ```java
 public class Captain implements InitializingBean {
