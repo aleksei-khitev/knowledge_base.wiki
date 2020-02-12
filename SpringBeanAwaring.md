@@ -35,8 +35,30 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## ApplicationContextAware
 Через интерфейс `ApplicationContextAware` компоненты Spring Bean могут получить ссылку на экземпляр контекста `ApplicationContext`, в котором они сконфигурированны.<br/>
-[Пример]()
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/life_cycle/application_context_aware)
+```java
+public class RobotCleanerLauncher implements ApplicationContextAware {
+    private Rule rule;
 
+    @Override
+    public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
+        if (LocalDate.now().getDayOfWeek().getValue() > 5) {
+            rule = applicationContext.getBean("weekEndRule", Rule.class);
+        } else {
+            rule = applicationContext.getBean("workingDayRule", Rule.class);
+        }
+    }
+    ...
+```
+```java
+ApplicationContext context = new AnnotationConfigApplicationContext(Launcher.class);
+RobotCleanerLauncher cleanerLauncher = context.getBean(RobotCleanerLauncher.class);
+System.out.println(cleanerLauncher.whatSchedulerToday());
+```
+Вывод
+```
+workingDayRule
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 226_
 
 [Назад к Управление жизненным циклом компонентов Spring Beans](SpringBeansComponentLifeCycle)
