@@ -3,11 +3,87 @@
 Когда применяется реализация интерфейса `ApplicationContext`, заключающая в оболочку интерфейс `DefaultListableBeanFactory` (например, `getDefaultListableBeanFactory()` из класса `GenericXmlApplicationContext`), то, вызвав метод `ConfigurableBeanFactory.destroySingletons()`, можно сообщить интерфейсу `BeanFactory`, что требуется уничтожить все одиночные экземпляры .<br/>
 Обычно это делается при завершении приложения, чтобы очистить любые ресурсы, которые Spring Beans могут удерживать открытыми.<br/>
 Разрешить компонентам Spring Bean получать уведомления о вызове `destroySingletons()` можно тремя способами, которые похожи на механизмы получения обратного вызова при инициализации.<br/>
+В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/destroy_mehod) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/destroy_mehod)
+```java
+ApplicationContext context = new GenericXmlApplicationContext("spring/destroy_mehod/beans.xml");
+context.getBean(Retro.class);
+```
+или
+```java
+GenericXmlApplicationContext context = new GenericXmlApplicationContext("spring/destroy_mehod/beans.xml");
+context.getBean(Retro.class);
+```
+`destroy-method` не вызывается. Но если так:
+```java
+GenericXmlApplicationContext context = new GenericXmlApplicationContext("spring/destroy_mehod/beans.xml");
+context.getBean(Retro.class);
+context.getDefaultListableBeanFactory().destroySingletons();
+```
+или
+```java
+AbstractApplicationContext context = new GenericXmlApplicationContext("spring/destroy_mehod/beans.xml");
+context.getBean(Retro.class);
+context.close();
+```
+`destroy-method` вызовется.
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 213-214_
+
+## AbstractApplicationContext.close() вызывает getBeanFactory().destroySingletons()
+В `AbstractApplicationContext`
+```java
+public abstract class AbstractApplicationContext extends DefaultResourceLoader
+		implements ConfigurableApplicationContext {
+	...
+	@Override
+	public void close() {
+		synchronized (this.startupShutdownMonitor) {
+			doClose();
+			...
+		}
+	}
+...
+	protected void doClose() {
+			...
+			destroyBeans();
+			...
+	}
+...
+	protected void destroyBeans() {
+		getBeanFactory().destroySingletons();
+	}
+	...
+```
 
 ## destroy-method
 Чтобы назначить метод, вызваемый в момент уничтожения компонента, достаточно в атрибуте `destroy-method` в дескрипторе `<bean.../>` указать его название<br/>
-В [примере]() с [ресурсами]()
+В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/destroy_mehod) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/destroy_mehod)
+```java
+public class Retro {
+    public void afterMeeting() {
+        System.out.println("Preparing new board");
+        System.out.println("Copying new action points to Retro Chronicle page");
+        System.out.println("Copying new action points to the new board as previous action points");
+        System.out.println("Writing follow-up email with tickets, new action points and link to the new board");
+    }
+}
+```
+```xml
+...
+<bean id="retro" destroy-method="afterMeeting"
+      class="ru.akhitev.kb.spring.destroy_mehod.Retro" />
+...
+```
+```java
+GenericXmlApplicationContext context = new GenericXmlApplicationContext("spring/destroy_mehod/beans.xml");
+context.getBean(Retro.class);
+context.getDefaultListableBeanFactory().destroySingletons();
+```
+Вывод
+```
+Copying new action points to Retro Chronicle page
+Copying new action points to the new board as previous action points
+Writing follow-up email with tickets, new action points and link to the new board
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 214_
 
 [Назад к Управление жизненным циклом компонентов Spring Beans](SpringBeansComponentLifeCycle)
