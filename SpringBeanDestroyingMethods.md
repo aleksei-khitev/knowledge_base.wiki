@@ -82,11 +82,16 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader
 	...
 }
 ```
+В коде выглядит так
+```java
+AbstractApplicationContext context = new AnnotationConfigApplicationContext(Launcher.class);
+context.registerShutdownHook();
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 222_
 
 ## destroy-method
 Чтобы назначить метод, вызваемый в момент уничтожения компонента, достаточно в атрибуте `destroy-method` в дескрипторе `<bean.../>` указать его название<br/>
-В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/life_cycle/destroy_mehod) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/life_cycle/destroy_mehod)
+В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/life_cycle/destroy_method) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/life_cycle/destroy_method)
 ```java
 public class Retro {
     public void afterMeeting() {
