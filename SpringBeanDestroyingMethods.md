@@ -3,7 +3,7 @@
 Когда применяется реализация интерфейса `ApplicationContext`, заключающая в оболочку интерфейс `DefaultListableBeanFactory` (например, `getDefaultListableBeanFactory()` из класса `GenericXmlApplicationContext`), то, вызвав метод `ConfigurableBeanFactory.destroySingletons()`, можно сообщить интерфейсу `BeanFactory`, что требуется уничтожить все одиночные экземпляры .<br/>
 Обычно это делается при завершении приложения, чтобы очистить любые ресурсы, которые Spring Beans могут удерживать открытыми.<br/>
 Разрешить компонентам Spring Bean получать уведомления о вызове `destroySingletons()` можно тремя способами, которые похожи на механизмы получения обратного вызова при инициализации.<br/>
-В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/destroy_mehod) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/destroy_mehod)
+В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/life_cycle/destroy_mehod) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/life_cycle/destroy_mehod)
 ```java
 ApplicationContext context = new GenericXmlApplicationContext("spring/destroy_mehod/beans.xml");
 context.getBean(Retro.class);
@@ -86,7 +86,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## destroy-method
 Чтобы назначить метод, вызваемый в момент уничтожения компонента, достаточно в атрибуте `destroy-method` в дескрипторе `<bean.../>` указать его название<br/>
-В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/destroy_mehod) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/destroy_mehod)
+В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/life_cycle/destroy_mehod) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/life_cycle/destroy_mehod)
 ```java
 public class Retro {
     public void afterMeeting() {
@@ -118,7 +118,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## destroyMethod в @Bean
 Еще один способ объявить метод уничтожения состоит в указании атрибута `destroyMethod` в аннотации `@Bean`<br/>
-Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/order_of_init_methods)
+Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/life_cycle/order_of_init_methods)
 ```java
 @Lazy
 @Bean(initMethod = "init", destroyMethod = "deconstruct")
@@ -132,7 +132,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 Как и для обратных вызовов инициализации, в Spring предоставляется интерфейс `DisposableBean`, который может быть реализован в компонентах Spring Bean как механизм получения обратных вызовов при уничтожении<br/>
 В `DisposableBean` определен единственный метод `destroy()`<br/>
 Применение этого механизма такое же как и `InitializingBean`<br/>
-В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/disposable_bean) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/disposable_bean)
+В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/life_cycle/disposable_bean) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/life_cycle/disposable_bean)
 ```java
 public class Retro implements DisposableBean {
 
@@ -161,7 +161,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 ## @PreDestroy
 Третий способ уничтожения компонентов Spring Bean предусматривает применение аннотации `@PreDestroy`, которая определена в спецификации JSR-250 и полностью противополжна по своему действию `@PostConstruct`.<br/>
 Нельзя забывать про `<context:annotation-config/>`<br/>
-В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/pre_destroy) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/pre_destroy)
+В [примере](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/life_cycle/pre_destroy) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/life_cycle/pre_destroy)
 ```java
 public class Retro {
 
