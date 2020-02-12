@@ -19,7 +19,7 @@ GenericXmlApplicationContext context = new GenericXmlApplicationContext("spring/
 context.getBean(Retro.class);
 context.getDefaultListableBeanFactory().destroySingletons();
 ```
-или
+В `GenericXmlApplicationContext` виден метод `destroy` (это метод `AbstractApplicationContext.destroy()`, который виден в `GenericXmlApplicationContext`, так как он отнаследован от `GenericApplicationContext`, а он от `AbstractApplicationContext`), но `AbstractApplicationContext.destroy()` помечен, как `@Deprecated` и советуется использовать метод `close()`
 ```java
 AbstractApplicationContext context = new GenericXmlApplicationContext("spring/destroy_mehod/beans.xml");
 context.getBean(Retro.class);
