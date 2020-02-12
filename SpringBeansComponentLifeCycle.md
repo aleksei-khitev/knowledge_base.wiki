@@ -178,7 +178,58 @@ Damage Dealer is ready
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 203_
 
 ## Интерфейс InitializingBean
-В интерфейсе `InitializingBean` определен единственный метод `afterPropertiesSet()`, который служит той же цели, что и метод инициализации, определяемый в `init-method`
+В интерфейсе `InitializingBean` определен единственный метод `afterPropertiesSet()`, который служит той же цели, что и метод инициализации, определяемый в `init-method`<br/>
+Сигнатура:
+```java
+public interface InitializingBean {
+	void afterPropertiesSet() throws Exception;
+}
+```
+В [примере]() с [ресурсами]() (копия примера с `default-init-method`) методы `init()` были заменены на `afterPropertiesSet()`, а компоненты стали реализовывать `InitializingBean`
+```java
+public class Player implements InitializingBean {
+    ...
+    @Override
+    public void afterPropertiesSet() throws Exception {
+        ...
+    }
+```
+```java
+public class Group implements InitializingBean {
+    ...
+    @Override
+    public void afterPropertiesSet() throws Exception {
+        ...
+    }
+```
+Из xml убран `default-init-method`
+```xml
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:c="http://www.springframework.org/schema/c"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd"
+        default-lazy-init="true">
+...
+```
+Вывод
+```
+Tank changing skills, sets and portions
+Tank is ready
+Heal changing skills, sets and portions
+Heal is ready
+Damage Dealer changing skills, sets and portions
+Damage Dealer is ready
+Damage Dealer changing skills, sets and portions
+Damage Dealer is ready
+-------
+Ready Check:
+------
+Tank is ready
+Heal is ready
+Damage Dealer is ready
+Damage Dealer is ready
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 205_
 
 [Назад к Spring](Spring)
