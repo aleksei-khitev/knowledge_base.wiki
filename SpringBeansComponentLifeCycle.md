@@ -61,6 +61,17 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
       class="ru.akhitev.kb.spring.autowire_regimes.unit.InspectionUnit"
       lazy-init="true" />
 ```
+Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/order_of_init_methods)
+```java
+@Configuration
+@ComponentScan
+public class Launcher {
+
+    @Lazy
+    @Bean(initMethod = "init")
+    public Captain captain() { return new Captain(); }
+...
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 181_
 
 ## Отложенная инициализация по умолчанию
