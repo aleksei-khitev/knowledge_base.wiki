@@ -259,19 +259,20 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 ## @PostConstruct по спецификации JSR-250
 Достичь той же цели можно и с помощью аннотации `@PostConstruct`, определенной в спецификации JSR-250 (поддерживается с версии Spring 2.5)<br/>
 **Важно:** поскольку, применяется аннотация, нужно добавить дескриптор `<context:annotation-config/>`, иначе помеченные методы вызваны не будут<br/>
+Метод, помеченной этой аннотацией можно сделать приватным!<br/>
 [Пример]() с [ресурсами]() является копией примера с `default-init-method`, только в нем убран атрибут ``default-init-method``, а метод инициализации аннотирован с помощью `@PostConstruct`
 ```java
 public class Group {
     ...
     @PostConstruct
-    public void initialize() {
+    private void initialize() {
 ...
 ```
 ```java
 public class Player {
     ...
     @PostConstruct
-    public void initialize() throws InterruptedException {
+    private void initialize() throws InterruptedException {
 ...
 ```
 Вывод
@@ -314,6 +315,6 @@ public class Captain implements InitializingBean {
     }
 ...
 ```
-_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 207_
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 211_
 
 [Назад к Spring](Spring)
