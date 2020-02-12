@@ -18,6 +18,30 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## Жизненный цикл компонентов Spring Beans
 ![spring-bean-lifecycle.png](https://github.com/aleksei-khitev/knowledge_base/blob/master/spring-bean-lifecycle.png)
+Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/order_of_init_methods)
+```java
+public class Captain implements InitializingBean {
+    public void init() {
+        System.out.println("3. Use buff skills");
+    }
+
+    @Override
+    public void afterPropertiesSet() throws Exception {
+        System.out.println("2. Eat food with regeneration and stats buffs");
+    }
+
+    @PostConstruct
+    public void initializing() {
+        System.out.println("1. Check skills, set and weapon");
+    }
+}
+```
+Вывод
+```
+1. Check skills, set and weapon
+2. Eat food with regeneration and stats buffs
+3. Use buff skills
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 198-199_
 
 ## Одни из возможных причин использования метода инициализации
@@ -267,6 +291,28 @@ Tank is ready
 Heal is ready
 Damage Dealer is ready
 Damage Dealer is ready
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 207_
+
+## Определение initMethod в @Bean
+Еще одним способом объявить метод инициализации состоит в том, чтобы указать в аннотации `@Bean` атрибут `initMethod` вместе с именем метода<br/>
+Из [примера](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/order_of_init_methods)
+```java
+@Configuration
+@ComponentScan
+public class Launcher {
+
+    @Bean(initMethod = "init")
+    public Captain captain() {
+        return new Captain();
+    }
+```
+```java
+public class Captain implements InitializingBean {
+    public void init() {
+        System.out.println("3. Use buff skills");
+    }
+...
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 207_
 
