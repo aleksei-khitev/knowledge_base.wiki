@@ -21,6 +21,7 @@
 * [Optional](Optional)
 * [java.time](JavaTime)
 * [Безопасность в Java](Security)
+* [Интернационализация](https://www.oracle.com/technetwork/java/javase/tech/intl-139810.html)
 
 ***
 
