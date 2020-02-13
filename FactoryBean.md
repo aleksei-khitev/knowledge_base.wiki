@@ -62,7 +62,7 @@ System.out.println(context.getBean("&kuatShipYard"));
 ```
 Вывод
 ```
-System.out.println(context.getBean("&kuatShipYard"));
+ru.akhitev.kb.spring.life_cycle.factory_bean.KuatShipYard@32910148
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 235_
 
