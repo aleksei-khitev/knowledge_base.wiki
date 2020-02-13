@@ -36,7 +36,34 @@ public class Reinforcement {
 <bean id="reinforcement" c:isd-ref="kuatShipYard"
       class="ru.akhitev.kb.spring.life_cycle.factory_bean.Reinforcement" />
 ```
+```java
+ApplicationContext context = new GenericXmlApplicationContext("spring/life_cycle/factory_bean/beans.xml");
+System.out.println(context.getBean(Reinforcement.class).getIsd());
+```
+Вывод
+```
+ru.akhitev.kb.spring.life_cycle.factory_bean.ship.ISD@672872e1
+```
 В конструктор `reinforcement` вставляется `kuatShipYard`, но в итоге вызывается его метод `getObject()`, который и вощзвращает `ISD`<br/>
+Также, если получить бин из контекста, то все равно будет вызван `getObject()`
+```java
+System.out.println(context.getBean("kuatShipYard"));
+```
+Вывод
+```
+ru.akhitev.kb.spring.life_cycle.factory_bean.ship.ISD@672872e1
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 229_
+
+## Получение самого FactoryBean, без getObject()
+Чтобы получить саму фабрику, нужно перед именем компонента во время получения добавить `&`
+```java
+System.out.println(context.getBean("&kuatShipYard"));
+```
+Вывод
+```
+System.out.println(context.getBean("&kuatShipYard"));
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 237_
 
 [Назад к Управление жизненным циклом компонентов Spring Beans](SpringBeansComponentLifeCycle)
