@@ -64,6 +64,53 @@ System.out.println(context.getBean("&kuatShipYard"));
 ```
 System.out.println(context.getBean("&kuatShipYard"));
 ```
-_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 237_
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 235_
+
+## Атрибуты factory-bean и factory-method
+Иногда требуется получить экземпляры компонентов **Java** Bean, предоставляемых сторонним приложением, не поддерживающим Spring.<br/>
+К примеру, не понятно, как получить сам экземпляр, но известен класс, который может вернуть нужный объект<br/>
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/life_cycle/factory_bean_and_method_xml) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/life_cycle/factory_bean_and_method_xml)
+```java
+public interface OperationAgent {
+    String theOnlyReply();
+}
+```
+```java
+public class SectionOne {
+    public OperationAgent provideAgent() {
+        if (LocalDate.now().getDayOfWeek().getValue() % 2 == 0) {
+            return new Michael();
+        } else {
+            return new Nikita();
+        }
+    }
+
+    private class Michael implements OperationAgent {...}
+    private class Nikita implements OperationAgent {...}
+}
+```
+```java
+public class Operation {
+    private OperationAgent agent;
+    // Constructor and getter
+}
+```
+```xml
+<bean id="sectionOne"
+      class="ru.akhitev.kb.spring.life_cycle.factory_bean_and_method_xml.SectionOne" />
+
+<bean id="operationAgent"
+      factory-bean="sectionOne"
+      factory-method="provideAgent" />
+
+<bean id="operation"
+      c:agent-ref="operationAgent"
+      class="ru.akhitev.kb.spring.life_cycle.factory_bean_and_method_xml.Operation" />
+```
+* Сначала, объект-фабрика определен, как компонент Java Bean.
+* Потомсоздан отдельный компонент `operationAgent`, в котором определены `factory-bean` и `factory-method`
+* И уже этот отдельный компонент подается на вход конструктору `operation`, где нужен создаваемый фабрикой объект
+
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 236_
 
 [Назад к Управление жизненным циклом компонентов Spring Beans](SpringBeansComponentLifeCycle)
