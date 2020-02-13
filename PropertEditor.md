@@ -56,4 +56,63 @@ public interface PropertyEditor {
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 246_
 
+## Свой редактор свойств
+
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/propert_editor) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/propert_editor)
+```java
+public class CraftSummary {
+    private String name;
+    private int level;
+    private int masteryLevel;
+    private boolean isGuild;
+
+    // Constuctor and toString()
+}
+```
+```java
+public class CraftSummaryPropertyEditor extends PropertyEditorSupport {
+
+    @Override
+    public void setAsText(String text) throws IllegalArgumentException {
+        boolean isGuild = text.length() > 6;
+        String name = findByShortCut(text.substring(0, 1)).name;
+        int level = Integer.parseInt(text.substring(3, 4));
+        int mastery = Integer.parseInt(text.substring(5, 6));
+        setValue(new CraftSummary(name, level, mastery, isGuild));
+    }
+
+
+    // Business logic
+}
+```
+```xml
+<bean name="customEditorConfigurer"
+      class="org.springframework.beans.factory.config.CustomEditorConfigurer">
+    <property name="customEditors">
+        <map>
+            <entry key="ru.akhitev.kb.spring.propert_editor.CraftSummary"
+                   value="ru.akhitev.kb.spring.propert_editor.CraftSummaryPropertyEditor"/>
+        </map>
+    </property>
+</bean>
+
+<bean id="character" class="ru.akhitev.kb.spring.propert_editor.Character" c:_0="Эндемеон">
+    <constructor-arg>
+        <list>
+            <value>р_т6к6</value>
+            <value>о_т6к6г</value>
+            <value>и_т6к6</value>
+        </list>
+    </constructor-arg>
+</bean>
+```
+Следует отметить 2 обстоятельства.<br/>
+Специальные радкаторы свойств внедряются в класс `CustomEditorConfigurer` с помощью свойства `customEditors`.<br/>
+Каждая запись в `CustomEditorConfigurer.customEditors` - элемент `Map` с классом, к которому хотим преобразовать в роли ключа, и редактором свойств в качестве значения.<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 246-248_
+
+## Альтернативы
+_Type Conversion API_ и _Field Formatting Service_ начиная со Spring 3<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 249_
+
 [Назад к Spring](Spring)
