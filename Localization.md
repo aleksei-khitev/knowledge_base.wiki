@@ -10,4 +10,17 @@ public interface ApplicationContext extends EnvironmentCapable, ListableBeanFact
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 250_
 
+## Реализации MessageSource
+В Spring предоставляются следующие реализации интерфейса `MessageSource`:
+* `ApplicationContext`
+* `ResourceBundleMessageSource`
+* `ReloadableResourceBundleMessageSource`
+* `StatisMessageSource`
+
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 251_
+
+## Использование MessageSource
+Чтоы выгодно воспользоватья поддержкой интерфейса `MessageSource`, предоставляемой в контексте `ApplicatioContext`, в конфигурации должен быть определен компонент Spring Bean `MessageSource` с именем `messageSource`<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 251_
+
 [Назад к Spring](Spring)
