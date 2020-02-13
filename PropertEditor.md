@@ -106,6 +106,10 @@ public class CraftSummaryPropertyEditor extends PropertyEditorSupport {
     </constructor-arg>
 </bean>
 ```
+Вывод
+```
+Эндемеон', craft=[{Рудакоп', уровень: 6, крит: 6}, {Оружейник', уровень: 6, крит: 6, гильдия}, {Историк', уровень: 6, крит: 6}]
+```
 Следует отметить 2 обстоятельства.<br/>
 Специальные радкаторы свойств внедряются в класс `CustomEditorConfigurer` с помощью свойства `customEditors`.<br/>
 Каждая запись в `CustomEditorConfigurer.customEditors` - элемент `Map` с классом, к которому хотим преобразовать в роли ключа, и редактором свойств в качестве значения.<br/>
