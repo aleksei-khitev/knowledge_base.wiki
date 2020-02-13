@@ -13,14 +13,15 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 ## Реализации MessageSource
 В Spring предоставляются следующие реализации интерфейса `MessageSource`:
 * `ApplicationContext`
-* `ResourceBundleMessageSource`
-* `ReloadableResourceBundleMessageSource`
-* `StatisMessageSource`
+* `ResourceBundleMessageSource`. Реализация загружает сообщения с помощью `ResourceBundle` на Java
+* `ReloadableResourceBundleMessageSource`. Реализация такая же, хотя и поддерживает запланированную перезагрузку базовых исходных файлов
+* `StatisMessageSource`. Реализация не должна применяться в рабочем приложении, посколько не подлежит внешнему конфигурированию.
 
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 251_
 
 ## Использование MessageSource
 Чтоы выгодно воспользоватья поддержкой интерфейса `MessageSource`, предоставляемой в контексте `ApplicatioContext`, в конфигурации должен быть определен компонент Spring Bean `MessageSource` с именем `messageSource`<br/>
+[Примеру]() с [ресурсами]()
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 251_
 
 [Назад к Spring](Spring)
