@@ -21,7 +21,28 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## Почему лучше использовать ApplicationContext в качестве интерфейса MessageSource в MCV приложениях?
 Базовым для MVC является интерфейс `Controller` и все базовые классы, которыми можно пользоваться при построенииконтроллеров являются производными от `ApplicationObjectSupport`, который служит удобным суперклассом для любых объектов в приложении, которые должны быть осведомлены об `ApplicationContext`. Не следует, однако, забывать, что в веб-приложении `ApplicationCOntext` загружается автоматически.<br/>
-`ApplicationObjectSupport`обращается к контексту `ApplicationContext`, заключается его в оболочку `MessageSourceAccessor` и делает доступным для контроллера через защищенный метод `getMessageSourceAccessor()`<br/>
+`ApplicationObjectSupport`обращается к контексту `ApplicationContext`, заключается его в оболочку `MessageSourceAccessor` и делает доступным для контроллера через защищенный метод `getMessageSourceAccessor()`
+```java
+public abstract class ApplicationObjectSupport implements ApplicationContextAware {
+	...
+
+	@Override
+	public final void setApplicationContext(@Nullable ApplicationContext context) throws BeansException {
+		if (context == null && !isContextRequired()) {...}
+		else if (this.applicationContext == null) {
+			// Initialize with passed-in context.
+			if (!requiredContextClass().isInstance(context)) {
+				throw new ApplicationContextException(
+						"Invalid application context: needs to be of type [" + requiredContextClass().getName() + "]");
+			}
+			this.applicationContext = context;
+			this.messageSourceAccessor = new MessageSourceAccessor(context);
+			initApplicationContext(context);
+		}
+		else {...}
+	}
+...
+```
 Такая форма удобна, поскольку избавляет от необходимости делать свойство компонента типа `MessageSource` доступным для всех контроллеров.<br/>
 Но **главная** причина заключается в том, что Spring делает там, где возможно доступным `ApplicationContext` как интерфейс `MessageSource` на уровне **представления**.<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 254-255_
