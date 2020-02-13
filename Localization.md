@@ -32,7 +32,9 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
     <value>messages</value>
 </util:list>
 ```
-В `basenames` передаем список, значения которого соотвествтуют базовым именам файлов локализации. К примеру для `ships` есть файлы `ships_en.properties` и `ships_ru_RU.properties`
+Класс `ResourceBundle` на языке Java, применяемый в реализации `ResourceBundleMessageSource`, оперирует файлами `properties`, распознаваемых по базовым именам.<br/>
+Еслитребуется найти сообщение для конкретных региональных настроек, в реализации `ResourceBundle` осуществляет поиск файла, имя которого состоит из базового имени и имени региональных настроек<br/>
+К примеру для `ships` есть файлы `ships_en.properties` и `ships_ru_RU.properties`
 ```properties
 # В messages_en.properties
 arrived={0} has arrived
@@ -61,6 +63,11 @@ Devastator has departed to Tatooine
 Опустошитель Ð¿ÑÐ¸Ð±ÑÐ»
 Опустошитель Ð¾ÑÐ¿ÑÐ°Ð²Ð¸Ð»ÑÑ Ð½Ð° Татуин
 ```
-_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 251_
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 251-253_
+
+## Перегруженные версии метода getMessage() у MessageSource
+|---|---|
+| getMessage(String, Object[], Locale)|Стандартная версия.|
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 253_
 
 [Назад к Spring](Spring)
