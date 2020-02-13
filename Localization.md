@@ -22,6 +22,45 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 ## Использование MessageSource
 Чтоы выгодно воспользоватья поддержкой интерфейса `MessageSource`, предоставляемой в контексте `ApplicatioContext`, в конфигурации должен быть определен компонент Spring Bean `MessageSource` с именем `messageSource`<br/>
 [Примеру]() с [ресурсами]()
+```xml
+<bean id="messageSource"
+      class="org.springframework.context.support.ResourceBundleMessageSource"
+      p:basenames-ref="basenames" />
+
+<util:list id="basenames">
+    <value>ships</value>
+    <value>messages</value>
+</util:list>
+```
+В `basenames` передаем список, значения которого соотвествтуют базовым именам файлов локализации. К примеру для `ships` есть файлы `ships_en.properties` и `ships_ru_RU.properties`
+```properties
+# В messages_en.properties
+arrived={0} has arrived
+departure={0} has departed to {1}
+
+# В ships_en.properties
+isd=Imperial Star Destroyer
+vsd=Victory Star Destroyer
+```
+```java
+System.out.println(context.getMessage("isd", null, english));
+System.out.println(context.getMessage("isd", null, russian));
+
+System.out.println(context.getMessage("arrived", new Object[]{"Devastator"}, english));
+System.out.println(context.getMessage("departure", new Object[]{"Devastator", "Tatooine"}, english));
+
+System.out.println(context.getMessage("arrived", new Object[]{"Опустошитель"}, russian));
+System.out.println(context.getMessage("departure", new Object[]{"Опустошитель", "Татуин"}, russian));
+```
+Вывод
+```
+Imperial Star Destroyer
+ÐÐ²ÐµÐ·Ð´Ð½ÑÐ¹ ÑÐ°Ð·ÑÑÑÐ¸ÑÐµÐ»Ñ ÐÐ¼Ð¿ÐµÑÐ¸Ð°Ð»
+Devastator has arrived
+Devastator has departed to Tatooine
+Опустошитель Ð¿ÑÐ¸Ð±ÑÐ»
+Опустошитель Ð¾ÑÐ¿ÑÐ°Ð²Ð¸Ð»ÑÑ Ð½Ð° Татуин
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 251_
 
 [Назад к Spring](Spring)
