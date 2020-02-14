@@ -6,7 +6,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 ## Определение профилей в xml и конфигурации Java
 В дескрипторе `<beans...>...</beans>` определяется атрибут `profile="..."`<br/>
 Так Spring извещается о том, что экзмепляры компонентов Spring Beans следует получать только в том случае, если активен указанный профиль<br/>
-[Пример]() с [ресурсами]()
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/profiles) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/profiles)
 ```java
 public class BrothersMmoPair {
     //Fields and constructor
