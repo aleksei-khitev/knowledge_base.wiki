@@ -137,6 +137,10 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
         context.close();
     }
 ```
+Загружать можно и несколько файлов, используя регулярные выражения. К примеру
+```java
+ApplicationContext context = new GenericXmlApplicationContext("spring/profiles/*.xml");
+```
 Для работы с конфигурацией на языке Java можно использовать `AnnotationConfigApplicationContext`
 ```java
 @Configuration
