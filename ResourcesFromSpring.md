@@ -39,6 +39,38 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 ## ResourceLoader, DefaultResourceLoader и ApplicationContext
 Для обнаружения и получения экземлпяров типа `Resource` в Spring применяется другой интерфейс `org.springframework.core.io.ResourceLoader` и его стандратная реализация `DefaultResourceLoader`<br/>
 Однако, обычно не приходится работать непосредственно с `DefaultResourceLoader` а вместо этого используется другая реализация `ResourceLoader` - `ApplicationContext`<br/>
+[Пример]()
+```java
+ApplicationContext context = new AnnotationConfigApplicationContext(Launcher.class);
+
+File file = File.createTempFile("test", "txt");
+file.deleteOnExit();
+
+Resource fileResource = context.getResource("file://" + file.getPath());
+displayInfo(fileResource);
+
+Resource urlResource = context.getResource("http://www.google.com");
+displayInfo(urlResource);
+```
+```java
+    private static void displayInfo(Resource resource) throws IOException {
+        System.out.println(resource.getClass());
+        System.out.println(resource.getURL().getContent());
+        System.out.println(resource.getURI());
+        System.out.println("---");
+    }
+```
+Вывод
+```
+class org.springframework.core.io.UrlResource
+java.io.BufferedInputStream@4681c175
+file:/tmp/test17963172588312202541txt
+---
+class org.springframework.core.io.UrlResource
+sun.net.www.protocol.http.HttpURLConnection$HttpInputStream@4722ef0c
+http://www.google.com
+---
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 259_
 
 [Назад к Spring](Spring)
