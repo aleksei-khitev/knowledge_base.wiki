@@ -39,7 +39,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 ## ResourceLoader, DefaultResourceLoader и ApplicationContext
 Для обнаружения и получения экземлпяров типа `Resource` в Spring применяется другой интерфейс `org.springframework.core.io.ResourceLoader` и его стандратная реализация `DefaultResourceLoader`<br/>
 Однако, обычно не приходится работать непосредственно с `DefaultResourceLoader` а вместо этого используется другая реализация `ResourceLoader` - `ApplicationContext`<br/>
-[Пример]()
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/resource_loader)
 ```java
 ApplicationContext context = new AnnotationConfigApplicationContext(Launcher.class);
 
