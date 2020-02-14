@@ -10,6 +10,7 @@
 * [События в приложениях](ApplicationEvents)
 * [Доступ к ресурсам](ResourcesFromSpring)
 * [Профили](Profiles)
+* [Environment и PropertySource](EnvironmentPropertySource)
 
 ## Легковесность Spring
 **Легковесность** Spring обозначает не количество классов и библиотек, а общий подход - минимальное воздействие.<br/>
