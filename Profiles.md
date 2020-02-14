@@ -6,10 +6,45 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 ## Определение профилей
 В дескрипторе `<beans...>...</beans>` определяется атрибут `profile="..."`<br/>
 Так Spring извещается о том, что экзмепляры компонентов Spring Beans следует получать только в том случае, если активен указанный профиль<br/>
+[Пример]() с [ресурсами]()
+```java
+public class BrothersMmoPair {
+    //Fields and constructor
+
+    @Override
+    public String toString() {
+        return "Пара в \'" + game + "\': " + names;
+    }
+}
+```
+Один из xml файлов
+```xml
+<beans ...
+       profile="ВКО" > <!-- по русски -->
+
+
+    <util:list id="pair" list-class="java.util.ArrayList">
+        <value>Кон</value>
+        <value>Эндемеон</value>
+    </util:list>
+
+    <bean id="brotherPair" c:_0="Властелин колец онлайн" c:_1-ref="pair"
+          class="ru.akhitev.kb.spring.profiles.BrothersMmoPair" />
+</beans>
+```
+```java
+ApplicationContext context = new GenericXmlApplicationContext("spring/profiles/*.xml");
+System.out.println(context.getBean(BrothersMmoPair.class));
+```
+Вывод (при `-Dspring.profiles.active="archeAge"` в VM optons)
+```
+Пара в 'Arche Age': [Kon, Endemeon]
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 278_
 
 ## Активация профиля
-
+Активировать профиль можно, передав аргумент `-Dspring.profiles.active="archeAge"` в VM optons.<br/>
+Еще можно задать, используя `AbstractApplicationContext.getEnvironment().setActiveProfiles("...");`
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 279_
 
 [Назад к Spring](Spring)
