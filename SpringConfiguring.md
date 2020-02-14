@@ -144,6 +144,50 @@ public class MapConfig {
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 103_
 
+## Аналог <ref> в Java конфигурации
+Внедрение зависимости через метод установки достигается через вызов метода, определяющего другой компонент Spring Bean<br/>
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/java_config)
+```java
+public class Terminator implements BeanNameAware, Guest {
+    // field and setBeanName from BeanNameAware
+
+    public void reply() {
+        System.out.println(name + ": Fuck you asshole");
+    }
+}
+```
+```java
+public class Room {
+    // Field and setter
+
+    public void askIfEverythingOk() {
+        System.out.println("Are you Ok?");
+        guest.reply();
+    }
+}
+```
+```java
+@Configuration
+public class Launcher {
+    @Bean
+    public Terminator terminator() { return new Terminator(); }
+
+    @Bean
+    public Room hotelRoom() {
+        Room room = new Room();
+        room.setGuest(terminator());
+        return room;
+    }
+
+    public static void main(String[] args) {
+        ApplicationContext context = new AnnotationConfigApplicationContext(Launcher.class);
+        context.getBean(Room.class).askIfEverythingOk();
+    }
+}
+```
+Несмотря на то, что вызывается метод `terminator()`, компонент формируется полноценно и выполняется `setBeanName(String)` из `BeanNameAware`. Так что, вызов метода помеченного `@Bean` - это именно обращение к компоненту Spring Bean<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 264-265_
+
 ## Сочетание конфигураций на Java и в XML
 Конфигурирование в формате XML можно по разному сочетать с конфигурированием на языке Java.<br/>
 К примеру, в конфигурационном классе можно испортировать определения компонентов из одного или нескольких XML-файлов, используя аннотацию `@ImportResource`<br/>
