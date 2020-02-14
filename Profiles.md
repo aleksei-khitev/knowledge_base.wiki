@@ -44,7 +44,13 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## Активация профиля
 Активировать профиль можно, передав аргумент `-Dspring.profiles.active="archeAge"` в VM optons.<br/>
-Еще можно задать, используя `AbstractApplicationContext.getEnvironment().setActiveProfiles("...");`
+Еще можно задать, используя `AbstractApplicationContext.getEnvironment().setActiveProfiles("...");` (до загрузки файлов)
+```java
+GenericXmlApplicationContext context = new GenericXmlApplicationContext();
+context.getEnvironment().setActiveProfiles("lotro");
+context.load("spring/profiles/*.xml");
+context.refresh();
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 279_
 
 [Назад к Spring](Spring)
