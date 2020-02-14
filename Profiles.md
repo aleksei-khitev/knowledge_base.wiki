@@ -40,6 +40,20 @@ System.out.println(context.getBean(BrothersMmoPair.class));
 ```
 Пара в 'Arche Age': [Kon, Endemeon]
 ```
+Для определения профиля в конфигурации на Java используется аннотация `@Profile`
+```java
+@Configuration
+@Profile("archeAge")
+public class ArcheAge {
+    @Bean
+    public BrothersMmoPair brothersMmoPair() {
+        List<String> pair = new ArrayList<>();
+        pair.add("Kon");
+        pair.add("Endemeon");
+        return new BrothersMmoPair("Arche Age", pair);
+    }
+}
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 278_
 
 ## Активация профиля
