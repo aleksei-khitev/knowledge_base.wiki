@@ -11,6 +11,7 @@
 * [Доступ к ресурсам](ResourcesFromSpring)
 * [Профили](Profiles)
 * [Environment и PropertySource](EnvironmentPropertySource)
+* [JSR-330](jsr330)
 
 ## Легковесность Spring
 **Легковесность** Spring обозначает не количество классов и библиотек, а общий подход - минимальное воздействие.<br/>
