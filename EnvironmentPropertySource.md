@@ -77,6 +77,7 @@ public abstract class AbstractApplicationContext extends DefaultResourceLoader
 ```
 Так что, чтобы получить `PropertySource`, нужно использовать `AbstractApplicationContext`<br/>
 При этом, `AbstractApplicationContext` возвращает `MutablePropertySources`, который позволяет добавить значения
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/environment_and_property_source)
 ```java
 @Configuration
 public class Launcher {
