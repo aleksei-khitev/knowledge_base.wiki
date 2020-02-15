@@ -2,7 +2,7 @@
 ## Интерфейсы Environment и PropertySource
 В интерфейсе `Environment` (помимо профилей) инкапсулируются свойства, как главные элементы информации.<br/>
 Свойства служат для сохранения базовой конфигурации среды выполнения приложения (папки приложения, параметры подключения к БД и т.д.)<br/>
-Интерфейсы `Environment` и `PropertySource` в Spring содействуют разработчикам в доступе к разнообразной конфигурационной информации.<br/>
+Интерфейсы `Environment` и `PropertySource` в Spring содействуют разработчикам в доступе к разнообразной конфигурационной информации, включая свойства системы для выполнения JVM, переменные окружения, свойства, определяемые в приложении<br/>
 При такйо абстракции, все свойства системы, переменные окружения и свойства приложения обслуживаются интерфейсом `Environment`, который наполняется Spring при начальной загрузке `ApplicationContext`<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 283-284_
 
@@ -96,9 +96,9 @@ public class Launcher {
         System.out.println("environment.getProperty application.home = " + environment.getProperty("application.home"));
     }
 
-    private static void addSomeProperty(MutablePropertySources propertySources) {
+    private static void addSomePropertyLast(MutablePropertySources propertySources) {
         Map<String, Object> appMap = new HashMap<>();
-        appMap.put("application.home", "application_home");
+        appMap.put("user.home", "application_home");
         propertySources.addLast(new MapPropertySource("knowledgeBase_MAP", appMap));
     }
 }
@@ -109,8 +109,51 @@ System.getProperty user.home = /home/aleksei_khitev
 System.getenv PATH = /home/aleksei_khitev/.local/bin:/home/aleksei_khitev/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/var/lib/snapd/snap/bin
 environment.getProperty user.home = /home/aleksei_khitev
 environment.getProperty PATH = /home/aleksei_khitev/.local/bin:/home/aleksei_khitev/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/var/lib/snapd/snap/bin
-environment.getProperty application.home = application_home
+environment.getProperty user.home = user
 ```
+Стоит **обратить** внимание, что `environment.getProperty("user.home")` выполнилось и после закрытия контекста<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 284-285_
+
+## Порядокодинаковых параметров
+В примере, доавляется переменная `user.home` через метод `addLast(...)`, поэтому при получении через `environment.getProperty("user.home")`, получается значение, определенное в системе - `environment.getProperty user.home = /home/aleksei_khitev`.<br/>
+Но еслизаменить на `addFirst(...)`, то будет получено новое значение.
+```java
+@Configuration
+public class Launcher {
+    public static void main(String[] args) {
+       ...
+        //addSomePropertyLast(propertySources);
+        addSomePropertyFirst(propertySources);
+        ...
+        System.out.println("environment.getProperty PATH = " + environment.getProperty("PATH"));
+
+        context.close();
+
+        System.out.println("environment.getProperty user.home = " + environment.getProperty("user.home"));
+    }
+
+    private static void addSomePropertyLast(MutablePropertySources propertySources) {...}
+
+    private static void addSomePropertyFirst(MutablePropertySources propertySources) {
+        Map<String, Object> appMap = new HashMap<>();
+        appMap.put("user.home", "application_home");
+        propertySources.addFirst(new MapPropertySource("knowledgeBase_MAP", appMap));
+    }
+}
+```
+Вывод
+```
+System.getProperty user.home = /home/aleksei_khitev
+System.getenv PATH = /home/aleksei_khitev/.local/bin:/home/aleksei_khitev/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/var/lib/snapd/snap/bin
+environment.getProperty user.home = application_home
+environment.getProperty PATH = /home/aleksei_khitev/.local/bin:/home/aleksei_khitev/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/var/lib/snapd/snap/bin
+environment.getProperty user.home = application_home
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 285-286_
+
+## Получение значений через ${}
+В реальных приложениях необходимость непосредственного взаимодействия с `Environment` возникает редко.<br/>
+Чаще всего вместо него применяется заполнительно свойства в форме `${}`, а расзрешаемое значение внедряется в компонент Spring Bean<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 286_
 
 [Назад к Spring](Spring)
