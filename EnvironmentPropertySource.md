@@ -152,9 +152,53 @@ environment.getProperty user.home = application_home
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 285-286_
 
-## Получение значений через ${}
+## Получение значений через SpEL ${}
 В реальных приложениях необходимость непосредственного взаимодействия с `Environment` возникает редко.<br/>
 Чаще всего вместо него применяется заполнительно свойства в форме `${}`, а расзрешаемое значение внедряется в компонент Spring Bean<br/>
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/environment_properties_injection) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/environment_properties_injection)
+```java
+public class HomeInfrastructureInfo {
+    private final String transmissionAddress;
+    private final String plexAddress;
+
+    //constructor and toString()
+```
+```properties
+transmission.address=http://192.168.1.34:9091/transmission/web
+plex.address=http://192.168.1.34:32400/web
+```
+```xml
+<context:property-placeholder
+    location="spring/environment_properties_injection/infrastructure.properties" />
+
+<bean class="ru.akhitev.kb.spring.environment_properties_injection.HomeInfrastructureInfo"
+      c:transmissionAddress="${transmission.address}"
+      c:plexAddress="${plex.address}" />
+```
+Вывод
+```
+Данные домашней инфраструктуры {transmissionAddress='http://192.168.1.34:9091/transmission/web', plexAddress='http://192.168.1.34:32400/web'}
+```
+Для загрузки ссвойств в интерфейс `Environment`, заключенный в `ApplicationContext` применяется дескриптор `<context:property-placeholder .../>`, а для внедрения - заполнители SpEL.<br/>
+Несколько placeholder'ов можно задать через запятую<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 286_
+
+## Переопределение системных значений с помощью context:property-placeholder
+Если задать атрибут `local-override="true"` в дескрипторе `<context:property-placeholder .../>`, то новые значения будут видны несмотря на существующие системные значения.<br/>
+```xml
+    <bean class="ru.akhitev.kb.spring.environment_properties_injection.HomeInfrastructureInfo"
+          c:transmissionAddress="${transmission.address}"
+          c:plexAddress="${plex.address}" />
+
+    <bean class="ru.akhitev.kb.spring.environment_properties_injection.UserInfo"
+          c:homeDir="${user.home}" />
+```
+Вывод
+```
+Данные домашней инфраструктуры {transmissionAddress='http://192.168.1.34:9091/transmission/web', plexAddress='http://192.168.1.34:32400/web'}
+/home/new_value
+```
+При этом, почему то, не загруженные из properties-файлов свойства не видны в `context.getEnvironment().getProperty(...)`<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 286_
 
 [Назад к Spring](Spring)
