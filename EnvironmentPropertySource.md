@@ -199,6 +199,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 /home/new_value
 ```
 При этом, почему то, не загруженные из properties-файлов свойства не видны в `context.getEnvironment().getProperty(...)`<br/>
+Как написано в [Properties with Spring and Spring Boot](https://www.baeldung.com/properties-with-spring) A very important caveat here is that using <property-placeholder> will not expose the properties to the Spring Environment – this means that retrieving the value like this will not work – it will return null<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 286_
 
 [Назад к Spring](Spring)
