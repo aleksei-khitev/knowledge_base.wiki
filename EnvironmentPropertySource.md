@@ -193,10 +193,17 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
     <bean class="ru.akhitev.kb.spring.environment_properties_injection.UserInfo"
           c:homeDir="${user.home}" />
 ```
+```java
+ApplicationContext context = new GenericXmlApplicationContext("spring/environment_properties_injection/beans.xml");
+System.out.println(context.getBean(HomeInfrastructureInfo.class));
+System.out.println(context.getBean(UserInfo.class).getHomeDir());
+System.out.println(context.getEnvironment().getProperty("transmission.address"));
+```
 Вывод
 ```
 Данные домашней инфраструктуры {transmissionAddress='http://192.168.1.34:9091/transmission/web', plexAddress='http://192.168.1.34:32400/web'}
 /home/new_value
+null
 ```
 При этом, почему то, не загруженные из properties-файлов свойства не видны в `context.getEnvironment().getProperty(...)`<br/>
 Как написано в [Properties with Spring and Spring Boot](https://www.baeldung.com/properties-with-spring) A very important caveat here is that using <property-placeholder> will not expose the properties to the Spring Environment – this means that retrieving the value like this will not work – it will return null<br/>
