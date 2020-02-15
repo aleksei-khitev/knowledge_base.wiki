@@ -202,4 +202,54 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 Как написано в [Properties with Spring and Spring Boot](https://www.baeldung.com/properties-with-spring) A very important caveat here is that using <property-placeholder> will not expose the properties to the Spring Environment – this means that retrieving the value like this will not work – it will return null<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 286_
 
+## В Java-конфигурации
+Для указания properties-файлов можно использовать аннотации `@PropertySources`, `@PropertySource`, а для внедрения значений, можно использовать `@Value("${...}")` (причем, в конструкторе тоже).<br/>
+Но в `@PropertySource` не нашлось атрибута `local-override`<br/>
+Но пр такой загрузке properties-файлов, удалось получить значение через `context.getEnvironment().getProperty("transmission.address")`
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/environment_properties_injection_annotation)
+```java
+@Component
+public class HomeInfrastructureInfo {
+    private final String transmissionAddress;
+    private final String plexAddress;
+
+    public HomeInfrastructureInfo(@Value("${transmission.address}") String transmissionAddress,
+                                  @Value("${plex.address}") String plexAddress) {
+        this.transmissionAddress = transmissionAddress;
+        this.plexAddress = plexAddress;
+    }
+...
+```
+```java
+@Component
+public class UserInfo {
+    private final String homeDir;
+
+    public UserInfo(@Value("${user.home}") String homeDir) {
+        this.homeDir = homeDir;
+    }
+```
+```java
+@Configuration
+@ComponentScan(basePackageClasses = Launcher.class)
+@PropertySources({
+        @PropertySource("classpath:spring/environment_properties_injection/infrastructure.properties"),
+        @PropertySource("classpath:spring/environment_properties_injection/user.properties")
+})
+public class Launcher {
+    public static void main(String[] args) {
+        ApplicationContext context = new AnnotationConfigApplicationContext(Launcher.class);
+        System.out.println(context.getBean(HomeInfrastructureInfo.class));
+        System.out.println(context.getBean(UserInfo.class).getHomeDir());
+        System.out.println(context.getEnvironment().getProperty("transmission.address"));
+    }
+}
+```
+Вывод
+```
+Данные домашней инфраструктуры {transmissionAddress='http://192.168.1.34:9091/transmission/web', plexAddress='http://192.168.1.34:32400/web'}
+/home/aleksei_khitev
+http://192.168.1.34:9091/transmission/web
+```
+
 [Назад к Spring](Spring)
