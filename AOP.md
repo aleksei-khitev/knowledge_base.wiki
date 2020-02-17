@@ -34,6 +34,56 @@ _Недостаток:_ выполнение уступае статическо
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 311_
 
 ## АОП в Spring
+Реализация АОП в Spring можно представить как состоящую из двух логических частей.<br/>
+Первая часть содержит ядро АОП, обеспечивающее полностью развязанные, чисто программные функциональные возможности АОП, иначе называемые _Spring AOP API_<br/>
+Вторая часть реализации АОП содержит ряд служб каркаса, упрощающих применение АОП в приложении<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 311-312_
+
+## Альянс АОП и Spring
+[Альянс АОП](aopalliance.sourceforge.net) - это результат совместных усилий участников многих проектов АОП с открытым кодом по определению стандартного набора интерфейсов для реализации АОП.<br/>
+Где это возможно, Spring применяет интерфейсы, определенные Альянсом АОП<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 312_
+
+## MethodInterceptor, MethodInvocation и создание proxy с помощью ProxyFactory
+`MethodInterceptor` - это стандартный интерфейс от Альянса АОП, предназначенный для реализации совета, окружающего точки соединения вызовов методов.<br/>
+`MethodInvocation` - это вызов метода, снабжаемого советом. С помощью этого объекта можно контролировать момент выполнения метода и получать доступ к информации метода (к примеру о параметрах)<br/>
+С помощью `ProxyFactory` можно создать proxy на основе нужного объекта с применением аспекта<br/>
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/aop)
+```java
+public class Ship {
+    public void jump(String targetStarSystem) {
+        System.out.println("preparing for jump");
+        System.out.println("jump");
+    }
+}
+```
+```java
+public class ShipLogger implements MethodInterceptor {
+
+    @Override
+    public Object invoke(MethodInvocation invocation) throws Throwable {
+        // some logging logic
+        return invocation.proceed();
+    }
+}
+```
+```java
+Ship ship = new Ship();
+
+ProxyFactory proxyFactory = new ProxyFactory();
+proxyFactory.addAdvice(new ShipLogger());
+proxyFactory.setTarget(ship);
+
+Ship proxyShip = (Ship) proxyFactory.getProxy();
+proxyShip.jump("Beta Durany");
+```
+Вывод
+```
+[ShipLog] Initiating jump through hyper space.
+[ShipLog] Target: java.lang.String arg0
+preparing for jump
+jump
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 313_
 
 [Назад к Spring](Spring)
