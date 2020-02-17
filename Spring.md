@@ -13,6 +13,7 @@
 * [Environment и PropertySource](EnvironmentPropertySource)
 * [JSR-330](jsr330)
 * [Конфигурация на Groovy](GroovyConfig)
+* [АОП](AOP)
 
 ***
 
