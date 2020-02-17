@@ -14,6 +14,7 @@
 * [JSR-330](jsr330)
 * [Конфигурация на Groovy](GroovyConfig)
 * [АОП](AOP)
+* [JDBC в Spring](JDBCinSpring)
 
 ***
 
