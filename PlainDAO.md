@@ -2,7 +2,7 @@
 ## DriverManager
 После загрузки драйвер регистрируется с помощью класса `java.sql.DriverManager`. Этот класс управляетсписком драйверов и предоставляет статические методы для установления соединения с базой данных.<br/>
 В частности, метод `getConnection(...)` из `DriverManager` возвращает реализуемый драйвером интерфейс `java.sql.Connection`, позволяющий выполнять запросы в базе данных<br/>
-[Пример]()
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/plain_dao)
 ```java
 public class PlainFleetUnitDao implements FleetUnitDao {
     private static Logger logger = LoggerFactory.getLogger(PlainFleetUnitDao.class);
@@ -37,7 +37,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 Соединение - дефицитный ресурс, требующий немалых затрат на установление.<br/>
 Как правило, база данных создает поток исполнения и порождает дочерний процесс для кажлого соединения.<br/>
 Но количество параллельных соединений, как правило, ограничено, поскольку большое чило установленных соединений замедляет работу базы данных.<br/>
-[Пример]()
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/plain_dao)
 ```java
 public class PlainFleetUnitDao implements FleetUnitDao {
     ...
@@ -74,6 +74,7 @@ public class PlainFleetUnitDao implements FleetUnitDao {
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 426_
 
 ## Не забываем закрывать Statement
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/plain_dao)
 ```java
 public class PlainFleetUnitDao implements FleetUnitDao {
     ...
@@ -122,6 +123,7 @@ public class PlainFleetUnitDao implements FleetUnitDao {
 ```
 
 ## Чтобы после вставки получить ID, нужно сделать следующее
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/plain_dao)
 ```java
 connection = getConnection();
 PreparedStatement statement =
