@@ -141,4 +141,24 @@ statement.close();
 Обазательно добавить в `preparedStatement()` второй параметр `Statement.RETURN_GENERATED_KEYS`<br/>
 Получить у `statement` сгенерированные ID  через `statement.getGeneratedKeys()` и в них найдется сгенерированный ID<br/>
 
+## Результат выполнения
+```
+15:01:17.302 [main] INFO  r.a.k.s.j.p.Launcher - List Fleet Units
+15:01:17.484 [main] INFO  r.a.k.s.j.p.Launcher - Fleet Units found in DB: [FleetUnit{id=1, name='Persuage Line', ships=null}, FleetUnit{id=2, name='Strike Line', ships=null}]
+15:01:17.485 [main] INFO  r.a.k.s.j.p.Launcher - ================
+15:01:17.485 [main] INFO  r.a.k.s.j.p.Launcher - Insert Fleet Unit
+15:01:17.486 [main] INFO  r.a.k.s.j.p.Launcher - Fleet unit to be inserted: FleetUnit{id=null, name='Squat Line', ships=null}
+15:01:17.493 [main] INFO  r.a.k.s.j.p.Launcher - Fleet unit after insertion: FleetUnit{id=5, name='Squat Line', ships=null}
+15:01:17.493 [main] INFO  r.a.k.s.j.p.Launcher - ================
+15:01:17.493 [main] INFO  r.a.k.s.j.p.Launcher - List Fleet Units
+15:01:17.498 [main] INFO  r.a.k.s.j.p.Launcher - Fleet Units found in DB: [FleetUnit{id=1, name='Persuage Line', ships=null}, FleetUnit{id=5, name='Squat Line', ships=null}, FleetUnit{id=2, name='Strike Line', ships=null}]
+15:01:17.498 [main] INFO  r.a.k.s.j.p.Launcher - ================
+15:01:17.498 [main] INFO  r.a.k.s.j.p.Launcher - Delete Fleet Unit
+15:01:17.498 [main] INFO  r.a.k.s.j.p.Launcher - Fleet unit to be deleted: FleetUnit{id=5, name='Squat Line', ships=null}
+15:01:17.503 [main] INFO  r.a.k.s.j.p.Launcher - ================
+15:01:17.503 [main] INFO  r.a.k.s.j.p.Launcher - List Fleet Units
+15:01:17.509 [main] INFO  r.a.k.s.j.p.Launcher - Fleet Units found in DB: [FleetUnit{id=1, name='Persuage Line', ships=null}, FleetUnit{id=2, name='Strike Line', ships=null}]
+15:01:17.509 [main] INFO  r.a.k.s.j.p.Launcher - ================
+```
+
 [Назад к JDBC в Spring](JDBCinSpring)
