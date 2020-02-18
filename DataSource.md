@@ -124,7 +124,116 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ### Пример DAO с использованием DataSource
 В качестве простой реализации этого интерфейса вводим сначала свойство `dataSource` в класс DAO и работа с драйвером и созданием коннекта заменяется на использование `dataSource`<br/>
-[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/data_source_dao) c [тестом](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/jdbc_spring/data_source_dao)<br/>
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/data_source_dao) c [тестом](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/jdbc_spring/data_source_dao)
+```java
+@Configuration
+public class DbConfig {
+    private static Logger logger = LoggerFactory.getLogger(DbConfig.class);
+
+    @Bean
+    public DataSource dataSource() {
+        //Идентично конфигурированию встроенной БД
+    }
+
+    @Bean
+    public FleetUnitDao fleetUnitDao() {
+        DataSourceDao fleetUnitDao = new DataSourceDao();
+        fleetUnitDao.setDataSource(dataSource());
+        return fleetUnitDao;
+    }
+}
+```
+```java
+public class DataSourceDao implements FleetUnitDao, InitializingBean {
+    private static Logger logger = LoggerFactory.getLogger(DataSourceDao.class);
+    private DataSource dataSource;
+
+    @Override
+    public List<FleetUnit> findAll() {
+        List<FleetUnit> result = new ArrayList<>();
+        Connection connection = null;
+        try {
+            connection = dataSource.getConnection();
+            PreparedStatement statement = connection.prepareStatement("select * from fleet_unit");
+            ResultSet resultSet = statement.executeQuery();
+            while (resultSet.next()) {
+                FleetUnit fleetUnit = new FleetUnit();
+                fleetUnit.setId(resultSet.getLong("id"));
+                fleetUnit.setName(resultSet.getString("name"));
+                result.add(fleetUnit);
+            }
+            statement.close();
+        } catch (SQLException e) {
+            logger.error("", e);
+        } finally {
+            closeConnection(connection);
+        }
+        return result;
+    }
+
+    @Override
+    public void insert(FleetUnit fleetUnit) {
+        Connection connection = null;
+        try {
+            connection = dataSource.getConnection();
+            PreparedStatement statement =
+                    connection.prepareStatement("insert into fleet_unit(name) values(?)",
+                            Statement.RETURN_GENERATED_KEYS);
+            statement.setString(1, fleetUnit.getName());
+            statement.execute();
+
+            ResultSet generatedKeys = statement.getGeneratedKeys();
+            if (generatedKeys.next()) {
+                fleetUnit.setId(generatedKeys.getLong(1));
+            }
+            statement.close();
+        } catch (SQLException e) {
+            logger.error("", e);
+        } finally {
+            closeConnection(connection);
+        }
+    }
+
+    @Override
+    public void delete(Long fleetUnitId) {
+        Connection connection = null;
+        try {
+            connection = dataSource.getConnection();
+            PreparedStatement statement =
+                    connection.prepareStatement("delete from fleet_unit where id=?");
+            statement.setLong(1, fleetUnitId);
+            statement.execute();
+            statement.close();
+        } catch (SQLException e) {
+            logger.error("", e);
+        } finally {
+            closeConnection(connection);
+        }
+    }
+
+    ...
+
+    private void closeConnection(Connection connection) {
+        if (connection == null) return;
+        try {
+            connection.close();
+        } catch (SQLException e) {
+            logger.error("", e);
+        }
+    }
+
+    @Override
+    public void afterPropertiesSet() throws Exception {
+        if (dataSource == null) {
+            throw new BeanCreationException("Data Source must not be null");
+        }
+    }
+
+    public void setDataSource(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
+}
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 443_
 
 [Назад к JDBC в Spring](JDBCinSpring)
