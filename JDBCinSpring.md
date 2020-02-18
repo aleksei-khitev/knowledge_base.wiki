@@ -1,5 +1,6 @@
 # JDBC в Spring
 * [Простое (низкоуровневое без Spring) DAO](PlainDAO)
+* [DataSource: настройка, простое использование, втроенная БД и включение в DAO](DataSource)
 
 ## Поектный шаблон DAO
 Шаблон DAO (Data Access Object) предназначен для того, чтобы отделить низкоуровневые прикладные инфтерфейсы API или операции доступа к данным от высокоуровневых сервисов бизнес-логики.<br/>
@@ -180,5 +181,10 @@ public class EmbededDbConfig {
 }
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 440-442_
+
+### Пример DAO с использованием DataSource
+В качестве простой реализации этого интерфейса вводим сначала свойство `dataSource` в класс DAO и работа с драйвером и созданием коннекта заменяется на использование `dataSource`<br/>
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/data_source_dao) c [тестом](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/jdbc_spring/data_source_dao)<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 443_
 
 [Назад к Spring](Spring)
