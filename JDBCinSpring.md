@@ -60,6 +60,85 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 ## Простейшая реализация DataSource в Spring
 Простейшей реализацией `DataSource` в Spring является `org.springframework.jdbc.datasource.DriverManagerDataSource`<br/>
 Судя по имени этого класса, он просто обращается к `DriverManager`<br/>
-`DriverManagerDataSource` не поддерживает пул соединений с БД, поэтому непригоден ни для каких целей, кроме тестирования.<br/>
+`DriverManagerDataSource` не поддерживает пул соединений с БД, поэтому непригоден ни для каких целей, кроме тестирования.
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 433_
+
+## Пример конфигурирования DataSource в XML и в Java конфигурации
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/data_source) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/jdbc_spring/data_source) и с [Тестами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/jdbc_spring/data_source)
+```xml
+<context:property-placeholder location="spring/jdbc_spring/data_source/jdbc.properties" />
+
+<bean name="dataSource"
+      p:driverClassName="${jdbc.driverClassName}"
+      p:url="${jdbc.url}"
+      p:username="${jdbc.user_name}"
+      p:password="${jdbc.password}"
+      class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+</bean>
+```
+```properties
+jdbc.driverClassName=com.mysql.cj.jdbc.Driver
+jdbc.url=jdbc:mysql://localhost:3306/fleet?useSSL=true
+jdbc.user_name=commander
+jdbc.password=commander_123
+```
+Если добавить пространство имен `util`, то можно сделать немного удобнее.<br/>
+```xml
+<util:properties id="jdbc" location="spring/jdbc_spring/data_source/jdbc_for_utils.properties" />
+
+<bean name="dataSource"
+      p:driverClassName="#{jdbc.driverClassName}"
+      p:url="#{jdbc.url}"
+      p:username="#{jdbc.user_name}"
+      p:password="#{jdbc.password}"
+      class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+</bean>
+```
+```properties
+driverClassName=com.mysql.cj.jdbc.Driver
+url=jdbc:mysql://localhost:3306/fleet?useSSL=true
+user_name=commander
+password=commander_123
+```
+Таким образом, можно подставить префикс (к примеру, `jdbc`) и убрать его из properties-файла<br/>
+И можно сконфигурировать на Java
+```java
+@Configuration
+@PropertySource("spring/jdbc_spring/data_source/jdbc_for_utils.properties")
+public class DbConfig {
+    private static Logger logger = LoggerFactory.getLogger(DbConfig.class);
+
+    @Value("${driverClassName}")
+    private String driverClassName;
+
+    @Value("${url}")
+    private String url;
+
+    @Value("${user_name}")
+    private String userName;
+
+    @Value("${password}")
+    private String password;
+
+    @Bean
+    @Lazy
+    public DataSource dataSource() {
+        try {
+            SimpleDriverDataSource dataSource
+                    = new SimpleDriverDataSource();
+            Class<? extends Driver> driver = (Class<? extends Driver>) Class.forName(driverClassName);
+            dataSource.setDriverClass(driver);
+            dataSource.setUrl(url);
+            dataSource.setUsername(userName);
+            dataSource.setPassword(password);
+            return dataSource;
+        } catch (ClassNotFoundException e) {
+            logger.error("", e);
+            return null;
+        }
+    }
+}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 433-435_
 
 [Назад к Spring](Spring)
