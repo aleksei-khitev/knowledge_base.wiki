@@ -1,0 +1,142 @@
+# Простое (низкоуровневое без Spring) DAO
+## DriverManager
+После загрузки драйвер регистрируется с помощью класса `java.sql.DriverManager`. Этот класс управляетсписком драйверов и предоставляет статические методы для установления соединения с базой данных.<br/>
+В частности, метод `getConnection(...)` из `DriverManager` возвращает реализуемый драйвером интерфейс `java.sql.Connection`, позволяющий выполнять запросы в базе данных<br/>
+[Пример]()
+```java
+public class PlainFleetUnitDao implements FleetUnitDao {
+    private static Logger logger = LoggerFactory.getLogger(PlainFleetUnitDao.class);
+
+    static {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            logger.error("", e);
+        }
+    }
+
+    private Connection getConnection() throws SQLException {
+        return DriverManager.getConnection("jdbc:mysql://localhost:3306/fleet?useSSL=true",
+                "commander", "commander_123");
+    }
+
+    private void closeConnection(Connection connection) {
+        if (connection == null) return;
+        try {
+            connection.close();
+        } catch (SQLException e) {
+            logger.error("", e);
+        }
+    }
+    ...
+}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 426_
+
+## Соединение - дефицитный ресурс
+Соединение - дефицитный ресурс, требующий немалых затрат на установление.<br/>
+Как правило, база данных создает поток исполнения и порождает дочерний процесс для кажлого соединения.<br/>
+Но количество параллельных соединений, как правило, ограничено, поскольку большое чило установленных соединений замедляет работу базы данных.<br/>
+[Пример]()
+```java
+public class PlainFleetUnitDao implements FleetUnitDao {
+    ...
+    private Connection getConnection() throws SQLException {
+        return DriverManager.getConnection("jdbc:mysql://localhost:3306/fleet?useSSL=true",
+                "commander", "commander_123");
+    }
+
+    private void closeConnection(Connection connection) {
+        if (connection == null) return;
+        try {
+            connection.close();
+        } catch (SQLException e) {
+            logger.error("", e);
+        }
+    }
+
+    @Override
+    public List<FleetUnit> findAll() {
+        List<FleetUnit> result = new ArrayList<>();
+        Connection connection = null;
+        try {
+            ...
+        } catch (SQLException e) {
+            logger.error("", e);
+        } finally {
+            closeConnection(connection);
+        }
+        return result;
+    }
+    ...
+}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 426_
+
+## Не забываем закрывать Statement
+```java
+public class PlainFleetUnitDao implements FleetUnitDao {
+    ...
+    @Override
+    public List<FleetUnit> findAll() {
+        List<FleetUnit> result = new ArrayList<>();
+        Connection connection = null;
+        try {
+            ...
+            statement.close();
+        } catch (SQLException e) {
+            logger.error("", e);
+        } finally {
+            closeConnection(connection);
+        }
+        return result;
+    }
+    ...
+    @Override
+    public void insert(FleetUnit fleetUnit) {
+        Connection connection = null;
+        try {
+            ...
+            statement.close();
+        } catch (SQLException e) {
+            logger.error("", e);
+        } finally {
+            closeConnection(connection);
+        }
+    }
+    ...
+    @Override
+    public void delete(Long fleetUnitId) {
+        Connection connection = null;
+        try {
+            ...
+            statement.close();
+        } catch (SQLException e) {
+            logger.error("", e);
+        } finally {
+            closeConnection(connection);
+        }
+    }
+    ...
+}
+```
+
+## Чтобы после вставки получить ID, нужно сделать следующее
+```java
+connection = getConnection();
+PreparedStatement statement =
+        connection.prepareStatement("insert into fleet_unit(name) values(?)",
+                Statement.RETURN_GENERATED_KEYS);
+statement.setString(1, fleetUnit.getName());
+statement.execute();
+
+ResultSet generatedKeys = statement.getGeneratedKeys();
+if (generatedKeys.next()) {
+    fleetUnit.setId(generatedKeys.getLong(1));
+}
+statement.close();
+```
+Обазательно добавить в `preparedStatement()` второй параметр `Statement.RETURN_GENERATED_KEYS`<br/>
+Получить у `statement` сгенерированные ID  через `statement.getGeneratedKeys()` и в них найдется сгенерированный ID<br/>
+
+[Назад к JDBC в Spring](JDBCinSpring)
