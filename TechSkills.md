@@ -17,8 +17,10 @@
 * [WildFly](wildfly)
 * [Docker](docker)
 
-##Data Base
+## Data Base
 * [mariadb](mariadb)
+
+***
 
 * [Шаблоны и примеры](TemplatesAndExamples)
 * [Вопросы и задачи с собеседований, ассесментов](InterviewAssesmentQuestionsAndTasks)
