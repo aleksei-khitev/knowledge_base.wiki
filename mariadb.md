@@ -40,6 +40,13 @@ use somedatabase;
 
 ## Создание таблиц
 ```sql
+CREATE TABLE fleet_unit (
+    id INT NOT NULL AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL UNIQUE,
+    PRIMARY KEY(id)
+);
+```
+```sql
 CREATE TABLE ship (
     id INT NOT NULL AUTO_INCREMENT,
     name VARCHAR(50) NOT NULL,
@@ -49,13 +56,6 @@ CREATE TABLE ship (
     UNIQUE uq_ship_1 (name, ship_class, fleet_unit_id),
     PRIMARY KEY(id),
     CONSTRAINT fk_fleet_unit FOREIGN KEY(fleet_unit_id) REFERENCES fleet_unit(id)
-);
-```
-```sql
-CREATE TABLE fleet_unit (
-    id INT NOT NULL AUTO_INCREMENT,
-    name VARCHAR(50) NOT NULL UNIQUE,
-    PRIMARY KEY(id)
 );
 ```
 `UNIQUE uq_ship_1 (name, ship_class)` - не может быть двух строк с идентичной комбинацией значений полей<br/>
