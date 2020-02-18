@@ -1,43 +1,4 @@
 # JDBC в Spring
-## Минимальная конфигурация grale для plain dao с логированием
-```gradle
-plugins {
-    id 'java'
-    id 'groovy'
-}
-
-group 'ru.akhitev.kb'
-version '1.0-SNAPSHOT'
-
-ext {
-    mysqlVersion = '6.0.6'
-
-    slf4jVersion = '1.7.25'
-    logbackVersion = '1.2.3'
-
-    misc = [
-            slf4jJcl       : "org.slf4j:jcl-over-slf4j:$slf4jVersion",
-            logback        : "ch.qos.logback:logback-classic:$logbackVersion"
-    ]
-
-    db = [
-            mysql : "mysql:mysql-connector-java:$mysqlVersion"
-    ]
-}
-
-sourceCompatibility = 1.8
-
-repositories {
-    mavenCentral()
-}
-
-dependencies {
-    compile db.mysql
-    compile misc.slf4jJcl
-    compile misc.logback
-}
-```
-
 ## Настройка logback.xml для вывода информации из Spring JDBC
 На уровне протоколирования `DEBUG` модуль Spring JDBC будет выводить все основные операторы SQL, выполняемые в базе данных, чтобы стало понятно, что происходит.<br/>
 Ниже приведено содержимое `logback.xml`
