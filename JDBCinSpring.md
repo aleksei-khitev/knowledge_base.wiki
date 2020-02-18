@@ -1,6 +1,7 @@
 # JDBC в Spring
 * [Простое (низкоуровневое без Spring) DAO](PlainDAO)
 * [DataSource: настройка, простое использование, втроенная БД и включение в DAO](DataSource)
+* [JdbcTemplate](JdbcTemplate)
 
 ## Поектный шаблон DAO
 Шаблон DAO (Data Access Object) предназначен для того, чтобы отделить низкоуровневые прикладные инфтерфейсы API или операции доступа к данным от высокоуровневых сервисов бизнес-логики.<br/>
@@ -63,7 +64,38 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 В Spring рекомендуется использовать unchecked-исключения, а не checked, и поэтому требуется каой-то механизм преобразования `SQLException` в исключения, возникающие в runtime в модуле Spring JDBC.<br/>
 В Spring предоставляется стандартная реализация интерфейса `SQLExceptionTranslator`, которая берет на себя обязанности по преобразованию обобщенных кодов ошибок, появляющихся при обработке запросов, в исключения, возникающие в модулеSpring JDBC.<br/>
 Как правило, этой стандартной реализации достаточно, но ее можно расширить, указав новую реализацию интерфейса `SQLExceptionTranslator` для применения в `JdbcTemplate`<br/>
-_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 445_
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/custom_sql_exception_translator)
+```java
+public class MySQLErrorCodesTranslator extends SQLErrorCodeSQLExceptionTranslator {
+    @Override
+    protected DataAccessException customTranslate(String task, String sql, SQLException sqlEx) {
+        if (sqlEx.getErrorCode() == -12345) {
+            return new DeadlockLoserDataAccessException(task, sqlEx);
+        }
+        return null;
+    }
+}
+```
+Преобразователь исключений нужно передать `JdbcTemplate`
+```java
+public class JdbcTemplateDao {
+    private JdbcTemplate jdbcTemplate;
+
+    public JdbcTemplateDao(DataSource dataSource) {
+        JdbcTemplate jdbcTemplate = new JdbcTemplate();
+        jdbcTemplate.setDataSource(dataSource);
+        
+        MySQLErrorCodesTranslator mySQLErrorCodesTranslator = new MySQLErrorCodesTranslator();
+        mySQLErrorCodesTranslator.setDataSource(dataSource);
+        
+        jdbcTemplate.setExceptionTranslator(mySQLErrorCodesTranslator);
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+    ...
+}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 445-447_
 
 
 
