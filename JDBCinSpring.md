@@ -108,18 +108,7 @@ password=commander_123
 @PropertySource("spring/jdbc_spring/data_source/jdbc_for_utils.properties")
 public class DbConfig {
     private static Logger logger = LoggerFactory.getLogger(DbConfig.class);
-
-    @Value("${driverClassName}")
-    private String driverClassName;
-
-    @Value("${url}")
-    private String url;
-
-    @Value("${user_name}")
-    private String userName;
-
-    @Value("${password}")
-    private String password;
+    // поля с @Value
 
     @Bean
     @Lazy
@@ -148,7 +137,39 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## DataSource и JNDI
 Если разрабатываемое приложение должно выполняться в контейнере JEE, то можно выгодно воспользоваться пулом соединений, организуеым под управлением контейнера.<br/>
-Чтобы воспользоваться источником данных, ориентированным на интерфейс JNDI, придется по другому объявить `dataSource` в конфигурации.
+Чтобы воспользоваться источником данных, ориентированным на интерфейс JNDI, придется по другому объявить `dataSource` в конфигурации.<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 439_
+
+## Встроенная база данных
+Начиная со Spring 3.0 поддерживется также встроенная база данных, которая автоматически запускается и становится доступной приложению в виде источника данных `DataSource`<br/>
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/data_source_embeded) с [Ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/jdbc_spring/data_source_embeded) и с [Тестами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/jdbc_spring/data_source_embeded)
+```xml
+<jdbc:embedded-database id="dataSource" type="H2">
+    <jdbc:script location="spring/jdbc_spring/data_source_embeded/schema.sql" />
+    <jdbc:script location="spring/jdbc_spring/data_source_embeded/data.sql" />
+</jdbc:embedded-database>
+```
+В приведенной xml конфигурации объявляется пространство имен `jdbc`. Затем в дескрипторе `<jdbc:embedded-database>` объявляется встроенная БД с идентификатором компонента Spring Bean. В этом дескрипторе каркасу Spring также предписывается выполнить указанные сценарии sql в том порядке, в котором они объявлены. Так что, сценарии DDL (Data Definition Language) должны быть объявлены перед DML (Data Manipulation Language)<br/>
+Или в Java конфигурации. Для этого служит класс `EmbeddedDatabaseBuilder`, в котором сценарии указываются в качестве аргументов.
+```java
+@Configuration
+public class EmbededDbConfig {
+    private static Logger logger = LoggerFactory.getLogger(EmbededDbConfig.class);
+
+    @Bean
+    public DataSource dataSource() {
+        try {
+            EmbeddedDatabaseBuilder databaseBuilder = new EmbeddedDatabaseBuilder();
+            return databaseBuilder.setType(EmbeddedDatabaseType.H2)
+                    .addScripts("spring/jdbc_spring/data_source_embeded/schema.sql", "spring/jdbc_spring/data_source_embeded/data.sql")
+                    .build();
+        } catch (Exception e) {
+            logger.error("", e);
+            return null;
+        }
+    }
+}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 440-442_
 
 [Назад к Spring](Spring)
