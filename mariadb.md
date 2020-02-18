@@ -61,4 +61,14 @@ CREATE TABLE ship (
 `UNIQUE uq_ship_1 (name, ship_class)` - не может быть двух строк с идентичной комбинацией значений полей<br/>
 Про UNIQUE в [этой статье](https://sql-language.ru/unique.html)
 
+## Решение проблемы с TimeZone
+```sh
+java.sql.SQLException: The server time zone value 'MSK' is unrecognized or represents more than one time zone. You must configure either the server or JDBC driver (via the serverTimezone configuration property) to use a more specifc time zone value if you want to utilize time zone support.
+```
+В консоле базы выполнить
+```db
+set GLOBAL time_zone = '+3:00';
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 420_
+
 [Назад к TechSkills](TechSkills)
