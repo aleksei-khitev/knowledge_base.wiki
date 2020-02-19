@@ -188,6 +188,58 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 Если посмотреть на более сложный случай, в котором требуется извлечь данные из родительской и дочерней таблиц БД с помощью операции соединения, а затем преобразовать данные в список POJO.<br/>
 Интерфейс `RowMapper<T>` пригоден только для преобразования строки из таблицы БД в объект предметной области.<br/>
 Для более сложной структуры объектов следует применять интерфейс `ResultSetExtractor`<br/>
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao) с [тестом](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao)
+```java
+public class FleetUnitDao implements InitializingBean {
+    ...
+    public List<FleetUnit> findAllWithShips() {
+        return jdbcTemplate.query("select f.id as f_id, f.name as fleet_unit_name, " +
+                "s.id as ship_id, s.name as ship_name, s.fleet_unit_id, s.type, s.ship_class " +
+                "from fleet_unit f " +
+                "left join ship s on f.id = s.fleet_unit_id", new FLeetUnitResultSetExtractor());
+    }
+    ...
+    public static final class FLeetUnitResultSetExtractor implements ResultSetExtractor<List<FleetUnit>> {
+
+        @Override
+        public List<FleetUnit> extractData(ResultSet rs) throws SQLException, DataAccessException {
+            Map<Long, FleetUnit> map = new HashMap<>();
+            FleetUnit fleetUnit = null;
+            while (rs.next()) {
+                Long id = rs.getLong("f_id");
+                fleetUnit = map.get(id);
+                if (fleetUnit == null) {
+                    fleetUnit = new FleetUnit();
+                    fleetUnit.setId(id);
+                    fleetUnit.setName(rs.getString("fleet_unit_name"));
+                    fleetUnit.setShips(new ArrayList<>());
+                    map.put(id, fleetUnit);
+                }
+                long shipId = rs.getLong("ship_id");
+                if (shipId > 0) {
+                    Ship ship = new Ship();
+                    ship.setId(shipId);
+                    ship.setName(rs.getString("ship_name"));
+                    ship.setFleetUnitId(id);
+                    ship.setType(rs.getString("type"));
+                    ship.setShipClass(rs.getString("ship_class"));
+                    fleetUnit.addShip(ship);
+                }
+            }
+            return new ArrayList<>(map.values());
+        }
+    }
+}
+```
+Можно, опять же, заменть на лямбду.<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 455_
+
+## Классы Spring, моделирующие операции в JDBC
+| Класс | Описание |
+| ----- | ------ |
+| `MappingSqlQuery<T>` | Позволят заключить строку запроса вместе с методом `mapow()` в оболочку единственного класса |
+| `SqlUpdate` |  |
+
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 459_
 
 [Назад к JDBC в Spring](JDBCinSpring)
