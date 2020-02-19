@@ -102,4 +102,86 @@ public class FleetUnitDao implements InitializingBean {
 
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 450_
 
+## Аккуратность при queryForObject() у JdbcTemplate
+В `JdbcTemplate` в методе `queryForObject(...)` использовался обычный заполнитель (знак `?`), а значение этого параметра пришлось передавать в виде массива типа `Object`.<br/>
+Если применять обычный заполнитель, то очень важен порядок указания параметров.<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 450_
+
+## NamedParameterJdbcTemplate
+В качестве альтернативы, можно использовать именнованные параметры запроса, чтобы гарантировать точную привязку параметров. В Spring это обеспечивает `NamedParameterJdbcTemplate` (из `org.springframework.jdbc.core.namedparam`)<br/>
+Причем, `DataSource` у него передается в конструкторе.
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao) с [тестом](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao)
+```java
+@Bean
+public NamedParameterJdbcTemplate jdbcTemplate() {
+    return new NamedParameterJdbcTemplate(dataSource());
+}
+```
+```java
+public class ShipDao {
+    private NamedParameterJdbcTemplate namedParameterJdbcTemplate;
+
+    public ShipDao(NamedParameterJdbcTemplate namedParameterJdbcTemplate) {
+        this.namedParameterJdbcTemplate = namedParameterJdbcTemplate;
+    }
+
+    public String findNameById(Long id) {
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("id", id);
+        return namedParameterJdbcTemplate.queryForObject("select name from ship where id = :id",
+                parameters,
+                String.class);
+    }
+}
+```
+Вместо заполнителя `?` в данном случае применяется именованный параметр, предваряемый двоеточием, а параметры передаются, как `Map`<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 450-451_
+
+## RowMapper
+Вместо извлечения одиночного значения обычно требуется запрашивать одну или несколько строк из таблицы базы данных, а затем преобразовывать кажду строку в соотвестсвующий объект предметной области.<br/>
+В Spring предоставляется интерфейс `RowMapper<T>`, предоставляющий простой способ преобразования `ResultSet`, полученного через JDBC в объекты POJO.<br/>
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao) с [тестом](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao)
+```java
+public class ShipDao {
+    ...
+    public List<Ship> findAll() {
+        return namedParameterJdbcTemplate.query("select * from ship", new ShipRowMapper());
+    }
+    ...
+    private static final class ShipRowMapper implements RowMapper<Ship> {
+
+        @Override
+        public Ship mapRow(ResultSet rs, int rowNum) throws SQLException {
+            Ship ship = new Ship();
+            ship.setId(rs.getLong("id"));
+            ship.setFleetUnitId(rs.getLong("fleet_unit_id"));
+            ship.setName(rs.getString("name"));
+            ship.setType(rs.getString("type"));
+            ship.setShipClass(rs.getString("ship_class"));
+            return ship;
+        }
+    }
+}
+```
+Если воспользоваться лямбда-выражениями из Java 8, то можно переделать передачу `RowMapper`
+```java
+public class FleetUnitDao implements InitializingBean {
+    ...
+    public List<FleetUnit> findAll() {
+        return jdbcTemplate.query("select * from fleet_unit", (ResultSet rs, int rowNum) -> {
+            FleetUnit fleetUnit = new FleetUnit();
+            fleetUnit.setId(rs.getLong("id"));
+            fleetUnit.setName(rs.getString("name"));
+            return fleetUnit;
+        });
+    }
+    ...
+}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 452_
+
+## ResultSetExtractor
+
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 455_
+
 [Назад к JDBC в Spring](JDBCinSpring)
