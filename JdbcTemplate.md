@@ -245,6 +245,42 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 459_
 
 ## @Repository
+`@Repository` - одна из разновидносте `@Component`, предназначенная для определения компонентов Spring Bean, выполняющих операции над БД.<br/>
+Эта аннотация указыват на то, что снабженный ею класс представляет собой информационное хранилище, первоначально определенное как "механизм инкапсуляции поведения при сохранении, извлечении и поиске информации, эмулирующий коллекцию объектов", как поясняется в книге _Domain-Driven Design_ Эрика Эванса.<br/>
+Аннотация `@Repository` предписывает Spring преобразовывать исключения, возникающие при обработке запросов SQL в более удобную для приложения иерархию исключений `DataAccessException`, поддерживаемую в Spring
+```java
+/**
+ * Indicates that an annotated class is a "Repository", originally defined by
+ * Domain-Driven Design (Evans, 2003) as "a mechanism for encapsulating storage,
+ * retrieval, and search behavior which emulates a collection of objects".
+ *
+ * ...
+ *
+ * <p>A class thus annotated is eligible for Spring
+ * {@link org.springframework.dao.DataAccessException DataAccessException} translation
+ * when used in conjunction with a {@link
+ * org.springframework.dao.annotation.PersistenceExceptionTranslationPostProcessor
+ * PersistenceExceptionTranslationPostProcessor}. The annotated class is also clarified as
+ * to its role in the overall application architecture for the purpose of tooling,
+ * aspects, etc.
+ *
+ * ...
+ */
+@Target({ElementType.TYPE})
+@Retention(RetentionPolicy.RUNTIME)
+@Documented
+@Component
+public @interface Repository {
+
+	/**
+	 * The value may indicate a suggestion for a logical component name,
+	 * to be turned into a Spring bean in case of an autodetected component.
+	 * @return the suggested component name, if any
+	 */
+	String value() default "";
+
+}
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 460_
 
 [Назад к JDBC в Spring](JDBCinSpring)
