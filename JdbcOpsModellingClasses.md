@@ -277,7 +277,122 @@ public class FleetUnitDao implements InitializingBean {
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 470-472_
 
 ## Группирование операций с BatchSqlUpdate
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao_repostiroy) с [тестами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao_repostiroy/dao)
+```java
+public class InsertShipBatch extends BatchSqlUpdate {
+    private final static String QUERY = "insert into ship(name, type, ship_class, fleet_unit_id) " +
+            "values(:name,:type,:ship_class, :fu_id);";
+    private final static int BATCH_SIZE = 5;
 
+    public InsertShipBatch(DataSource dataSource) {
+        super(dataSource, QUERY);
+        declareParameter(new SqlParameter("name", VARCHAR));
+        declareParameter(new SqlParameter("type", VARCHAR));
+        declareParameter(new SqlParameter("ship_class", VARCHAR));
+        declareParameter(new SqlParameter("fu_id", VARCHAR));
+        setGeneratedKeysColumnNames("id");
+        setReturnGeneratedKeys(true);
+        setBatchSize(BATCH_SIZE);
+    }
+}
+```
+Важно обратть внимание на то, что в этом случае вызывается `setBatchSize(BATCH_SIZE);`, чтобы установить размер пакета для операций вставки.<br/>
+`BatchSqlUpdate` сперва разместит операции вставки в очереди, а затем передаст их базе пакетом<br/>
+Как только количество записей окажется равным размеру пакета, Spring выполнит в БД операцию групповой вставки записей, ожидающих своей очереди.<br/>
+По завершению данной операции вызывается метод `BatchSqlUpdate.flush()`, чтобы предписать Spring сбросить все ожидающие операции.
+```java
+@Repository
+public class ShipDao implements InitializingBean {
+    ...
+    private InsertShipBatch insertShipBatch;
+
+    @Autowired
+    public ShipDao(DataSource dataSource) {
+        ...
+        insertShipBatch = new InsertShipBatch(dataSource);
+    }
+    ...
+    public void insertShip(Ship ship) {
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("name", ship.getName());
+        parameters.put("type", ship.getType());
+        parameters.put("ship_class", ship.getShipClass());
+        parameters.put("fu_id", ship.getFleetUnitId());
+        KeyHolder keyHolder = new GeneratedKeyHolder();
+        insertShipBatch.updateByNamedParam(parameters, keyHolder);
+        ship.setId(keyHolder.getKey().longValue());
+    }
+    ...
+}
+```
+```java
+@Service
+public class FleetUnitService {
+    private FleetUnitDao fleetUnitDao;
+    private ShipDao shipDao;
+
+    @Autowired
+    public FleetUnitService(FleetUnitDao fleetUnitDao, ShipDao shipDao) {
+        this.fleetUnitDao = fleetUnitDao;
+        this.shipDao = shipDao;
+    }
+
+    public void insertFleetUnitWithShips(FleetUnit fleetUnit) {
+        fleetUnitDao.insert(fleetUnit);
+        fleetUnit.getShips().forEach(ship -> {
+            ship.setFleetUnitId(fleetUnit.getId());
+            shipDao.insertShip(ship);
+        });
+    }
+}
+```
+```java
+FleetUnit fleetUnit = new FleetUnit();
+fleetUnit.setName("Scout Line");
+Ship ship = new Ship();
+...
+fleetUnit.addShip(ship);
+ship = new Ship();
+...
+fleetUnit.addShip(ship);
+ship = new Ship();
+...
+fleetUnit.addShip(ship);
+ship = new Ship();
+...
+fleetUnit.addShip(ship);
+ship = new Ship();
+...
+fleetUnit.addShip(ship);
+fleetUnitService.insertFleetUnitWithShips(fleetUnit);
+```
+Вывод в базе
+```sql
+MariaDB [fleet]> select * from fleet_unit;
++----+---------------+
+| id | name          |
++----+---------------+
+|  1 | Persuade Line |
+| 11 | Scout Line    |
+|  2 | Strike Line   |
++----+---------------+
+3 rows in set (0.000 sec)
+
+MariaDB [fleet]> select * from ship where fleet_unit_id = 11;
++----+------+----------+--------------------+---------------+
+| id | name | type     | ship_class         | fleet_unit_id |
++----+------+----------+--------------------+---------------+
+|  8 | 502  | Corvette | Correlian Corvette |            11 |
+|  9 | 507  | Corvette | Correlian Corvette |            11 |
+| 10 | 543  | Corvette | Correlian Corvette |            11 |
+| 11 | 580  | Corvette | Correlian Corvette |            11 |
+| 12 | 511  | Corvette | Correlian Corvette |            11 |
++----+------+----------+--------------------+---------------+
+5 rows in set (0.000 sec)
+
+MariaDB [fleet]> 
+
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 474_
 
 [Назад к JDBC в Spring](JDBCinSpring)
