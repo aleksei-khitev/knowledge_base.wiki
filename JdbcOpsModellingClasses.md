@@ -190,7 +190,90 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 467_
 
 ## SqlUpdate
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao_repostiroy) с [тестами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao_repostiroy/dao)
+```java
+public class UpdateFleetUnits extends SqlUpdate {
+    private static final String QUERY = "update fleet_unit set name=:new_name where id=:id";
 
+    public UpdateFleetUnits(DataSource dataSource) {
+        super(dataSource, QUERY);
+        super.declareParameter(new SqlParameter("id", INTEGER));
+        super.declareParameter(new SqlParameter("new_name", VARCHAR));
+        compile();
+    }
+}
+```
+Как и в случаке с параметризованным `MappingSqlQuery`, для задачи параметров нужно задекларировать параметры и их типы через `super.declareParameter(new SqlParameter(...))` в конструкторе
+```java
+@Repository
+public class FleetUnitDao implements InitializingBean {
+    ...
+    private UpdateFleetUnits updateFleetUnits;
+
+    @Autowired
+    public FleetUnitDao(DataSource dataSource) {
+        ...
+        updateFleetUnits = new UpdateFleetUnits(dataSource);
+    }
+    ...
+    public void updateName(long id, String newName) {
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("id", id);
+        parameters.put("new_name", newName);
+        updateFleetUnits.updateByNamedParam(parameters);
+    }
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 468_
+
+## Извлечение сгенерированного ключа
+Значение сгенерированного ключа доступно только после завершения запроса insert`<br/>
+В прежних версиях JDBC приходилось выполнять специальные запросы (`select last_insertIid()` в MySQL или `select @@IDENTITY` в Oracle)<br/>
+Но с версии JDBC 3.0 повилась новая функциональная возможность, позволяющая единообразно извлекать ключи, сгенерированные в СУРБД<br/>
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao_repostiroy) с [тестами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao_repostiroy/dao)
+```java
+public class InsertFleetUnit extends SqlUpdate {
+    private static final String QUERY = "insert into fleet_unit(name) values(:name);";
+
+    public InsertFleetUnit(DataSource dataSource) {
+        super(dataSource, QUERY);
+        super.declareParameter(new SqlParameter("name", VARCHAR));
+        super.setGeneratedKeysColumnNames("id");
+        super.setReturnGeneratedKeys(true);
+    }
+}
+```
+Для получения ключа, нужно в конструкторе вызвать:
+* `super.setGeneratedKeysColumnNames("id");`, чтобыобъявить столбец с идентификатором
+* `super.setReturnGeneratedKeys(true);`, чтобы дать команду JDBC извлечь сгенерированный ключ
+
+```java
+@Repository
+public class FleetUnitDao implements InitializingBean {
+    ...
+    private InsertFleetUnit insertFleetUnit;
+
+    @Autowired
+    public FleetUnitDao(DataSource dataSource) {
+        jdbcTemplate = new NamedParameterJdbcTemplate(dataSource);
+        selectAllFleetUnits = new SelectAllFleetUnits(dataSource);
+        selectFleetUnitNameById = new SelectFleetUnitNameById(dataSource);
+        updateFleetUnits = new UpdateFleetUnits(dataSource);
+        insertFleetUnit = new InsertFleetUnit(dataSource);
+    }
+    ...
+    public void insert(FleetUnit fleetUnit) {
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("name", fleetUnit.getName());
+        KeyHolder keyHolder = new GeneratedKeyHolder();
+        insertFleetUnit.updateByNamedParam(parameters, keyHolder);
+        fleetUnit.setId(keyHolder.getKey().longValue());
+        logger.info("insert complete. Generated id = {}", fleetUnit.getId());
+    }
+    ...
+}
+```
+**Важно:**  в метод `insertFleetUnit.updateByNamedParam(...)` помимо параметров передается `KeyHolder`, где будет храниться сгенерированный ключ<br/>
+После вставки, сгенерированный ключ можно извлечь из `KeyHolder`<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 470_
 
 [Назад к JDBC в Spring](JDBCinSpring)
