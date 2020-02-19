@@ -2,6 +2,7 @@
 * [Простое (низкоуровневое без Spring) DAO](PlainDAO)
 * [DataSource: настройка, простое использование, втроенная БД и включение в DAO](DataSource)
 * [JdbcTemplate](JdbcTemplate)
+* [Классы, моделирующие операции в JDBC (MappingSqlQuery, SqlUpdate...)](JdbcOpsModellingClasses)
 
 ## Поектный шаблон DAO
 Шаблон DAO (Data Access Object) предназначен для того, чтобы отделить низкоуровневые прикладные инфтерфейсы API или операции доступа к данным от высокоуровневых сервисов бизнес-логики.<br/>
