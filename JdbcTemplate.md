@@ -281,6 +281,58 @@ public @interface Repository {
 
 }
 ```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao_repostiroy) с [тестами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao_repostiroy/dao)
+```java
+@Repository
+public class FleetUnitDao implements InitializingBean {
+    private static Logger logger = LoggerFactory.getLogger(FleetUnitDao.class);
+    private JdbcTemplate jdbcTemplate;
+
+    @Autowired
+    public FleetUnitDao(DataSource dataSource) {
+        jdbcTemplate = new JdbcTemplate();
+        jdbcTemplate.setDataSource(dataSource);
+    }
+    ...
+}
+```
+```java
+@Repository
+public class ShipDao implements InitializingBean {
+    private NamedParameterJdbcTemplate namedParameterJdbcTemplate;
+
+    @Autowired
+    public ShipDao(DataSource dataSource) {
+        this.namedParameterJdbcTemplate = new NamedParameterJdbcTemplate(dataSource);
+    }
+    ...
+}
+```
+```java
+@Configuration
+@ComponentScan(basePackageClasses = FleetUnitDao.class)
+public class DbConfig {
+    private static Logger logger = LoggerFactory.getLogger(DbConfig.class);
+
+    @Bean
+    public DataSource dataSource() {
+        try {
+            EmbeddedDatabaseBuilder builder = new EmbeddedDatabaseBuilder();
+            return builder.setType(EmbeddedDatabaseType.H2)
+                    .addScripts("spring/jdbc_spring/data_source_embeded/schema.sql", "spring/jdbc_spring/data_source_embeded/data.sql")
+                    .build();
+        } catch (Exception e) {
+            logger.error("", e);
+            return null;
+        }
+    }
+}
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 460_
+
+## MappingSqlQuery
+Для моделирования операций запросов в Spring предоставляется `MappingSqlQuery<T>`.<br/>
+По существу, экземпляр класса `MappingSqlQuery<T>` конструируется с помощью `DataSource`, а затем реализуется с помощью `DataSource` и строки запроса, а затем реализуется метод `mapRow()` дл преобразования каждой записи `ResultSet` в объект предметной области.<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 462_
 
 [Назад к JDBC в Spring](JDBCinSpring)
