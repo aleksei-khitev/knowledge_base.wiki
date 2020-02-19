@@ -98,10 +98,99 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 ## MappingSqlQuery
 Для моделирования операций запросов в Spring предоставляется `MappingSqlQuery<T>`.<br/>
 По существу, экземпляр класса `MappingSqlQuery<T>` конструируется с помощью `DataSource`, а затем реализуется с помощью `DataSource` и строки запроса, а затем реализуется метод `mapRow()` дл преобразования каждой записи `ResultSet` в объект предметной области.<br/>
-[Пример]() с [тестами]()
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao_repostiroy) с [тестами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao_repostiroy/dao)
 ```java
+public class SelectAllFleetUnits extends MappingSqlQuery<FleetUnit> {
+    private static final String QUERY = "select * from fleet_unit";
 
+    public SelectAllFleetUnits(DataSource dataSource) {
+        super(dataSource, QUERY);
+    }
+
+    @Override
+    protected FleetUnit mapRow(ResultSet rs, int rowNum) throws SQLException {
+        FleetUnit fleetUnit = new FleetUnit();
+        fleetUnit.setId(rs.getLong("id"));
+        fleetUnit.setName(rs.getString("name"));
+        return fleetUnit;
+    }
+}
 ```
-_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 462_
+```java
+@Repository
+public class FleetUnitDao implements InitializingBean {
+    ...
+    private SelectAllFleetUnits selectAllFleetUnits;
+
+    @Autowired
+    public FleetUnitDao(DataSource dataSource) {
+        ...
+        selectAllFleetUnits = new SelectAllFleetUnits(dataSource);
+    }
+
+    public List<FleetUnit> findAll() {
+        return selectAllFleetUnits.execute();
+    }
+    ...
+}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 462-463_
+
+## MappingSqlQuery с параметром
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao_repostiroy) с [тестами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao_repostiroy/dao)
+```java
+public class SelectFleetUnitNameById extends MappingSqlQuery<String> {
+    private static final String QUERY = "select name from fleet_unit where id = :id";
+
+    public SelectFleetUnitNameById(DataSource dataSource) {
+        super(dataSource, QUERY);
+        super.declareParameter(new SqlParameter("id", Types.INTEGER));
+    }
+
+    @Override
+    protected String mapRow(ResultSet rs, int rowNum) throws SQLException {
+        return rs.getString("name");
+    }
+}
+```
+В конструторе вызывается `super.declareParameter(new SqlParameter("id", Types.INTEGER));`, что позволяет потом передать параметр.
+```java
+@Repository
+public class FleetUnitDao implements InitializingBean {
+    ...
+    private SelectFleetUnitNameById selectFleetUnitNameById;
+
+    @Autowired
+    public FleetUnitDao(DataSource dataSource) {
+        jdbcTemplate = new JdbcTemplate();
+        jdbcTemplate.setDataSource(dataSource);
+        selectAllFleetUnits = new SelectAllFleetUnits(dataSource);
+        selectFleetUnitNameById = new SelectFleetUnitNameById(dataSource);
+    }
+    ...
+    public String findNameById(Long id) {
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("id", id);
+        List<String> names = selectFleetUnitNameById.executeByNamedParam(parameters);
+        if (names.size() > 0) {
+            return names.get(0);
+        } else {
+            return null;
+        }
+    }
+    ...
+}
+```
+Чтобы передать параметры, выполняется не `execute()`, а `executeByNamedParam(parameters)`<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 465-466_
+
+## Слабость MappingSqlQuery
+Важно отметить, что `MappingSqlQuery<T>` подходит только для преобразования одной строки таблицы БД в объект предметной области.<br/>
+Для вложенного объекта по-прежнему приходится применять `JdbcTemplate` вместе с `ResultSetExtractor`<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 467_
+
+## SqlUpdate
+
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 468_
 
 [Назад к JDBC в Spring](JDBCinSpring)
