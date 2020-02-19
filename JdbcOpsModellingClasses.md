@@ -408,6 +408,7 @@ public class GetNameById extends SqlFunction<String> {
     }
 }
 ```
+Параметр не именованный
 ```java
 @Repository
 public class FleetUnitDao implements InitializingBean {
@@ -425,6 +426,7 @@ public class FleetUnitDao implements InitializingBean {
         return result.get(0);
     }
 ```
+Возвращает список.<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 479_
 
 [Назад к JDBC в Spring](JDBCinSpring)
