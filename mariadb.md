@@ -71,4 +71,16 @@ set GLOBAL time_zone = '+3:00';
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 420_
 
+## Создание функции
+```sql
+DELIMITER //
+CREATE FUNCTION getNameById(in_id INT)
+    RETURNS VARCHAR(60)
+    BEGIN
+        RETURN (SELECT name FROM fleet_unit WHERE id = in_id);
+    END //
+DELIMITER;
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 479_
+
 [Назад к TechSkills](TechSkills)
