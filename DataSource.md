@@ -82,7 +82,38 @@ public class DbConfig {
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 433-435_
 
 ## BasicDataSource или DS от серверов JEE для производительности
-В реальном приложении можно применять доступный в рамках Apache Commons класс `BasicDataSource` или класс, реализующий интерфейс DataSource на сервере JEE (Wildfly, WebSphere, GlassFish и т.д.), что позволит увеличить производительность приложния.<br/>
+В реальном приложении можно применять доступный в рамках Apache Commons класс `BasicDataSource` или класс, реализующий интерфейс DataSource на сервере JEE (Wildfly, WebSphere, GlassFish и т.д.), что позволит увеличить производительность приложния.
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao_repostiroy)
+```java
+...
+import org.apache.commons.dbcp2.BasicDataSource;
+...
+@Configuration
+@PropertySource("spring/jdbc_spring/data_source/jdbc_for_utils.properties")
+@ComponentScan(basePackageClasses = FleetUnitDao.class)
+public class DbConfig {
+    private static Logger logger = LoggerFactory.getLogger(DbConfig.class);
+    @Value("${driverClassName}") private String driverClassName;
+    @Value("${url}") private String url;
+    @Value("${user_name}") private String userName;
+    @Value("${password}") private String password;
+
+    @Bean
+    public DataSource dataSource() {
+        try {
+            BasicDataSource dataSource = new BasicDataSource();
+            dataSource.setDriverClassName(driverClassName);
+            dataSource.setUrl(url);
+            dataSource.setUsername(userName);
+            dataSource.setPassword(password);
+            return dataSource;
+        } catch (Exception e) {
+            logger.error("", e);
+            return null;
+        }
+    }
+}
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 438_
 
 ## DataSource и JNDI
