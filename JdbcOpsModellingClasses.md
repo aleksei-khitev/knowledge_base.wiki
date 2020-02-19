@@ -395,4 +395,36 @@ MariaDB [fleet]>
 ```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 474_
 
+## SqlFunction
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao_repostiroy) с [тестами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/jdbc_spring/jdbc_template_dao_repostiroy/dao)
+```java
+public class GetNameById extends SqlFunction<String> {
+    private static final String QUERY = "select getNameById(?)";
+
+    public GetNameById(DataSource dataSource) {
+        super(dataSource, QUERY);
+        declareParameter(new SqlParameter(Types.INTEGER));
+        compile();
+    }
+}
+```
+```java
+@Repository
+public class FleetUnitDao implements InitializingBean {
+    ...
+    private GetNameById getNameById;
+
+    @Autowired
+    public FleetUnitDao(DataSource dataSource) {
+        ...
+        getNameById = new GetNameById(dataSource);
+    }
+    ...
+    public String getNameByIdViaFunction(Long id) {
+        List<String> result = getNameById.execute(id);
+        return result.get(0);
+    }
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 479_
+
 [Назад к JDBC в Spring](JDBCinSpring)
