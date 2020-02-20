@@ -15,4 +15,56 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 490_
 
+## SessionFactory и ее конфигурация
+Основной принцип действия Hibernate опирается на интерфейс `Session`, который получается из `SessionFactory`, реализующей фабрику сеансов Hibernate<br/>
+[Пример]() с [ресурсами]() и [тестами]()
+```xml
+<context:annotation-config />
+<context:component-scan base-package="ru.akhitev.kb.spring.hibernate" />
+
+<jdbc:embedded-database id="dataSource" type="H2">
+    <jdbc:script location="spring/hibernate/schema.sql" />
+    <jdbc:script location="spring/hibernate/data.sql" />
+</jdbc:embedded-database>
+
+<util:properties id="hibernateProperties">
+    <prop key="hibernate.max_fetch_depth">3</prop>
+    <prop key="hibernate.jdbc.fetch_size">50</prop>
+    <prop key="hibernate.jdbc.batch_size">10</prop>
+    <prop key="hibernate.hbm2ddl.auto">update</prop>
+    <prop key="hibernate.use_sql_comments">true</prop>
+</util:properties>
+
+<bean id="sessionFactory"
+      p:dataSource-ref="dataSource"
+      p:packagesToScan="ru.akhitev.kb.spring.hibernate.entity"
+      p:hibernateProperties-ref="hibernateProperties"
+      class="org.springframework.orm.hibernate5.LocalSessionFactoryBean" />
+
+<bean id="transactionManager"
+      p:sessionFactory-ref="sessionFactory"
+      class="org.springframework.orm.hibernate5.HibernateTransactionManager" />
+
+<tx:annotation-driven />
+```
+`<context:component-scan`, чтобы увидеть компоненты, е аннотацией `@Repository`<br/>
+`sessionFactory` является самой важной частью конфигурации, поскольку в нем определено немало свойств.<br/>
+* Во-первых, необходимо внедрить компонент `dataSource`
+* Во-Ворых, библиотеке Hibernate предписывается просмотреть объекты предметной области в пакете `ru.akhitev.kb.spring.hibernate.entity`
+* В третьих, свойство `hibernateProperties` предотавляет подробности конфигурирования Hibernate
+
+Полный перечень свойств, поддерживаемых Hibernate доступен по [адресу](https://docs.jboss.org/hibernate/orm/5.2/userguide/html_single/Hibernate_User_Guide.html#configurations), в разделе 23<br/>
+Некоторые свойства Hibernate:
+| Свойство | Описание |
+| ---- | ---- |
+| `hibernate.dialect` |  Диалект БД для обработки запросов, которы должен использоваться в Hibernate.<br/>В Hibernate поддерживаются диалекты SQL для многих БД.<br/>Эти диалекты являются производными от `org.hibernate.dialect.Dialect`|
+| `hibernate.max_fetch_depth` | Объявляет "глубину" для внешних соединений, когда одни преобразующие объекты связаны с другими преобразующими объектами.<br/>Позволяет предотвратить выборку средствами Hibernate слишком большого объема данных при наличии многих ложенных ассоциаций |
+| `hibernate.jdbc.fetch_size` | бозначает количество записей из базового `ResultSet`, которы должен использоваться в Hibernate для извлечения записей из БД в каждой выборке.<br/>Допустим, что по запросу получен `ResultSet` из 500 записей.<br/>Если размер выборки равен 50, то для получения всех требующихся записей Hibernate придется произвести 10 выборок |
+| `hibernate.jdbc.batch_size` | Указывает количество операций обновления, которые должны быть сгруппированы в пакет |
+| `hibernate.show_sql` | Указывает, должна ли Hibernate направлять запросы SQL на консоль и в лог |
+| `hibernate.format_sql` | Указывает, следует ли форматировать вывод записей SQL при выводе на консоль/лог |
+| `hibernate.use_sql_comments` | Если `true`, то Hibernate сформирует комментарии в запросах SQL, чтобы упростить их отладку |
+
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 493, 497-498_
+
 [Назад к Spring](Spring)
