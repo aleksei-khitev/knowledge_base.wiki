@@ -181,7 +181,62 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 501-502_
 
 ## Один ко многим
-
+```java
+@Entity
+@Table(name = "command_rank")
+public class CommandRank {
+    ...
+    @OneToMany(mappedBy = "commandRank",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true,
+            fetch = FetchType.EAGER)
+    public List<FleetUnit> getFleetUnitsToCommand() {
+        return fleetUnitsToCommand;
+    }
+    ...
+}
+```
+Метод получения значения едици флота, которыми может командовать офицер в этом звании снабжен аннотацией `@OneToMany`, которая указыват на связь "один-ко-многим" с классом `FleetUnit`<br/>
+В атрибуте `mappedBy` задается поле класса `FleetUnit`, обеспечивающее связь (по определению внешнего ключа таблицы `fk_command_rank` из `schema.sql`).<br/>
+`cascade` означает, что операция обновления должна распространяться "каскадом" на порожденные записи.<br/>
+`orphantRemoval` указывает, что после после обновления сведений о `FleetUnit`-ах записи, которые больше не существуют в набо, должны быть удалены из БД.
+```java
+@Entity
+@Table(name = "fleet_unit")
+public class FleetUnit {
+    ...
+    @ManyToOne
+    @JoinColumn(name = "minimum_command_rank_id")
+    public CommandRank getCommandRank() {
+        return commandRank;
+    }
+    ...
+}
+```
+В приведенном выше коде метод получения свйоства `commandRank` снабжен аннотацией `@ManyToOne`, где задается другая сторона связи с классом `CommandRank`<br/>
+В этом коде былатакже указана аннотация `@JoinColumn` для столбца с именем внешнего ключа<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 504-505_
+
+## Многие ко многим
+Для преобразования связей "многие ко многим" требуется промежуточная таблица, через которую осуществляется соединение
+```java
+@Entity
+@Table(name = "fleet_unit")
+public class FleetUnit {
+    ...
+    @ManyToMany
+    @JoinTable(name = "fleet_unit_ship",
+            joinColumns = @JoinColumn(name = "fleet_unit_id"),
+            inverseJoinColumns = @JoinColumn(name = "ship_id"))
+    public List<Ship> getShips() {
+        return ships;
+    }
+    ...
+}
+```
+В приведенном выше коде метод получения кораблей снабжен аннотацией `@ManyToMany`.<br/>
+`@JoinTable` указывает на промежуточную таблицу для соединения, которую долден искать Hibernate<br/>
+В атрибуте `name` задается имя промежуточной таблицы, в атрибуте `joinColumns` определяется столбец с внешним ключем для `FleetUnit`, а в `inverseJoinColumns` - столбец с внешним ключем для `Ships`<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 506_
 
 [Назад к Spring](Spring)
