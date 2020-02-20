@@ -239,4 +239,191 @@ public class FleetUnit {
 В атрибуте `name` задается имя промежуточной таблицы, в атрибуте `joinColumns` определяется столбец с внешним ключем для `FleetUnit`, а в `inverseJoinColumns` - столбец с внешним ключем для `Ships`<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 506_
 
+## Многие ко многим и еще одно поле
+Сперва, нужно создать сущность с дополнительным полем и привязанными по "многие к одному" полями для связываемых таблиц.<br/>
+Если у таблицы-связки составной ключ, то нужно сделать `@EmbeddedId`, для этого, объекты, фоормирующие ключ выносим в отдельный класс. Он должен быть сериализуемым!
+```java
+@Embeddable
+public class FleetUnitShipEmbeddedId implements Serializable {
+    private FleetUnit fleetUnit;
+    private Ship ship;
+
+    @ManyToOne
+    @JoinColumn(name = "fleet_unit_id", insertable = false, updatable = false)
+    public FleetUnit getFleetUnit() {
+        return fleetUnit;
+    }
+
+    @ManyToOne
+    @JoinColumn(name = "ship_id", insertable = false, updatable = false)
+    public Ship getShip() {
+        return ship;
+    }
+
+    //setters
+}
+```
+После этого, вводим поле с этим объектом и помечаем его, как `@EmbeddedId`
+```java
+@Entity
+@Table(name = "fleet_unit_ship")
+public class FleetUnitShipDetails {
+    private FleetUnitShipEmbeddedId id;
+    private Integer count;
+
+    @EmbeddedId
+    public FleetUnitShipEmbeddedId getId() {
+        return id;
+    }
+
+    @Column(name = "ship_count")
+    public Integer getCount() {
+        return count;
+    }
+
+    //setters
+
+    @Override
+    public String toString() {
+        return id.getShip() + " (" + count + "ед.)";
+    }
+}
+```
+После этого, можно делать привязку во `FleetUnit`
+```java
+@Entity
+@Table(name = "fleet_unit")
+public class FleetUnit {
+    ...
+
+    @OneToMany(mappedBy = "id.fleetUnit", cascade = CascadeType.ALL,
+            orphanRemoval = true,
+            fetch = FetchType.EAGER)
+    public List<FleetUnitShipDetails> getShipDetailedList() {
+        return shipDetailedList;
+    }
+
+    @Override
+    public String toString() {
+        return name + "{мин. ранг: " + commandRank.getName() +
+                ", состав: " + shipDetailedList + "}";
+    }
+```
+Стоит обратить внимание, что `mappedBy` ссылается сначала на поле `id` во `FleetUnitShipDetails`, а потом на `fleetUnit` в `FleetUnitShipEmbeddedId`<br/>
+Вывод
+```
+Ударная линия{1, мин. ранг: Линейный капитан, состав: [Небулон-Б 2(2, Эскортный фрегат) (2ед.), Аккламатор II(3, Крейсер) (1ед.), Победа II(5, Звездный Разрушитель) (1ед.)]}, Разведывательная линия{2, мин. ранг: Линейный капитан, состав: [Небулон-Б 2(2, Эскортный фрегат) (8ед.)]}, Разведывательно-ударная линия{3, мин. ранг: Линейный капитан, состав: [СР90(1, Корвет) (10ед.), Охотник(4, Звездный Разрушитель) (1ед.)]}
+```
+
+## Hibernate Query Language
+В Hibernate для составления запросов служит язык HQL. При взаимодействии с БД Hibernate преобразует HQL в операторы SQL<br/>
+Синтаксис языка HQL очень похож на синтаксис SQL, но при этом необходимо мыслить категориями объектов, а не базы данных
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 510_
+
+
+## Запрос на выборку
+```java
+@Repository
+@Transactional
+public class CommandRankDao {
+    private static Logger logger = LoggerFactory.getLogger(CommandRankDao.class);
+    private SessionFactory sessionFactory;
+
+    @Autowired
+    public CommandRankDao(SessionFactory sessionFactory) {
+        this.sessionFactory = sessionFactory;
+    }
+
+    @Transactional(readOnly = true)
+    public List<CommandRank> findAll() {
+        return sessionFactory.getCurrentSession().createQuery("from CommandRank cr").list();
+    }
+}
+```
+Метод `SessionFactory.getCurrentSession()` получает реализацию интерфейса `Session` из Hibernate.<br/>
+Затем, у полученного объекта вызывается `createQuery()`, которому передается оператор HQL.<br/>
+Аннотация `@Transactional(readOnly = true)` означает, что транзакция должна бытьустановлена как доступная только для чтения. Установка этого атрибута позволяет повысить производительность<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 510_
+
+## Как решить проблему с LazyInitializationException: failed to lazily initialize a collection of ... no Session
+По умолчанию Hibernate выбирает связь отложенную, а это означает.
+Рещить проблему можно двумя способами.<br/>
+Первый - нужно в `@OneToMany` добавить `fetch = FetchType.EAGER`, что заставит инициализировать вложенную коллекцию сразу, пока еще открыта сессия.<br/>
+Второй - если выполняется запрос типа `Criteria`, то можно вызвать метод `setFetchMode()`, а если `NamedQuery`, то можно воспользоваться операцией `fetch`
+```java
+@OneToMany(mappedBy = "commandRank",
+        cascade = CascadeType.ALL,
+        orphanRemoval = true,
+        fetch = FetchType.EAGER)
+public List<FleetUnit> getFleetUnitsToCommand() {
+    return fleetUnitsToCommand;
+}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 513-514_
+
+## NamedQuery
+Чтобы сделать именованный запрос, нужно в классе сущности добавить аннотацию `@NamedQueries` и в ней добавить `@NamedQuery` с именем запроса в атрибуте `name` и самим запросом в атрибуте `query` (на HQL). Чтобы список `ships` проинициализировался сразу, добавим `fetch`. Но именованный запрос можно вынести и в XML.
+```java
+@Entity
+@Table(name = "fleet_unit")
+@NamedQueries({
+        @NamedQuery(name="FleetUnit.findAllWithShips",
+            query = "select distinct fu from FleetUnit fu " +
+                    "left join fetch fu.ships s " +
+                    "left join fetch fu.commandRank")
+})
+public class FleetUnit {
+    ...
+    @ManyToMany
+    @JoinTable(name = "fleet_unit_ship",
+            joinColumns = @JoinColumn(name = "fleet_unit_id"),
+            inverseJoinColumns = @JoinColumn(name = "ship_id"))
+    public List<Ship> getShips() {
+        return ships;
+    }
+    ...
+}
+```
+Чтобвы воспользоваться именнованным запросом, нужно у `Session` вызвать `getNamedQuery()` в котором задать имя именованного запроса
+```java
+public List<FleetUnit> findAll() {
+    return sessionFactory.getCurrentSession().createQuery("from FleetUnit fu").list();
+}
+
+public List<FleetUnit> findAllWithShips() {
+    return sessionFactory.getCurrentSession().getNamedQuery("FleetUnit.findAllWithShips").list();
+}
+```
+При вызове `findAll()`, список ships не инициализирован (потому что у него в определении поля не указан `fetch = FetchType.EAGER`), а во втором инициализирован (из-за `fetch` в запросе).<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 513-515_
+
+## @NamedQuery с параметром
+```java
+@Entity
+@Table(name = "fleet_unit")
+@NamedQueries({
+        ...
+        @NamedQuery(name = "FleetUnit.findAllWithShipsById",
+             query = "select distinct fu from FleetUnit fu " +
+                     "left join fetch fu.ships s " +
+                     "left join fetch fu.commandRank " +
+                     "where fu.id = :id")
+})
+public class FleetUnit {
+    ...
+}
+```
+```java
+public FleetUnit findAllWithShipsById(Long id) {
+    return (FleetUnit) sessionFactory.getCurrentSession()
+            .getNamedQuery("FleetUnit.findAllWithShipsById")
+            .setParameter("id", id)
+            .uniqueResult();
+}
+```
+В приведенном выше коде используется тот же самый метод `Session.getNamedQuery()`.<br/>
+Но для передачи параметров запроса используется метод `.setParameter("id", id)`<br/>
+Если параметров несколько, то можно воспользоваться методом `setParameterList()`<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 515-516_
+
 [Назад к Spring](Spring)
