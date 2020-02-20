@@ -28,10 +28,14 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 </jdbc:embedded-database>
 
 <util:properties id="hibernateProperties">
+    <prop key="hibernate.dialect">org.hibernate.dialect.H2Dialect</prop>
     <prop key="hibernate.max_fetch_depth">3</prop>
     <prop key="hibernate.jdbc.fetch_size">50</prop>
     <prop key="hibernate.jdbc.batch_size">10</prop>
     <prop key="hibernate.hbm2ddl.auto">update</prop>
+    <prop key="hibernate.use_sql_comments">true</prop>
+    <prop key="hibernate.show_sql">true</prop>
+    <prop key="hibernate.format_sql">true</prop>
     <prop key="hibernate.use_sql_comments">true</prop>
 </util:properties>
 
@@ -53,6 +57,8 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 * Во-Ворых, библиотеке Hibernate предписывается просмотреть объекты предметной области в пакете `ru.akhitev.kb.spring.hibernate.entity`
 * В третьих, свойство `hibernateProperties` предотавляет подробности конфигурирования Hibernate
 
+`transactionManager` требуется Hibernate для транзакционного доступа к данным в фабрике сеансов<br/>
+
 Полный перечень свойств, поддерживаемых Hibernate доступен по [адресу](https://docs.jboss.org/hibernate/orm/5.2/userguide/html_single/Hibernate_User_Guide.html#configurations), в разделе 23<br/>
 Некоторые свойства Hibernate:
 | Свойство | Описание |
@@ -65,6 +71,66 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 | `hibernate.format_sql` | Указывает, следует ли форматировать вывод записей SQL при выводе на консоль/лог |
 | `hibernate.use_sql_comments` | Если `true`, то Hibernate сформирует комментарии в запросах SQL, чтобы упростить их отладку |
 
+Аналогичный конфиг на Java
+```java
+@Configuration
+@ComponentScan(basePackageClasses = Launcher.class)
+@EnableTransactionManagement
+public class AppConfig {
+    private static Logger logger = LoggerFactory.getLogger(AppConfig.class);
+
+    @Bean
+    public DataSource dataSource() {
+        try {
+            return new EmbeddedDatabaseBuilder()
+                    .addScripts("spring/hibernate/schema.sql, spring/hibernate/data.sql")
+                    .build();
+        } catch (Exception e) {
+            logger.error("", e);
+            return null;
+        }
+    }
+
+    private Properties hibernateProperties() {
+        Properties properties = new Properties();
+        properties.put("hibernate.dialect", "org.hibernate.dialect.H2Dialect");
+        properties.put("hibernate.use_sql_comments", true);
+        properties.put("hibernate.show_sql", true);
+        properties.put("hibernate.max_fetch_depth", 3);
+        properties.put("hibernate.jdbc.batch_size", 10);
+        properties.put("hibernate.jdbc.fetch_size", 50);
+        return properties;
+    }
+
+    @Bean
+    public SessionFactory sessionFactory() throws IOException {
+        LocalSessionFactoryBean sessionFactoryBean = new LocalSessionFactoryBean();
+        sessionFactoryBean.setDataSource(dataSource());
+        sessionFactoryBean.setPackagesToScan("ru.akhitev.kb.spring.hibernate.entity");
+        sessionFactoryBean.setHibernateProperties(hibernateProperties());
+        sessionFactoryBean.afterPropertiesSet();
+        return sessionFactoryBean.getObject();
+    }
+
+    @Bean
+    public PlatformTransactionManager transactionManager() throws IOException {
+        return new HibernateTransactionManager(sessionFactory());
+    }
+}
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 493, 497-498_
+
+## Вывод параметров в лог
+Для этого нужно в логгер добавить уровень логирования `org.hibernate.type` равный `debug` и `org.hibernate.type` равный `trace`<br/>
+К примеру, в logback.xml
+```xml
+<logger name="org.hibernate.SQL" level="debug"/>
+<logger name="org.hibernate.type" level="trace"/>
+```
+
+## Автогенерация таблиц БД
+Hibernate можно передать свойство `hibernate.hbm2ddl.auto`, чтобы автоматически экспортировать схему DDL<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 499_
+
 
 [Назад к Spring](Spring)
