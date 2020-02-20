@@ -127,6 +127,15 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 <logger name="org.hibernate.SQL" level="debug"/>
 <logger name="org.hibernate.type" level="trace"/>
 ```
+Вывод такой
+```
+    inner join
+        ship ship1_ 
+            on shipdetail0_.ship_id=ship1_.id 
+    where
+        shipdetail0_.fleet_unit_id=?
+18:46:06.598 [Test worker] TRACE o.h.t.d.s.BasicBinder - binding parameter [1] as [BIGINT] - [2]
+```
 
 ## Автогенерация таблиц БД
 Hibernate можно передать свойство `hibernate.hbm2ddl.auto`, чтобы автоматически экспортировать схему DDL<br/>
@@ -425,5 +434,60 @@ public FleetUnit findAllWithShipsById(Long id) {
 Но для передачи параметров запроса используется метод `.setParameter("id", id)`<br/>
 Если параметров несколько, то можно воспользоваться методом `setParameterList()`<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 515-516_
+
+## Вставка данных
+Вставка данных в Hibernate осуществляется просто.<br/>
+Единственная особенность состоит в извлечении первичного ключа, сгенерированного БД. В JDBC приходилось явно заявлять, что требуется извлечь сгенерированный ключ, передав экземпляр класса `KeyHolder` и получив из него ключ после выполнения операции вставки.<br/>
+А в Hibernate все эти действия не требуются. Hibernate извлекает ключ и заполняет объект предметной обасти после вставки.
+```java
+@Repository
+@Transactional
+public class CommandRankDao {
+    ...
+    public CommandRank save(CommandRank commandRank) {
+        sessionFactory.getCurrentSession()
+                .saveOrUpdate(commandRank);
+        return commandRank;
+    }
+}
+```
+В данном случае достаточно вызвать `Session.saveOrUpdate()`, который может использоваться для выполнения операций вставки и обновления.
+```java
+CommandRank commandRank = new CommandRank();
+commandRank.setName("Адмирал");
+dao.save(commandRank);
+System.out.println("commandRank.getId() = " + commandRank.getId());
+```
+После сохранения, у объекта появляется ID
+```
+commandRank.getId() = 3
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 517-518_
+
+## Каскадное обновление
+```java
+FleetUnit fleetUnit = dao.findAllWithShipsById(2L);
+logger.info("До удаления {}", fleetUnit);
+fleetUnit.getShips().remove(0);
+dao.save(fleetUnit);
+logger.info("После удаления {}", dao.findAllWithShipsById(2L));
+```
+```
+До удаления Разведывательная линия{мин. ранг: Линейный капитан, состав: [Небулон-Б 2(Эскортный фрегат) (8ед.)]}
+После удаления Разведывательная линия{мин. ранг: Линейный капитан, состав: []}
+```
+Как видно, корабль был удален. Его можно было так удалить, поскольку связи "один ко многим" можно передать атрибут `orphanRemoval = true`, который предписывает Hibernate, что все висящие записи в БД должны быть удалены<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 522-524_
+
+## Удаление
+Удаление в Hibernate происходит так же просто. Для этого достаточно вызвать метод `Session.elete()`
+```java
+sessionFactory.getCurrentSession()
+        .delete(commandRank);
+```
+Если выставлен `cascade = CascadeType.ALL`, будет также удалена вся связанная информация<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 524_
+
+## Формирование таблиц из классов сущностей
 
 [Назад к Spring](Spring)
