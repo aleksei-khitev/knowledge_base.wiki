@@ -15,6 +15,7 @@
 * [Конфигурация на Groovy](GroovyConfig)
 * [АОП](AOP)
 * [JDBC в Spring](JDBCinSpring)
+* [Hibernate в Spring](HibernateInSpring)
 
 ***
 
