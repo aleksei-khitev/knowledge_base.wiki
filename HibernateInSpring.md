@@ -17,7 +17,7 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## SessionFactory и ее конфигурация
 Основной принцип действия Hibernate опирается на интерфейс `Session`, который получается из `SessionFactory`, реализующей фабрику сеансов Hibernate<br/>
-[Пример]() с [ресурсами]() и [тестами]()
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/hibernate) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/hibernate) и [тестами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/hibernate/dao)
 ```xml
 <context:annotation-config />
 <context:component-scan base-package="ru.akhitev.kb.spring.hibernate" />
@@ -141,10 +141,47 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 * `@Temporal`. Преобразовывает дату и дает возможность получть в приложении доступ к свойству даты используя обычный `java.util.Date`. Нет в примере
 * `@Version`. Hibernate сообщается, что в данном случае требуется применить механизм оптимистичной блокировки, а для его управлени - атрибут `version`. Всякий раз, когда Hibernate  обновляет запись, она сравнивает версию экземпляра сущности с версией в БД. Если версии совпадают, значит данные раньше не обновлялись и Hibernate обновит данные и увеличит значение в столбце `version` на 1. Но если версии отличаются, то это означает, что кто-то уже обновил запись, и тогда Hibernate сгенерировует `StaleObjectStateException`, которое Spring преобразует в `HibernateOptimisticLockingFailureException`
 
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/hibernate) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/hibernate) и [тестами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/hibernate/dao)
+```java
+@Entity
+@Table(name = "command_rank")
+public class CommandRank {
+    private Long id;
+    private String name;
+    private int version;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    public Long getId() {
+        return id;
+    }
+
+    @Column(name = "name")
+    public String getName() {
+        return name;
+    }
+
+    @Version
+    @Column(name = "version")
+    public int getVersion() {
+        return version;
+    }
+
+    //setters
+
+    @Override
+    public String toString() { return name + '(' + id + ')'; }
+}
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 501_
 
 ## Опускание имен таблиц и колонок
 Имена таблиц и столбцов могут быть опущены, если имена классов сущностей и атрибутов совпадают с именами таблиц и столбцов
-_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 501_
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 501-502_
+
+## Один ко многим
+
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 504-505_
 
 [Назад к Spring](Spring)
