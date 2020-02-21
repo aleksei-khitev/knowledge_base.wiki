@@ -241,4 +241,56 @@ public void displayFleetUnitAndCommandRank() {
 Если выбираемые столбцы указаны в операторе JPQL явно, то JPA возвратит итератор, где каждый элемент представлен массивом объектов.<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 556-557_
 
+## Запрос с созданием экземпляра специального класса через конструктор
+При запрашивании результатов специального типа, JPA можно предписать сконструировать простой объект POJO непосредственно из каждой записи.
+```java
+public class FleetUnitAndCommandRank {
+    private String fleetUnitName;
+    private String commandRankName;
+
+    public FleetUnitAndCommandRank(String fleetUnitName, String commandRankName) {
+        this.fleetUnitName = fleetUnitName;
+        this.commandRankName = commandRankName;
+    }
+
+    @Override
+    public String toString() {
+        return fleetUnitName + " : " + commandRankName;
+    }
+}
+```
+```java
+@Transactional(readOnly = true)
+public void displayFleetUnitAndCommandRankViaConstructor() {
+    logger.info("List<FleetUnitAndCommandRank>:  {}", entityManager
+            .createQuery("select " +
+                    "new ru.akhitev.kb.spring.jpa.entity.FleetUnitAndCommandRank(fu.name, fu.commandRank.name) " +
+                    "from FleetUnit fu", FleetUnitAndCommandRank.class)
+            .getResultList());
+}
+```
+В операторе JPQL указывается ключевое слово `new` вместе с полностью уточненным именем класса, представляющего простой объект POJO и предназначенный для сохранения результатов. В качестве аргументов конструктора передаются выбираемые атрибуты.<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 558-560_
+
+## Вставка и обновление данных, EntityManager.persist() и merge()
+```java
+public FleetUnit save(FleetUnit fleetUnit) {
+    if (fleetUnit.getId() == null) {
+        entityManager.persist(fleetUnit);
+    } else {
+        entityManager.merge(fleetUnit);
+    }
+    return fleetUnit;
+}
+```
+В приведенном коде, вначале проверяется, является ли объект новым.<br/>
+Если `id == null`, значит это новы экземпляр сущности и будет вызван `EntityManager.persist()`. Когда вызывается `persist()`, диспетчер сущностей сохраняет сущность и делает ее управляемым экземпляром в контексте сохраняемости.<br/>
+Если же `id` существует, выполняется обновление и будет вызван `Entitymanager.merge()`. При вызове `merge()` диспетчер сущностей объединяет состояние сущности с текущим контекстом сохраняемости.<br/>
+При обновлении нужно быть внимательным. Если у связи сущности (к примеру, `@OneToMany`) стоит `orphanRemoval = true`, то удаленные объекты в коллекции удалться и в БД.<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 562-566_
+
+## Удаление, merge() перед remove()
+
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 566-567_
+
 [Назад к Spring](Spring)
