@@ -32,6 +32,133 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 * поиск диспетчера сущностей через JNDI
 * использование `LocalContainerEntityManagerFactoryBean`. Наиболее распространенный
 
-_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 538_
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/jpa) с [https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/jpa]() и с [тестами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/test/java/ru/akhitev/kb/spring/jpa/service)
+```xml
+<beans ...>
+    <context:annotation-config />
+    <context:component-scan base-package="ru.akhitev.kb.spring.jpa.service" />
+
+    <jdbc:embedded-database id="dataSource" type="H2">
+        <jdbc:script location="spring/hibernate/schema.sql" />
+        <jdbc:script location="spring/hibernate/data.sql" />
+    </jdbc:embedded-database>
+
+    <util:properties id="hibernateProperties">
+        ...
+    </util:properties>
+
+    <bean id="jpaVendorAdapter" class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter" />
+
+    <bean id="emf"
+          p:dataSource-ref="dataSource"
+          p:packagesToScan="ru.akhitev.kb.spring.jpa.entity"
+          p:jpaProperties-ref="hibernateProperties"
+          p:jpaVendorAdapter-ref="jpaVendorAdapter"
+          class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean" />
+
+    <bean id="transactionManager"
+          p:entityManagerFactory-ref="emf"
+          class="org.springframework.orm.jpa.JpaTransactionManager" />
+
+    <tx:annotation-driven />
+
+</beans>
+```
+Аналог на Java
+```java
+@Configuration
+@EnableTransactionManagement
+@ComponentScan(basePackageClasses = FleetUnitService.class)
+public class AppConfig {
+    private static Logger logger = LoggerFactory.getLogger(AppConfig.class);
+
+    @Bean
+    public DataSource dataSource() {
+        try {
+            return new EmbeddedDatabaseBuilder()
+                    .setType(EmbeddedDatabaseType.H2)
+                    .addScripts("spring/jpa/schema.sql", "spring/jpa/data.sql")
+                    .build();
+        } catch (Exception e) {
+            logger.error("", e);
+            return null;
+        }
+    }
+
+    @Bean
+    public JpaVendorAdapter jpaVendorAdapter() {
+        return new HibernateJpaVendorAdapter();
+    }
+
+    private Properties hibernateProperties() {
+        Properties properties = new Properties();
+        ...
+        return properties;
+    }
+
+    @Bean
+    public EntityManagerFactory entityManagerFactory() {
+        LocalContainerEntityManagerFactoryBean entityManagerFactory =
+                new LocalContainerEntityManagerFactoryBean();
+        entityManagerFactory.setPackagesToScan("ru.akhitev.kb.spring.jpa.entity");
+        entityManagerFactory.setDataSource(dataSource());
+        entityManagerFactory.setJpaVendorAdapter(jpaVendorAdapter());
+        entityManagerFactory.setJpaProperties(hibernateProperties());
+        entityManagerFactory.afterPropertiesSet();
+        return entityManagerFactory.getNativeEntityManagerFactory();
+    }
+
+    @Bean
+    public PlatformTransactionManager transactionManager() {
+        return new JpaTransactionManager(entityManagerFactory());
+    }
+}
+```
+В приведенных конфигурациях объявлено несколько компонентов Spring Bean, предназначенных для конфигурации `LocalContainerEntityManagerFactoryBean` вместе с Hibernate в качестве поставщика услуг сохраняемости.<br/>
+
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 538-542_
+
+## Аннотации сущностей Hibernate совместимы с JPA
+Аннотации преоборазований, применяемые при разборе Hibernate в Spring находятся в пакете `javax.persistence`, а значит они уже совместимы с JPA<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 543_
+
+## Сервис, EntityManager через @PersistenceContext
+```java
+@Service
+@Repository
+@Transactional
+public class FleetUnitService {
+    private static Logger logger = LoggerFactory.getLogger(FleetUnitService.class);
+    private final String ALL_FLEET_UNIT_NATIVE_QUERY = "select * from fleet_unit";
+    
+    @PersistenceContext
+    private EntityManager entityManager;
+    ...
+}
+```
+В данном классе применяется несколько аннотаций:
+* `Service` служит для обозначения данного класса как компонента Spring bean, который предоставляет услуги бизнес-логики другому уровню
+* `Repository` указывает на то, что в данном классе содержиться логика доступа к данным, а Spring предписывается преобразовыать характерные исключения  в иерархию исключний `DataAccessException`
+* `@Transactional` служит для определения требований к транзакциям
+
+Для внедрения `EntityManager` служит аннотация `@PersistenceContext`, которая является стандартной аннотацией JPA длявнедрения дисетчера сущностей.<br/>
+Если в приложении несколько единиц сохраняемости, можно добавть атрибут `unitName`.<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 544_
+
+## Native Query
+```java
+...
+public class FleetUnitService {
+    private final String ALL_FLEET_UNIT_NATIVE_QUERY = "select * from fleet_unit";
+    ...
+
+    @Transactional(readOnly = true)
+    public List<FleetUnit> findAllWithNativeQuery() {
+        return entityManager
+                .createNativeQuery(ALL_FLEET_UNIT_NATIVE_QUERY, FleetUnit.class)
+                .getResultList();
+    }
+}
+```
 
 [Назад к Spring](Spring)
