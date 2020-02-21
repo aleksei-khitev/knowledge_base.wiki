@@ -185,4 +185,38 @@ public List<FleetUnit> findAllWithNamedQuery() {
 В приведнном коде вызывается `createNamedQuery()`, которому передается имя запроса и ожидаемый тип возвращаемого результата<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 550_
 
+## JPA, Hibernate и выборка связи
+В отношении связей в спецификации JPA утверждается, что по умолчанию поставщки улуг сохраняемости должны немеделенно происзодить выборку связей.<br/>
+Но в реализации JPA, предоставлемой Hibernate .по умолчанию по-прежнему применяется стратегия отложенной выборки.<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 552_
+
+## Запрос с параметром
+```java
+...
+@NamedQueries({...,
+        @NamedQuery(name = FleetUnit.FIND_BY_ID,
+                query = "select fu from FleetUnit fu where fu.id = :id"),
+})
+public class FleetUnit {
+    public static final String FIND_BY_ID = "FleetUnit.findById";
+    ...
+}
+```
+```java
+@Transactional(readOnly = true)
+public FleetUnit findById(Long id) {
+    TypedQuery<FleetUnit> query = entityManager
+            .createNamedQuery(FleetUnit.FIND_BY_ID, FleetUnit.class);
+    query.setParameter("id", id);
+    return query.getSingleResult();
+}
+```
+Метод `EntityManager.createNamedQuery(String, Class)` вызывается для получения реализации интерфейса `TypedQuery<T>`, который гарантирует, что результат запроса должен относиться к указанному классу.<br/>
+Затем с помощью `TypedQuery<T>.setParameter()` устанавливаются значения именованных параметров в самом запросе.<br/>
+А при помощи `getSingleResult()` получаетсяодиночный результат<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 552-555_
+
+## Запрос нетипизированных результатов
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 556_
+
 [Назад к Spring](Spring)
