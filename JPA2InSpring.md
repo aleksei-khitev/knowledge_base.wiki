@@ -160,6 +160,8 @@ public class FleetUnitService {
     }
 }
 ```
+JPA поддерживает выполнение собственных запросов. Главное преимущество, которое дает в этом случае JPA заключается в преобразовании `ResultSet` в классы сущностей, преобразованных по принципу ORM<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 568_
 
 ## EntityManager.createNamedQuery()
 ```java
@@ -290,7 +292,27 @@ public FleetUnit save(FleetUnit fleetUnit) {
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 562-566_
 
 ## Удаление, merge() перед remove()
-
+```java
+public void delete(Ship ship) {
+    Ship mergedShip = entityManager.merge(ship);
+    entityManager.remove(mergedShip);
+}
+```
+Прежде всего в приведенном примере вызывается `merge()` для объединения состояний, а затем уже для объединенной сущности вызывается `remove()`<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 566-567_
+
+## Собственный запрос с преобразованием ResultSet
+Кроме преобразования объекта предметной области, можно передавать строку, обозначающую наименование преобразования `ResultSet`<br/>
+```java
+@SqlResultSetMapping(name = FleetUnit.FLEET_UNIT_NAME_AND_COMMAND_RANK_NAME,
+        entities = @EntityResult(entityClass = FleetUnitAndCommandRank.class))
+public class FleetUnit {...
+```
+Выглядет как то так. Класс должен бть сущностью.<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 569_
+
+## Criteria API
+
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 571_
 
 [Назад к Spring](Spring)
