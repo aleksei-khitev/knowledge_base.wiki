@@ -145,7 +145,7 @@ public class FleetUnitService {
 Если в приложении несколько единиц сохраняемости, можно добавть атрибут `unitName`.<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 544_
 
-## Native Query
+## EntityManager.createNativeQuery()
 ```java
 ...
 public class FleetUnitService {
@@ -160,5 +160,29 @@ public class FleetUnitService {
     }
 }
 ```
+
+## EntityManager.createNamedQuery()
+```java
+@Entity
+@Table(name = "fleet_unit")
+@NamedQueries({
+        @NamedQuery(name = FleetUnit.FIND_ALL,
+                query = "select fu from FleetUnit fu")
+})
+public class FleetUnit {
+    public static final String FIND_ALL = "FleetUnit.findAll";
+    ...
+}
+```
+```java
+@Transactional(readOnly = true)
+public List<FleetUnit> findAllWithNamedQuery() {
+    return entityManager
+            .createNamedQuery(FleetUnit.FIND_ALL, FleetUnit.class)
+            .getResultList();
+}
+```
+В приведнном коде вызывается `createNamedQuery()`, которому передается имя запроса и ожидаемый тип возвращаемого результата<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 550_
 
 [Назад к Spring](Spring)
