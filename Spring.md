@@ -17,6 +17,7 @@
 * [JDBC в Spring](JDBCinSpring)
 * [Hibernate в Spring](HibernateInSpring)
 * [JPA 2 в Spring](JPA2InSpring)
+* [Hibernate Envers](HibernateEnvers)
 
 ***
 
