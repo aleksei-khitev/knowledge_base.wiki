@@ -35,25 +35,6 @@ public interface FleetUnitRepo extends CrudRepository<FleetUnit, Long> {
     List<FleetUnit> findByName(String name);
 }
 ```
-```java
-@Service
-@Transactional
-public class FleetUnitService {
-    ...
-    @Autowired
-    private FleetUnitRepo repo;
-    ...
-    @Transactional(readOnly = true)
-    public Iterable<FleetUnit> findAllWithRepo() {
-        return repo.findAll();
-    }
-
-    @Transactional(readOnly = true)
-    public Iterable<FleetUnit> findByNameWithRepo(String name) {
-        return repo.findByName(name);
-    }
-}
-```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 580-581_
 
 ## Конфигурация Spring
@@ -82,5 +63,27 @@ public class AppConfig {
 В Java конфигурации единственным элементом конфигурации для активации Spring Data JPA является аннотация `@EnableJpaRepositories`. В этом случае, `EntityManager` и `TransactionManager` внедряются автоматически<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 580_
 
+## Использование репозитория
+```java
+@Service
+@Transactional
+public class FleetUnitService {
+    ...
+    @Autowired
+    private FleetUnitRepo repo;
+    ...
+    @Transactional(readOnly = true)
+    public Iterable<FleetUnit> findAllWithRepo() {
+        return repo.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public Iterable<FleetUnit> findByNameWithRepo(String name) {
+        return repo.findByName(name);
+    }
+}
+```
+Вместо `EntityManager` достаточно внедрить компонент `FleetUnitRepo`, сформированного на основании интерфеса `FleetUnitRepo`, а Spring Data JPA автоматически выполнит все необходимые низкоуровневые операции.<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 586_
 
 [Назад к JPA 2 в Spring](JPA2InSpring)
