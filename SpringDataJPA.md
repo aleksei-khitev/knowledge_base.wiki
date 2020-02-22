@@ -86,4 +86,41 @@ public class FleetUnitService {
 Вместо `EntityManager` достаточно внедрить компонент `FleetUnitRepo`, сформированного на основании интерфеса `FleetUnitRepo`, а Spring Data JPA автоматически выполнит все необходимые низкоуровневые операции.<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 586_
 
+## JpaRepository
+Помимо `CrudRepository` в Spring Data JPA имеется еще более развитый интерфейс `JpaRepository`, упрощающий создание репозиториев.<br/>
+В этом интерфейсе предоставляются методы для выполнения операций пакетной обработки, страничного обмена и сортировки
+```java
+@NoRepositoryBean
+public interface JpaRepository<T, ID> extends PagingAndSortingRepository<T, ID>, QueryByExampleExecutor<T> {
+	void flush();
+	<S extends T> S saveAndFlush(S entity);
+	void deleteInBatch(Iterable<T> entities);
+	void deleteAllInBatch();
+	T getOne(ID id);
+	//from parent interfaces
+}
+```
+```java
+public interface QueryByExampleExecutor<T> {
+	<S extends T> Optional<S> findOne(Example<S> example);
+	<S extends T> Iterable<S> findAll(Example<S> example);
+	<S extends T> Iterable<S> findAll(Example<S> example, Sort sort);
+	<S extends T> Page<S> findAll(Example<S> example, Pageable pageable);
+	<S extends T> long count(Example<S> example);
+	<S extends T> boolean exists(Example<S> example);
+}
+```
+```java
+@NoRepositoryBean
+public interface PagingAndSortingRepository<T, ID> extends CrudRepository<T, ID> {
+	Iterable<T> findAll(Sort sort);
+	Page<T> findAll(Pageable pageable);
+}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 587_
+
+## Специальные запросы Spring Boot JPA
+
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 589_
+
 [Назад к JPA 2 в Spring](JPA2InSpring)
