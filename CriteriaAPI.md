@@ -27,6 +27,25 @@ public abstract class FleetUnit_ {
 Класс метамодели снабжен аннотацией `@StaticMetamodel`, где указан атрибут преобразования класса сущности. В этом классе объявлены все атрибуты и связанные с ними типы данных<br/>
 Программировать и сопровождать такие классы метамоделей было затруднительно, но есть средства генерации классов метамоделей автоматически на основании преобразований,выполняемых JPA в классах сущностей.<br/>
 Такое инструментальное средства предоставляется в библиотеке [Hibernate Metamodel Generator](http://hibernate.org/orm/tooling/. Чтобы иметь классы пакета `org.hibernate.jpamodelgen` нужна зависимость `org.hibernate:hibernate-jpamodelgen:$hibernateVersion`<br/>
+Но до конца решить проблему сборки не удалось.
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 571_
+
+## Criteria API и IN
+[Baeldung](https://www.baeldung.com/jpa-criteria-api-in-expression)
+```java
+@Transactional(readOnly = true)
+public List<FleetUnit> findByFewNames(String... names) {
+    CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
+    CriteriaQuery<FleetUnit> criteriaQuery = criteriaBuilder.createQuery(FleetUnit.class);
+    Root<FleetUnit> fleetUnitRoot = criteriaQuery.from(FleetUnit.class);
+    CriteriaBuilder.In<String> inClause = criteriaBuilder.in(fleetUnitRoot.get("name"));
+    for (String name : names) {
+        inClause.value(name);
+    }
+    CriteriaQuery<FleetUnit> query = criteriaQuery.select(fleetUnitRoot).where(inClause);
+    return entityManager.createQuery(query).getResultList();
+}
+```
+
 
 [Назад к JPA 2 в Spring](JPA2InSpring)
