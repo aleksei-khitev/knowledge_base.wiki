@@ -310,11 +310,13 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
         entities = @EntityResult(entityClass = FleetUnitAndCommandRank.class))
 public class FleetUnit {...
 ```
+```java
+List<FleetUnitAndCommandRank> result = entityManager
+        .createNativeQuery("select fu.name, cr.name from fleet_unit fu" +
+                "join command_rank cr on cr.id = uf.minimum_command_rank_id", FLEET_UNIT_NAME_AND_COMMAND_RANK_NAME)
+        .getResultList();
+```
 Выглядет как то так. Класс должен бть сущностью.<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 569_
-
-## Criteria API
-
-_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 571_
 
 [Назад к Spring](Spring)
