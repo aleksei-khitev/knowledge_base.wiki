@@ -155,7 +155,7 @@ public class Ship extends AuditableEntity<Ship> {
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 596_
 
 ## Конфигурация для работы аудита
-Начиная со Spring 3.1 достаточно добавить в XML `<jpa:auditing/>` или в класс конфигурации `@EnableJpaAuditing(auditorAwareRef = "auditorAwareBean")`<br/>
+Начиная со Spring 3.1 достаточно добавить в XML `<jpa:auditing auditor-aware-ref="auditorAwareBean"/>` (несмотря на то, что этого атрибута нет в схеме) или в класс конфигурации `@EnableJpaAuditing(auditorAwareRef = "auditorAwareBean")`<br/>
 Сведения о пользователе предоставляет `auditorAwareBean`
 ```java
 @Component
