@@ -25,7 +25,62 @@ public interface CrudRepository<T, ID> extends Repository<T, ID> {
 	void deleteAll();
 }
 ```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 579-580_
+
+## Соглашение об именовании
+Одна из примечательных особенностей `Repository` в Spring Data состоит в соблюдении общего соглашения об именовании.<br/>
+Например, `findByName` или `findByShipClass`. К примеру, в случае с методом `findByShipClass` будет автоматически подготовлен запрос: `select s from Ship where s.shipClass :shipClass`
+```java
+public interface FleetUnitRepo extends CrudRepository<FleetUnit, Long> {
+    List<FleetUnit> findByName(String name);
+}
+```
+```java
+@Service
+@Transactional
+public class FleetUnitService {
+    ...
+    @Autowired
+    private FleetUnitRepo repo;
+    ...
+    @Transactional(readOnly = true)
+    public Iterable<FleetUnit> findAllWithRepo() {
+        return repo.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public Iterable<FleetUnit> findByNameWithRepo(String name) {
+        return repo.findByName(name);
+    }
+}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 580-581_
+
+## Конфигурация Spring
 Чтобы воспользоваться репозиторием, необходимо определить его в конфигурации Spring.
-_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 579-581_
+```xml
+<beans ...
+       xmlns:jpa="http://www.springframework.org/schema/data/jpa"
+       xsi:schemaLocation="...
+                           http://www.springframework.org/schema/data/jpa
+                           http://www.springframework.org/schema/data/jpa/spring-jpa.xsd">
+    ...
+    <jpa:repositories base-package="ru.akhitev.kb.spring.jpa.repo"
+                      entity-manager-factory-ref="emf"
+                      transaction-manager-ref="transactionManager" />
+
+</beans>
+```
+Сначала в файл конфигурации вводится пространство имен `jpa`<br/>
+Затем с помощью дескриптора `<jpa:repositories .../>` конфигурируется `Repository` в Spring Data JPA.
+```java
+@EnableJpaRepositories(basePackageClasses = FleetUnitRepo.class)
+public class AppConfig {
+    ...
+}
+```
+В Java конфигурации единственным элементом конфигурации для активации Spring Data JPA является аннотация `@EnableJpaRepositories`. В этом случае, `EntityManager` и `TransactionManager` внедряются автоматически<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 580_
+
 
 [Назад к JPA 2 в Spring](JPA2InSpring)
