@@ -1,6 +1,6 @@
 # JPA 2 в Spring
 * [Criteria API](CriteriaAPI)
-* [Spring Data JPA](SpringDataJPA)
+* [Spring Data JPA (включая аудит изменений в классе сущности)](SpringDataJPA)
 
 ## JPA
 Интерфейс JPA 2.1 поддерживает такие стандартные понятия, как контекст сохраняемости (аннотация `@PersistenceContext`), диспетчер сущностей (интерфейс `EntityManager`) и язык JPQL (Java Persistence Query Language).<br/>
