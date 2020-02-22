@@ -1,4 +1,6 @@
 # Spring Data JPA
+[Аудит изменений в классе сущности](EntityClassChangesAudit)
+
 ## О Spring Data JPA
 Spring Data JPA является подпроектом, разработанным в рамках проекта Spring Data.<br/>
 Главное предназначение проекта Spring Data JPA - предоставить дополнительные возможности для упрощения разработки приложений с помощью JPA.
@@ -120,7 +122,27 @@ public interface PagingAndSortingRepository<T, ID> extends CrudRepository<T, ID>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 587_
 
 ## Специальные запросы Spring Boot JPA
-
+В сложных приложениях могут потребоваться специальные запросы, которые нельзя автоматически вывести средствами Spring.<br/>
+В таком случае запрос должен быть явно определен с помощью аннотации `@Query`
+```java
+public interface FleetUnitRepo extends CrudRepository<FleetUnit, Long> {
+    ...
+    @Query("select fu " +
+            "from FleetUnit fu " +
+            "where fu.name like %:name% " +
+            "and fu.commandRank.name like %:commandRankName%")
+    List<FleetUnit> findByNameAndCommandRankName(@Param("name") String name,
+                                                        @Param("commandRankName") String commandRankName);
+}
+```
+В запросе присустсвуют параметры _name_ и _commandRankName_. Если именованный параметр называется таким же образом, как и аргумент метода, снабженного аннотацией `@Query`, то аннотация `@Param` не требуется.<br/>
+Но если аргумент называется  иначе, аннотация `@Param` требуется для того, чтобы сообщить Spring, что значение данного параметра дожно быть внедрено в именованный параметр запроса.
+```java
+@Transactional(readOnly = true)
+public List<FleetUnit> findByNameAndCommandRankNameWithSpecialQueryInRepo(String name, String commandRankName) {
+    return repo.findByNameAndCommandRankName(name, commandRankName);
+}
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 589_
 
 [Назад к JPA 2 в Spring](JPA2InSpring)
