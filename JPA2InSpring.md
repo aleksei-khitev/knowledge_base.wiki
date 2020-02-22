@@ -1,4 +1,6 @@
 # JPA 2 в Spring
+* [Criteria API](CriteriaAPI)
+
 ## JPA
 Интерфейс JPA 2.1 поддерживает такие стандартные понятия, как контекст сохраняемости (аннотация `@PersistenceContext`), диспетчер сущностей (интерфейс `EntityManager`) и язык JPQL (Java Persistence Query Language).<br/>
 такая стандартизация предоставляет возможность сменть поставзиков услуг JPA, в том числе Hibernate, EclipseLink, Oracle TopLink и Apache OpenJPA.
