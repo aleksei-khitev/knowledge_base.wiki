@@ -19,6 +19,41 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## Дополнительные таблицы для поддержки контроля версии сущностей
 Для поддержки котроля версий сущностей необходимо ввести ряд дополнительных таблиц. Прежде всего, для каждой таблицы, в которой будут контролироваться версии сущностей необходимо создать  соотвестсвующую таблицу предыстории.
+```sql
+CREATE TABLE ship_h (
+ id INT NOT NULL AUTO_INCREMENT,
+ type VARCHAR(50) NOT NULL,
+ ship_class VARCHAR(50) NOT NULL,
+ link VARCHAR(200) NOT NULL,
+ version INT NOT NULL DEFAULT 0,
+ audit_revision INT NOT NULL,
+ action_type INT,
+ audit_revision_end INT,
+ audit_revision_end_ts TIMESTAMP,
+ UNIQUE uq_ship_h_1 (type, ship_class),
+ PRIMARY KEY(id)
+);
+```
+| Столбец | Тип | ОПисание |
+| ---- | ---- | ---- |
+| AUDIT_REVISION | INT | Начальная версия записи предыстории |
+| ACTION_TYPE | INT | Тип действия со следующими возможными значениями:<br/>0 - ввод<br/>1 - модификация<br/>2 - удаление |
+| AUDIT_REVISION_END | INT | Конечная версия записи предыстории |
+| AUDIT_REVISION_END_TS | TIMESTAMP | Ометка времени, когда была обновлена кончная версия |
+
+Для отслеживания номера версии и отметки времени, когда она была создана, в Hibernate Envers требуется еще одна таблица, которая должна называться `REVINFO`
+```sql
+CREATE TABLE revinfo (
+ revtstmp BIGINT NOT NULL,
+ rev INT NOT NULL AUTO_INCREMENT,
+ PRIMARY KEY(revtstmp, rev)
+);
+```
+Стобец `REV` служит для хранения номера каждой версии, который автоматически инкрементируется при создании новой записи в таблице прредыстории, а в `REVSTSMP` сохраняется отметка времени<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 605_
+
+## Конфигурирование EntityManagerFactory для контроля версий
+Hibernate Envers реализован в форме приемников EJB, которые могут быть сконфигурированы в компоненте Spring Bean типа  `LocalContainerEntityManagerFactoryBean`<br/>
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 605_
 
 [Назад к Spring](Spring)
