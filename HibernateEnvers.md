@@ -54,6 +54,37 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 
 ## Конфигурирование EntityManagerFactory для контроля версий
 Hibernate Envers реализован в форме приемников EJB, которые могут быть сконфигурированы в компоненте Spring Bean типа  `LocalContainerEntityManagerFactoryBean`<br/>
-_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 605_
+В `hibernateProperties()` нужно добавить следующие свойства:
+```java
+    private Properties hibernateProperties() {
+        ...
+        properties.put("org.hibernate.envers.audit_table_suffix", "_H");
+        properties.put("org.hibernate.envers.revision_field_name", "AUDIT_REVISION");
+        properties.put("org.hibernate.envers.revision_type_field_name", "ACTION_TYPE");
+        properties.put("org.hibernate.envers.audit_strategy", "org.hibernate.envers.strategy.ValidityAuditStrategy");
+        properties.put("org.hibernate.envers.audit_strategy_validity_end_rev_field_name", "AUDIT_REVISION_END");
+        properties.put("org.hibernate.envers.audit_strategy_validity_store_revend_timestamp", "True");
+        properties.put("org.hibernate.envers.audit_strategy_validity_revend_timestamp_field_name",
+                "AUDIT_REVISION_END_TS");
+        ...
+    }
+```
+| Свойство | Описание |
+| --- | --- |
+| `audit_table_suffix` | |
+| | |
+| | |
+| | |
+| | |
+| | |
+| | |
+| | |
+
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 605-610_
+
+## Приемник сообщений
+Приемник сообщений аудита в Hibernate Envers (`AuditEventListener`) присоединяется к различным событиям сохраняемости. Этот приемник перехватывает события после вставки, обновления или удаления и сохраняет копии моментального снимка класса сущности в таблице предыстории перед обновлением.<br/>
+Приемник присоединяется также к событиям обновления связей (pre-collection-update, pre-collection-remove, pre-collection-recreate)
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 609_
 
 [Назад к Spring](Spring)
