@@ -1,6 +1,17 @@
 # Spring Boot для JPA
-##
+## Стартовая библиотека для поддержки JPA в Spring Boot
+`"org.springframework.boot:spring-boot-starter-data-jpa:$bootVersion"`<br/>
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 615_
 
-_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 297_
+## Определение сущностей и репозиториев
+Достаточно определить сущности с помощью аннотаций и создать репозитории.<br/>
+Все остальное Spring Boot сделает сам. Разве что, в _application.properties_ нужно добавить строку `spring.jpa.hibernate.ddl-auto=update`, чтобы Spring Boot не создавал базу из сущностей, а использовал сценарии.
+```properties
+spring.datasource.schema=db/schema.sql
+spring.datasource.data=db/data.sql
+spring.datasource.initialize=true
+spring.jpa.hibernate.ddl-auto=update
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 617-620_
 
 [Назад к Spring Boot](SpringBoot)
