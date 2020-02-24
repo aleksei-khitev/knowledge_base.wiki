@@ -77,4 +77,31 @@ dependencies {
 }
 ```
 
+## CommandLineRunner
+Если основной класс реализует интерфейс `CommandLineRunner`, Spring Boot выполнит метод `run()`<br/>
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring_boot/src/main/java/ru/akhitev/kb/spring_boot/jpa)
+```java
+@SpringBootApplication(scanBasePackageClasses = Application.class)
+public class Application implements CommandLineRunner {
+    private static Logger logger = LoggerFactory.getLogger(Application.class);
+
+    @Autowired
+    private FleetUnitRepo fleetUnitRepo;
+
+    @Autowired
+    private ShipRepo shipRepo;
+
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+
+    @Override
+    public void run(String... args) throws Exception {
+        logger.info("fleet units: {}", fleetUnitRepo.findAll());
+        logger.info("ships: {}", shipRepo.findAll());
+    }
+}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 621_
+
 [Назад к Spring](Spring)
