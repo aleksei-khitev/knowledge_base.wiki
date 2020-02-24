@@ -71,16 +71,47 @@ Hibernate Envers реализован в форме приемников EJB, к
 ```
 | Свойство | Описание |
 | --- | --- |
-| `audit_table_suffix` | |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
+| `audit_table_suffix` | Суффикс имени таблицы для сущности с контролируемыми версиями |
+| `revision_field_name` | Для хранения номера версии |
+| `revision_type_field_name` | Тип действия обновления |
+| `audit_strategy` | СТартеги аудита |
+| `audit_strategy_validity_end_rev_field_name` | Для хранения номера конечной версии |
+| `audit_strategy_validity_store_revend_timestamp` | Следует ли сохранять отметки времени при обновлении |
+| `audit_strategy_validity_revend_timestamp_field_name` | Для хранения метки времени |
 
+Для включения аудита для сущности, достаточно добавить ей аннотацию `@Audited`<br/>
+Если некоторые поля следует исключить из аудита, то их нужно пометить аннотацией `@NotAudited`<br/>
+```java
+@Entity
+@Table(name = "ship")
+@Audited
+public class Ship {
+    ...
+}
+```
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 605-610_
+
+## AuditReader
+Чтобы получить `AuditReader`, нужно воспользоваться `AuditReaderFactory` и передать ему `EntityManager` или `SessionFactory`<br/>
+Полсле получения `AuditReader` можно вызвать метод `find()` для извлечения экземпляра сущности с конкретной версией<br/>
+[Пример](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/java/ru/akhitev/kb/spring/envers) с [ресурсами](https://github.com/aleksei-khitev/knowledge_base/tree/master/spring/src/main/resources/spring/envers)
+```java
+public static void main(String[] args) {
+    ApplicationContext context = new AnnotationConfigApplicationContext(DbConf.class);
+
+    ShipService shipService = context.getBean(ShipService.class);
+    Ship ship = new Ship();
+    ship.setType("aaaa");
+    ship.setShipClass("bbbb");
+    ship.setLink("cccc");
+    shipService.save(ship);
+    ship.setShipClass("arrrrv");
+    shipService.save(ship);
+    logger.info("Actual value: {}", shipService.getById(ship.getId()));
+    logger.info("Value of revision 1: {}", shipService.findShipByRevision(ship.getId(), 1));
+}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 612_
 
 ## Приемник сообщений
 Приемник сообщений аудита в Hibernate Envers (`AuditEventListener`) присоединяется к различным событиям сохраняемости. Этот приемник перехватывает события после вставки, обновления или удаления и сохраняет копии моментального снимка класса сущности в таблице предыстории перед обновлением.<br/>
