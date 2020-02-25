@@ -39,4 +39,57 @@ _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для
 и другие
 _Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 628_
 
+## ACID, TransactionDefinition, PlatformTransactionManager
+Транзакци обладают четырьмя хорошо известными свойсвтами:
+* atomicity (атомарность)
+* consistency (согласованность)
+* isolation (изолированность)
+* durability (долговечность)
+
+За их поддержку отвечают транзакционные ресурсы<br/>
+Контролировать ACID транзакции нельзя, но можно контролировать ее распространение и время расространения, а также настроить в конфигурации доступность транзакции только для чтения и задавать уровень изоляции<br/>
+Все эит установки инкапсулированы в интерфейсе `TransactionDefinition`
+```java
+public interface TransactionDefinition {
+	int PROPAGATION_REQUIRED = 0;
+	int PROPAGATION_SUPPORTS = 1;
+	int PROPAGATION_MANDATORY = 2;
+	int PROPAGATION_REQUIRES_NEW = 3;
+	int PROPAGATION_NOT_SUPPORTED = 4;
+	int PROPAGATION_NEVER = 5;
+	int PROPAGATION_NESTED = 6;
+	int ISOLATION_DEFAULT = -1;
+	int ISOLATION_READ_UNCOMMITTED = Connection.TRANSACTION_READ_UNCOMMITTED;
+	int ISOLATION_READ_COMMITTED = Connection.TRANSACTION_READ_COMMITTED;
+	int ISOLATION_REPEATABLE_READ = Connection.TRANSACTION_REPEATABLE_READ;
+	int ISOLATION_SERIALIZABLE = Connection.TRANSACTION_SERIALIZABLE;
+	int TIMEOUT_DEFAULT = -1;
+	int getPropagationBehavior();
+	int getIsolationLevel();
+	int getTimeout();
+	boolean isReadOnly();
+	@Nullable String getName();
+}
+```
+Этот интерфейс применяется в главном интерфейсе `PlatformTransactionManager` для поддержки транзакций.
+```java
+public interface PlatformTransactionManager {
+	TransactionStatus getTransaction(@Nullable TransactionDefinition definition) throws TransactionException;
+	void commit(TransactionStatus status) throws TransactionException;
+	void rollback(TransactionStatus status) throws TransactionException;
+}
+```
+Базовый метод `getTransaction()` получает `TransactionDefinition` в качестве аргумента и возвращает `TransactionStatus`. Последний служит для контроля выполнения транзакции
+```java
+public interface TransactionStatus extends SavepointManager, Flushable {
+	boolean isNewTransaction();
+	boolean hasSavepoint();
+	void setRollbackOnly();
+	boolean isRollbackOnly();
+	@Override void flush();
+	boolean isCompleted();
+}
+```
+_Козмина Ю., Харроп Р., Шефер К., Хо К., Spring 5 для профессионалов. Стр. 629_
+
 [Назад к Spring](Spring)
