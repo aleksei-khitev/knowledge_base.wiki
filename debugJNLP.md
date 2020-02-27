@@ -8,5 +8,5 @@
 #!/bin/sh
 export JAVAWS_TRACE_NATIVE=1
 export JAVAWS_VM_ARGS="-Xdebug -Xnoagent -Djava.compiler=NONE -Xrunjdwp:transport=dt_socket,address=8989,server=y,suspend=n"
-javaws ./your.jnlp
+javaws -wait ./your.jnlp
 ```
