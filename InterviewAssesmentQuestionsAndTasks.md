@@ -288,6 +288,20 @@ Stream API поддерживает множество паралельных о
 * `parallel` Вернуть параллельный стрим, если стрим уже параллельный, то может вернуть самого себя
 * `sequential` Вернуть последовательный стрим, если стрим уже последовательный, то может вернуть самого себя
 
+## Pessimistic and  optimistic locking
+### Optimistic Locking
+In order to use optimistic locking, we need to have an entity including a property with `@Version` annotation. While using it, each transaction that reads data holds the value of the version property.<br/>
+Before the transaction wants to make an update, it checks the version property again.<br/>
+If the value has changed in the meantime an `OptimisticLockException` is thrown. Otherwise, the transaction commits the update and increments a value version property. 
+### Pessimistic Locking
+JPA specification defines three pessimistic lock modes which we're going to discuss:
+* PESSIMISTIC_READ – allows us to obtain a shared lock and prevent the data from being updated or deleted
+* PESSIMISTIC_WRITE – allows us to obtain an exclusive lock and prevent the data from being read, updated or deleted
+* PESSIMISTIC_FORCE_INCREMENT – works like PESSIMISTIC_WRITE and it additionally increments a version attribute of a versioned entity
+
+https://www.baeldung.com/jpa-pessimistic-locking
+https://www.baeldung.com/jpa-optimistic-locking
+
 ## Pre-Assessment
 * уровни изоляции транзакций
 * Pessimistic and  optimistic locking
