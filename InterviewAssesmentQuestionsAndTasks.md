@@ -270,13 +270,23 @@ Stream API поддерживает множество паралельных о
 * `mapToInt`, `mapToDouble`, `mapToLong` Аналог map, но возвращает числовой стрим 
 * `flatMap`, `flatMapToInt`, `flatMapToDouble`, `flatMapToLong` Похоже на map, но может создавать из одного элемента несколько
 ### Терминальные методы
-* `findFirst`
-* `findAny`
-* `collect`
+* `findFirst`, `findAny`
+* `collect`, `toArray`
 * `count`
-* `anyMatch`, `noneMatch`
-* `allMatch`
-* `min`
+* `anyMatch`, `noneMatch`, `allMatch`
+* `min`, `max`
+* `forEach`, `forEachOrdered`
+* `reduce` Позволяет выполнять агрегатные функции на всей коллекцией и возвращать один результат
+
+### Дополнительные методы у числовых стримов
+* `sum`
+* `average`
+* `mapToObj`
+
+### Дополнительные методы связанные с паралельностью
+* `isParallel`
+* `parallel` Вернуть параллельный стрим, если стрим уже параллельный, то может вернуть самого себя
+* `sequential` Вернуть последовательный стрим, если стрим уже последовательный, то может вернуть самого себя
 
 ## Pre-Assessment
 * уровни изоляции транзакций
