@@ -340,6 +340,104 @@ query.getResultList()
 | `PROPAGATION_NEVER` | Всегда выполняется без транзакций, даже если имеется активная транзакция.<br/>Если же активная транзакция существет, генерируется исключение |
 | `PROPAGATION_NESTED` | Выполняется во вложенной транзакции, если существет актинвая транзакция.<br/>А если транзакция отсутствует, то выполняется так, как будто установлено значение `PROPAGATION_REQUIRED` |
 
+## BeanFactory
+В этом примере используется DefaultListableBeanFactory в качестве одной из двух основных реализаций интерфейса BeanFactory, предоставляемых в Spring, а данные типа BeanDefinition читаются из XML средствами класса XmlBeanDefinitionReader
+```java
+    public static void main(String[] args) {
+        DefaultListableBeanFactory factory = new DefaultListableBeanFactory();
+        XmlBeanDefinitionReader beanDefinitionReader = new XmlBeanDefinitionReader(factory);
+        beanDefinitionReader.loadBeanDefinitions(new ClassPathResource(XML_CONFIG));
+        BountyHunter bountyHunter = factory.getBean("Boba Fet", BountyHunter.class);
+        System.out.println(bountyHunter.status());
+    }
+```
+
+## BeanDefinition
+```
+Generic bean:
+class [ru.akhitev.kb.spring.bean_factory_example.BobaFet];
+scope=; abstract=false; lazyInit=false; autowireMode=0; dependencyCheck=0;
+autowireCandidate=true; primary=false; factoryBeanName=null; factoryMethodName=null;
+initMethodName=null; destroyMethodName=null;
+defined in class path resource [spring/bean_factory_example/bean-factory-example-cfg.xml]
+```
+
+## ApplicationContext
+Интерфейс ApplicationContext расширяет интерфейс BeanFactory, дополнительно к внедрению зависимостей включает:
+* транзакции
+* АОП
+* интернационализация
+* публикация и обработка событий в приложениях
+* доступ к ресурсам и управление ими
+* дополнительные интерфейсы жизненного цикла
+* улучшенное автоматическое конфигурирование компонентов инфраструктуры
+
+## component-scan и ComponentScan
+```xml
+    <context:component-scan
+            base-package="ru.akhitev.kb.spring.component_scan_xml_example.ships">
+        <context:exclude-filter type="assignable"
+                                expression="ru.akhitev.kb.spring.component_scan_xml_example.ships.Victory"/>
+    </context:component-scan>
+```
+```java
+@Configuration
+@ComponentScan(basePackages = "ru.akhitev.kb.spring.component_scan_xml_example.ships",
+        excludeFilters = {@ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = Victory.class) })
+public class MobileGroupJavaConfig {
+```
+## Сочетание конфигураций на Java и в XML
+```java
+@Configuration
+@ImportResource("spring/java_config_example/beans.xml")
+public class MapConfig {
+    ...
+}
+```
+`@Import` если другой класс
+## Вложение одного контекста 
+```java
+GenericXmlApplicationContext childContext = new GenericXmlApplicationContext();
+childContext.load("spring/parent_context/child.xml");
+childContext.setParent(parentContext);
+childContext.refresh();
+```
+## задать имя Spring Bean
+`@Component("Agamemnon")`, в `@Bean`, можно воспользоватьс атрибутом `name`
+## depends-on, @DependsOn
+`depends-on="someBean"`, `@DependsOn("someBean")`<br/>
+В том случае, если в одном компоненте может быть получен другой компонент без автосвязывания, а через context.getBean(...), получаемый компонент может быть не готов
+## Режимы втосвязывания
+`<bean id="unitByName" autowire="byName"`
+
+* **byName** - Spring пытается связать каждое свойство с одноименным компонентом Spring bean
+* **byType** - Spring пытаетсясвязатькаждое свойство целевого компонента Spring Bean с компонентом того же самого типа
+* **constructor** - действует, как `byType`, за исключением того, что зависимости внедряются в нем через конструкторы, а не методы установки. Spring пытается обнаружить совпадение с как можно большим числом аргументов в конструкторе. Так, если у компонента Spring Bean имеются 2 конструктора, причем первый из принимает `String`, а второй - `String` и `Integer`, а в контексте есть компоненты Spring Bean типа `String` и `Integer`, то Spring использует конструктор с двумя аргументами
+* **default** - Spring автоматически делает выбор между `constructor` и `byType`. Если у компонента Spring Bean есть конструктор по умолчанию (без аргументов), то Spring выберет `byType`, а иначе - `constructor`
+* **no** - выбирается по умолчанию
+## Атрибут primary
+```xml
+<bean id="Agamemnon" class="ru.akhitev.kb.spring.primary.OmegaDestroyer" primary="true" />
+<bean id="Agrippa" class="ru.akhitev.kb.spring.primary.OmegaDestroyer" />
+```
+```java
+@Component
+@Primary
+public class Agamemnon implements OmegaDestroyer  {}
+```
+## Qualifier для выбора одного из компонентов
+```java
+@Component
+@Primary
+public class Agamemnon implements OmegaDestroyer {}
+@Component
+public class Agrippa implements OmegaDestroyer {}
+@Component
+public class PatrolMission {
+    @Autowired
+    @Qualifier("agrippa")
+    private OmegaDestroyer destroyer;
+```
 
 ## Pre-Assessment
 * уровни изоляции транзакций
