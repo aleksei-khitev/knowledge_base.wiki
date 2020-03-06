@@ -492,7 +492,95 @@ public class UpdatedByKenobiMessageBeacon implements MethodReplacer {
 ```
 ## life cycle
 ![](https://raw.githubusercontent.com/aleksei-khitev/knowledge_base/master/spring-bean-lifecycle.png)
-Помимо `init-method` может быть `default-init-method`
+Помимо `init-method` может быть `default-init-method`<br/>
+В java `@Bean(initMethod = "init")`
+
+## Уничтожение компонентов
+через `context.getDefaultListableBeanFactory().destroySingletons();`<br/>
+он же вызывается при `AbstractApplicationContext.close();`<br/>
+Чтобы не вызывать явно, `AbstractApplicationContext.registerShutdownHook();`
+так вызовутся `destroy-method`-ы. в java `@Bean(initMethod = "init", destroyMethod = "deconstruct")`
+
+## ...Aware
+```java
+public class User implements BeanNameAware {
+    @Override public void setBeanName(String name) {...}
+```
+```java
+public class RobotCleanerLauncher implements ApplicationContextAware {
+    @Override public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {...}
+```
+
+## Фабрики
+```java
+public class KuatShipYard implements FactoryBean<ISD> {
+    @Override public ISD getObject() throws Exception { return new ISD();}
+    @Override public Class<?> getObjectType() { return ISD.class; }
+}
+```
+```xml
+<bean id="reinforcement" c:isd-ref="kuatShipYard"
+      class="ru.akhitev.kb.spring.life_cycle.factory_bean.Reinforcement" />
+```
+Чтоб получить не объект, а саму фабрику, `context.getBean("&kuatShipYard")`
+## Атрибуты factory-bean и factory-method
+Иногда требуется получить экземпляры компонентов Java Bean, предоставляемых сторонним приложением, не поддерживающим Spring.
+## PropertyEditor
+```java
+public class CraftSummaryPropertyEditor extends PropertyEditorSupport {
+    @Override
+    public void setAsText(String text) throws IllegalArgumentException {...}
+}
+```
+```xml
+<bean name="customEditorConfigurer"
+      class="org.springframework.beans.factory.config.CustomEditorConfigurer">
+    <property name="customEditors">
+        <map>
+            <entry key="ru.akhitev.kb.spring.propert_editor.CraftSummary"
+                   value="ru.akhitev.kb.spring.propert_editor.CraftSummaryPropertyEditor"/>
+        </map>
+    </property>
+</bean>
+
+<bean id="character" class="ru.akhitev.kb.spring.propert_editor.Character" c:_0="Эндемеон">
+    <constructor-arg><list>
+            <value>р_т6к6</value>
+        </list></constructor-arg>
+</bean>
+```
+## MessageSource
+```xml
+<bean id="messageSource"
+      class="org.springframework.context.support.ResourceBundleMessageSource"
+      p:basenames-ref="basenames" />
+
+<util:list id="basenames">
+    <value>ships</value>
+    <value>messages</value>
+</util:list>
+```
+```
+# В messages_en.properties
+departure={0} has departed to {1}
+```
+```java
+System.out.println(context.getMessage("arrived", new Object[]{"Devastator"}, english));
+```
+## Event'ы
+```java
+public class Player implements ApplicationListener<BattleGroundEvent> {
+    @Override
+    public void onApplicationEvent(BattleGroundEvent event) {...}
+}
+```
+```java
+public class BattleGround implements ApplicationContextAware {
+    public void fight() {...
+        context.publishEvent(new BattleGroundEvent(this, BattleGroundEvent.Type.STOP));
+    ...}
+}
+```
 
 ## Pre-Assessment
 * уровни изоляции транзакций
