@@ -621,6 +621,231 @@ beans {
     myCharacters(Roster, players: [endemeon, emeon])
 }
 ```
+## понятия АОП
+* **advice** Фрагмнт кода, который должен выполняться в отдельной точке соединения
+* **pointcut** Совокупность точек соединения, предназначенная для определения момента, когда следует выполнить совет
+* **aspect** Сочетания совета и срезов, инкапсулированных в классе
+## Ограничение на объекты для АОП
+Для реализации АОП в Spring невозможно снабдить советом оконченые классы, поскольку они не могут быть расширены, а следовательно, их нельзя заместить. Оконченый класс нельзя заместить и в том случае, есои он не реализует интерфейс
+## Две реализации в Spring
+* По умолчанию, если целевой объект, снабженный советом, реализует какой-нибудь интерфейс, для получения экземпляров заместителей целевого объекта в Spring будет использован динамический заместитель JDK.
+* Но если целевой объект, снабженный советом, не реализует интерфейс, то для получения экземпляров заместителей будет применяться библиотека CGLIB
+## jdbctemplate и свой ExceptionTranslator
+```java
+public class MySQLErrorCodesTranslator extends SQLErrorCodeSQLExceptionTranslator {
+    @Override
+    protected DataAccessException customTranslate(String task, String sql, SQLException sqlEx) {...}
+}
+```
+```java
+jdbcTemplate.setExceptionTranslator(mySQLErrorCodesTranslator);
+```
+## jdbc. после вставки получить ID
+в `preparedStatement()` второй параметр `Statement.RETURN_GENERATED_KEYS`. Получить у `statement` сгенерированные ID через `statement.getGeneratedKeys()`
+```java
+Class.forName("com.mysql.cj.jdbc.Driver");
+connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/fleet?useSSL=true",
+                "commander", "commander_123");
+PreparedStatement statement =
+        connection.prepareStatement("insert into fleet_unit(name) values(?)",
+                Statement.RETURN_GENERATED_KEYS);
+statement.setString(1, fleetUnit.getName());
+statement.execute();
+
+ResultSet generatedKeys = statement.getGeneratedKeys();
+if (generatedKeys.next()) {
+    fleetUnit.setId(generatedKeys.getLong(1));
+}
+statement.close();
+```
+## DataSource и Connection
+`DataSource` предоставляет реализации `Connection` и управляет ими.
+```xml
+<bean name="dataSource"
+      p:driverClassName="${jdbc.driverClassName}"
+      p:url="${jdbc.url}"
+      p:username="${jdbc.user_name}"
+      p:password="${jdbc.password}"
+      class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+</bean>
+```
+```java
+    @Bean
+    @Lazy
+    public DataSource dataSource() {
+        try {
+            SimpleDriverDataSource dataSource
+                    = new SimpleDriverDataSource();
+            Class<? extends Driver> driver = (Class<? extends Driver>) Class.forName(driverClassName);
+            dataSource.setDriverClass(driver);
+            dataSource.setUrl(url);
+            dataSource.setUsername(userName);
+            dataSource.setPassword(password);
+            return dataSource;
+        } catch (ClassNotFoundException e) {
+            logger.error("", e);
+            return null;
+        }
+    }
+```
+```java
+connection = dataSource.getConnection();
+```
+## JdbcTemplate
+```java
+jdbcTemplate = new JdbcTemplate();
+jdbcTemplate.setDataSource(dataSource);
+jdbcTemplate.queryForObject("select name from fleet_unit where id = ?",
+                objects,
+                String.class);
+```
+## NamedParameterJdbcTemplate
+```java
+new NamedParameterJdbcTemplate(dataSource());
+Map<String, Object> parameters = new HashMap<>();
+        parameters.put("id", id);
+        return namedParameterJdbcTemplate.queryForObject("select name from ship where id = :id",
+                parameters,
+                String.class);
+```
+## RowMapper
+```java
+public class ShipDao {
+    ...
+    public List<Ship> findAll() {
+        return namedParameterJdbcTemplate.query("select * from ship", new ShipRowMapper());
+    }
+    ...
+    private static final class ShipRowMapper implements RowMapper<Ship> {
+
+        @Override
+        public Ship mapRow(ResultSet rs, int rowNum) throws SQLException {
+            Ship ship = new Ship();...
+            return ship;
+        }
+    }
+}
+```
+## ResultSetExtractor
+```java
+public class FleetUnitDao implements InitializingBean {
+    ...
+    public List<FleetUnit> findAllWithShips() {
+        return jdbcTemplate.query("select f.id as f_id, f.name as fleet_unit_name, " +
+                "s.id as ship_id, s.name as ship_name, s.fleet_unit_id, s.type, s.ship_class " +
+                "from fleet_unit f " +
+                "left join ship s on f.id = s.fleet_unit_id", new FLeetUnitResultSetExtractor());
+    }
+    ...
+    public static final class FLeetUnitResultSetExtractor implements ResultSetExtractor<List<FleetUnit>> {
+
+        @Override
+        public List<FleetUnit> extractData(ResultSet rs) throws SQLException, DataAccessException {
+            Map<Long, FleetUnit> map = new HashMap<>();
+            FleetUnit fleetUnit = null;
+            while (rs.next()) {
+                Long id = rs.getLong("f_id");
+                fleetUnit = map.get(id);
+                if (fleetUnit == null) {
+                    fleetUnit = new FleetUnit();
+                    fleetUnit.setId(id);...
+                    map.put(id, fleetUnit);
+                }
+                long shipId = rs.getLong("ship_id");
+                if (shipId > 0) {
+                    Ship ship = new Ship();
+                    ship.setId(shipId);...
+                }
+            }
+            return new ArrayList<>(map.values());
+        }
+    }
+}
+```
+## @Repository
+@Repository - одна из разновидносте @Component, предназначенная для определения компонентов Spring Bean, выполняющих операции над БД.
+Эта аннотация указыват на то, что снабженный ею класс представляет собой информационное хранилище, первоначально определенное как "механизм инкапсуляции поведения при сохранении, извлечении и поиске информации, эмулирующий коллекцию объектов", как поясняется в книге Domain-Driven Design Эрика Эванса.
+Аннотация @Repository предписывает Spring преобразовывать исключения, возникающие при обработке запросов SQL в более удобную для приложения иерархию исключений DataAccessException, поддерживаемую в Spring
+## MappingSqlQuery
+```java
+public class SelectAllFleetUnits extends MappingSqlQuery<FleetUnit> {
+    private static final String QUERY = "select * from fleet_unit";
+
+    public SelectAllFleetUnits(DataSource dataSource) {
+        super(dataSource, QUERY);
+    }
+
+    @Override
+    protected FleetUnit mapRow(ResultSet rs, int rowNum) throws SQLException {
+        FleetUnit fleetUnit = new FleetUnit();...
+        return fleetUnit;
+    }
+}
+...
+@Repository
+public class FleetUnitDao implements InitializingBean {...
+    public List<FleetUnit> findAll() {
+        return selectAllFleetUnits.execute();
+    }...
+}
+```
+## MappingSqlQuery с параметром
+```java
+public class SelectFleetUnitNameById extends MappingSqlQuery<String> {
+    private static final String QUERY = "select name from fleet_unit where id = :id";
+
+    public SelectFleetUnitNameById(DataSource dataSource) {
+        super(dataSource, QUERY);
+        super.declareParameter(new SqlParameter("id", Types.INTEGER));
+    }
+
+    @Override
+    protected String mapRow(ResultSet rs, int rowNum) throws SQLException {... }
+}
+...
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("id", id);
+        List<String> names = selectFleetUnitNameById.executeByNamedParam(parameters);
+```
+## SqlUpdate
+```java
+public class UpdateFleetUnits extends SqlUpdate {
+    private static final String QUERY = "update fleet_unit set name=:new_name where id=:id";
+
+    public UpdateFleetUnits(DataSource dataSource) {
+        super(dataSource, QUERY);
+        super.declareParameter(new SqlParameter("id", INTEGER));
+        super.declareParameter(new SqlParameter("new_name", VARCHAR));
+        compile();
+    }
+}
+...
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("id", id);
+        parameters.put("new_name", newName);
+        updateFleetUnits.updateByNamedParam(parameters);
+```
+## Извлечение сгенерированного ключа
+```java
+public class InsertFleetUnit extends SqlUpdate {
+    private static final String QUERY = "insert into fleet_unit(name) values(:name);";
+
+    public InsertFleetUnit(DataSource dataSource) {
+        super(dataSource, QUERY);
+        super.declareParameter(new SqlParameter("name", VARCHAR));
+        super.setGeneratedKeysColumnNames("id");
+        super.setReturnGeneratedKeys(true);
+    }
+}
+...
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("name", fleetUnit.getName());
+        KeyHolder keyHolder = new GeneratedKeyHolder();
+        insertFleetUnit.updateByNamedParam(parameters, keyHolder);
+        fleetUnit.setId(keyHolder.getKey().longValue());
+```
+
+
 
 ## Pre-Assessment
 * обзор существующих приложений для мониторинга
