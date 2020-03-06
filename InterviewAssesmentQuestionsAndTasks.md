@@ -844,8 +844,346 @@ public class InsertFleetUnit extends SqlUpdate {
         insertFleetUnit.updateByNamedParam(parameters, keyHolder);
         fleetUnit.setId(keyHolder.getKey().longValue());
 ```
+## Hibernate SessionFactory
+```xml
+<util:properties id="hibernateProperties">
+    <prop key="hibernate.dialect">org.hibernate.dialect.H2Dialect</prop>
+    <prop key="hibernate.max_fetch_depth">3</prop>
+    <prop key="hibernate.jdbc.fetch_size">50</prop>
+    <prop key="hibernate.jdbc.batch_size">10</prop>
+    <prop key="hibernate.hbm2ddl.auto">update</prop>
+    <prop key="hibernate.use_sql_comments">true</prop>
+    <prop key="hibernate.show_sql">true</prop>
+    <prop key="hibernate.format_sql">true</prop>
+    <prop key="hibernate.use_sql_comments">true</prop>
+</util:properties>
 
+<bean id="sessionFactory"
+      p:dataSource-ref="dataSource"
+      p:packagesToScan="ru.akhitev.kb.spring.hibernate.entity"
+      p:hibernateProperties-ref="hibernateProperties"
+      class="org.springframework.orm.hibernate5.LocalSessionFactoryBean" />
 
+<bean id="transactionManager"
+      p:sessionFactory-ref="sessionFactory"
+      class="org.springframework.orm.hibernate5.HibernateTransactionManager" />
+```
+## Автогенерация таблиц БД
+Свйосвто `hibernate.hbm2ddl.auto`
+## Entity
+```java
+@Entity
+@Table(name = "command_rank")
+public class CommandRank {
+    private Long id;
+    private String name;
+    private int version;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    public Long getId() {
+        return id;
+    }
+
+    @Column(name = "name")
+    public String getName() {
+        return name;
+    }
+
+    @Version
+    @Column(name = "version")
+    public int getVersion() {
+        return version;
+    }
+}
+```
+## Один ко многим
+```java
+@Entity
+@Table(name = "command_rank")
+public class CommandRank {
+    ...
+    @OneToMany(mappedBy = "commandRank",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true,
+            fetch = FetchType.EAGER)
+    public List<FleetUnit> getFleetUnitsToCommand() {
+        return fleetUnitsToCommand;
+    }
+    ...
+}
+...
+@Entity
+@Table(name = "fleet_unit")
+public class FleetUnit {
+    ...
+    @ManyToOne
+    @JoinColumn(name = "minimum_command_rank_id")
+    public CommandRank getCommandRank() {
+        return commandRank;
+    }
+    ...
+}
+```
+## Многие ко многим
+```java
+@Entity
+@Table(name = "fleet_unit")
+public class FleetUnit {
+    ...
+    @ManyToMany
+    @JoinTable(name = "fleet_unit_ship",
+            joinColumns = @JoinColumn(name = "fleet_unit_id"),
+            inverseJoinColumns = @JoinColumn(name = "ship_id"))
+    public List<Ship> getShips() {
+        return ships;
+    }
+    ...
+}
+```
+## @EmbeddedId
+```java
+@Embeddable
+public class FleetUnitShipEmbeddedId implements Serializable {
+    private FleetUnit fleetUnit;
+    private Ship ship;
+
+    @ManyToOne
+    @JoinColumn(name = "fleet_unit_id", insertable = false, updatable = false)
+    public FleetUnit getFleetUnit() {
+        return fleetUnit;
+    }
+
+    @ManyToOne
+    @JoinColumn(name = "ship_id", insertable = false, updatable = false)
+    public Ship getShip() {
+        return ship;
+    }
+
+    //setters
+}
+...
+@Entity
+@Table(name = "fleet_unit_ship")
+public class FleetUnitShipDetails {
+    private FleetUnitShipEmbeddedId id;
+    private Integer count;
+
+    @EmbeddedId
+    public FleetUnitShipEmbeddedId getId() {
+        return id;
+    }
+
+    @Column(name = "ship_count")
+    public Integer getCount() {
+        return count;
+    }
+...
+}
+```
+## createQuery
+`sessionFactory.getCurrentSession().createQuery("from CommandRank cr").list();`
+## NamedQuery
+```java
+@Entity
+@Table(name = "fleet_unit")
+@NamedQueries({
+        @NamedQuery(name="FleetUnit.findAllWithShips",
+            query = "select distinct fu from FleetUnit fu " +
+                    "left join fetch fu.ships s " +
+                    "left join fetch fu.commandRank")
+})
+public class FleetUnit {
+```
+`return sessionFactory.getCurrentSession().getNamedQuery("FleetUnit.findAllWithShips").list();`
+## @NamedQuery с параметром
+```java
+        @NamedQuery(name = "FleetUnit.findAllWithShipsById",
+             query = "select distinct fu from FleetUnit fu " +
+                     "left join fetch fu.ships s " +
+                     "left join fetch fu.commandRank " +
+                     "where fu.id = :id")
+```
+```java
+    return (FleetUnit) sessionFactory.getCurrentSession()
+            .getNamedQuery("FleetUnit.findAllWithShipsById")
+            .setParameter("id", id)
+            .uniqueResult();
+```
+## Вставка
+`sessionFactory.getCurrentSession().saveOrUpdate(commandRank);`
+## JPA EntityManagerFactory
+```java
+    @Bean
+    public EntityManagerFactory entityManagerFactory() {
+        LocalContainerEntityManagerFactoryBean entityManagerFactory =
+                new LocalContainerEntityManagerFactoryBean();
+        entityManagerFactory.setPackagesToScan("ru.akhitev.kb.spring.jpa.entity");
+        entityManagerFactory.setDataSource(dataSource());
+        entityManagerFactory.setJpaVendorAdapter(jpaVendorAdapter());
+        entityManagerFactory.setJpaProperties(hibernateProperties());
+        entityManagerFactory.afterPropertiesSet();
+        return entityManagerFactory.getNativeEntityManagerFactory();
+    }
+```
+## Получение EntityManager
+```java
+@Service
+@Repository
+@Transactional
+public class FleetUnitService {
+    @PersistenceContext
+    private EntityManager entityManager;
+```
+## EntityManager.createNativeQuery
+```java
+        return entityManager
+                .createNativeQuery(ALL_FLEET_UNIT_NATIVE_QUERY, FleetUnit.class)
+                .getResultList();
+```
+## Запрос нетипизированных результатов
+```java
+@Transactional(readOnly = true)
+public void displayFleetUnitAndCommandRank() {
+    List result = entityManager
+            .createQuery("select fu.name, fu.commandRank.name from FleetUnit fu ")
+            .getResultList();
+    for (Iterator i = result.iterator(); i.hasNext(); ) {
+        Object[] values = (Object[]) i.next();
+        logger.info(values[0] + ": " + values[1]);
+    }
+}
+```
+## Вставка и обновление
+```java
+public FleetUnit save(FleetUnit fleetUnit) {
+    if (fleetUnit.getId() == null) {
+        entityManager.persist(fleetUnit);
+    } else {
+        entityManager.merge(fleetUnit);
+    }
+    return fleetUnit;
+}
+```
+## Удаление
+```java
+public void delete(Ship ship) {
+    Ship mergedShip = entityManager.merge(ship);
+    entityManager.remove(mergedShip);
+}
+```
+## Criteria API и IN
+```java
+@Transactional(readOnly = true)
+public List<FleetUnit> findByFewNames(String... names) {
+    CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
+    CriteriaQuery<FleetUnit> criteriaQuery = criteriaBuilder.createQuery(FleetUnit.class);
+    Root<FleetUnit> fleetUnitRoot = criteriaQuery.from(FleetUnit.class);
+    CriteriaBuilder.In<String> inClause = criteriaBuilder.in(fleetUnitRoot.get("name"));
+    for (String name : names) {
+        inClause.value(name);
+    }
+    CriteriaQuery<FleetUnit> query = criteriaQuery.select(fleetUnitRoot).where(inClause);
+    return entityManager.createQuery(query).getResultList();
+}
+```
+## Аудит изменений
+```java
+@EntityListeners(AuditingEntityListener.class)
+public class FleetUnit {
+    ...
+    @CreatedBy
+    @Column(name = "created_by")
+    private String createdBy;
+
+    @CreatedDate
+    @Column(name = "created_date")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date createdDate;
+
+    @LastModifiedBy
+    @Column(name = "last_modified_by")
+    private String lastModifiedBy;
+
+    @CreatedDate
+    @Column(name = "last_modified_date")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date lastModifiedDate;
+```
+```java
+@Component
+public class AuditorAwareBean implements AuditorAware<String> {
+    @Override
+    public Optional<String> getCurrentAuditor() {
+        return Optional.of("someUserName");
+    }
+}
+```
+```java
+@EnableJpaAuditing(auditorAwareRef = "auditorAwareBean")
+public class AppConfig {
+```
+## Аудит к нескольким сущностям
+```java
+@MappedSuperclass
+@EntityListeners(AuditingEntityListener.class)
+public abstract class AuditableEntity<U> implements Serializable {
+    @CreatedBy
+    @Column(name = "created_by")
+    private String createdBy;
+
+    @CreatedDate
+    @Column(name = "created_date")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date createdDate;
+
+    @LastModifiedBy
+    @Column(name = "last_modified_by")
+    private String lastModifiedBy;
+
+    @CreatedDate
+    @Column(name = "last_modified_date")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date lastModifiedDate;
+```
+```java
+@Entity
+@Table(name = "ship")
+public class Ship extends AuditableEntity<Ship> {
+    ...
+}
+```
+## Hibernate Envers
+```sql
+CREATE TABLE ship_h (
+ id INT NOT NULL AUTO_INCREMENT,
+ type VARCHAR(50) NOT NULL,
+ ship_class VARCHAR(50) NOT NULL,
+ link VARCHAR(200) NOT NULL,
+ version INT NOT NULL DEFAULT 0,
+ audit_revision INT NOT NULL,
+ action_type INT,
+ audit_revision_end INT,
+ audit_revision_end_ts TIMESTAMP,
+ UNIQUE uq_ship_h_1 (type, ship_class),
+ PRIMARY KEY(id)
+);
+```
+```java
+    private Properties hibernateProperties() {
+        ...
+        properties.put("org.hibernate.envers.audit_table_suffix", "_H");
+        properties.put("org.hibernate.envers.revision_field_name", "AUDIT_REVISION");
+        properties.put("org.hibernate.envers.revision_type_field_name", "ACTION_TYPE");
+        properties.put("org.hibernate.envers.audit_strategy", "org.hibernate.envers.strategy.ValidityAuditStrategy");
+        properties.put("org.hibernate.envers.audit_strategy_validity_end_rev_field_name", "AUDIT_REVISION_END");
+        properties.put("org.hibernate.envers.audit_strategy_validity_store_revend_timestamp", "True");
+        properties.put("org.hibernate.envers.audit_strategy_validity_revend_timestamp_field_name",
+                "AUDIT_REVISION_END_TS");
+        ...
+    }
+```
 
 ## Pre-Assessment
 * обзор существующих приложений для мониторинга
@@ -856,17 +1194,8 @@ public class InsertFleetUnit extends SqlUpdate {
 Сколько вариантов числа из 4 цифр включая 0?<br/>
 И Если они не должны повторяться?
 ## Happens before
-## ACID
-## Блокировки транзакций к БД
-## Транзакционная целостность
-## Серииалзиция
-Какими способами можно сериализовать объекты?<br/>
-Зачем?
-## Исключение в другом потоке
-## Перимущества ConcurrentHashMap
 ## Memory Model
 ## Битовое представление -1
-## Может ли быть hash() отрицательным?
 ## Можно ли автовайрить бины друг в друга и все сломать?
 ## LazyInitException
 ## Методы Throwable
