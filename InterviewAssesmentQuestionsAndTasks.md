@@ -1183,9 +1183,77 @@ CREATE TABLE ship_h (
         ...
     }
 ```
+## ForkJoinFramework
+Инфраструктура Fork/Join Framework улучшает многопоточное программирование двумя способами:
+* упрощает создание и использование нескольких потоков
+* автоматизирует использование нескольких процессоров (при использовании Fork/Join Framework приложениям позволяется автоматически масштабировать количество доступных процессоров)
 
-## Pre-Assessment
-* обзор существующих приложений для мониторинга
+`RecursieAction`, `RecursiveTask<V>`<br/>
+ForkJoinPool управляет выполнением своих потоков, используя поток захвата задачи (work-stealing).
+Каждый рабочий поток поддерживает очередь задач. Если очередь одного потока оказывается пустой, то она возьмет задачу от другого потока. Это способствует повышению производительности и помогает поддерживать баланс нагрузки.<br/>
+Как правило Fork / Join Framework применяет стратегию "разделяй и властвуй"., лежащую в основе рекурсии.<br/>
+Стратегия "разделяй и властвуй" подразумевает разделение адач на подзадачи, пока их размер не станет достаточно маленьким для последовательной обработки.<br/>
+```java
+class CrowdToRaidGroupsTask extends RecursiveTask<Integer> implements GroupToRaidDivider {...
+    @Override
+    protected Integer compute() {
+        if (underRaidGroupMateLimit(crowd)) {
+            ...
+        } else {
+            ...
+            // Запуск подзадач ветвления
+            firstPartTask.fork();
+            secondPartTask.fork();
+
+            // Ожидание заверения и получение результата
+            Integer firstPartGroupsNumber = firstPartTask.join();
+            Integer secondPartGroupsNumber = secondPartTask.join();
+            return firstPartGroupsNumber + secondPartGroupsNumber;
+        }
+    }...
+}
+```
+## CompletableFuture
+### Отличие get() и join()
+```java
+public class CompletableFuture<T> implements Future<T>, CompletionStage<T> {
+    ...
+    public T get() throws InterruptedException, ExecutionException {...}
+    ...
+    /** ...
+     * @throws CompletionException if this future completed
+     * exceptionally or a completion computation threw an exception
+     */
+    public T join() {...}
+    ...
+}
+```
+### Отмена выполнения
+```java
+lineFromTooSlowSource.cancel(true);
+        lineFromTooSlowSource.join();
+```
+### runAsync(...) и supplyAsync(...)
+Методы runAsync(...) полезны, если возвращать ничего не нужно<br/>
+Методы supplyAsync(...) возвращают объект, получая его от заданного поставщика Supplier<br/>
+### thenRun(), thenApply(), thenAccept(), thenCompose(), thenCombine()
+* thenRun(...), когда нет ничего на входи и на выходе
+* thenApply(...), когда ожидается какой то возврат
+* theAccept(...), когда есть что то на входе, но нет на выходе
+* thenCompose(). Аргументом для thenCompose() является функция, которая принимает результат первого объекта Future и преобразует его в выход для второго.
+* thenCombine(). Метод thenCombine() принимает Future и BiFunction, причем результаты обоих Future доступны в функции, выислящей результат.
+### allOf(), anyOf()
+### Обработка исключений
+```java
+CompletableFuture<Integer> future = CompletableFuture
+        .supplyAsync(() -> {
+            throw new RuntimeException("error in async running");
+        }).handle((obj, err) -> {
+            System.out.print(err.getMessage());
+            return 10;
+        });
+```
+
 
 ## Сложности алгоритмов
 ![](https://camo.githubusercontent.com/70e21c78e4d641614e704c74846912cfab42b718/68747470733a2f2f6873746f2e6f72672f66696c65732f3336342f6437652f3431392f33363464376534313930376534353362386536303132386364616334353964632e706e67)
