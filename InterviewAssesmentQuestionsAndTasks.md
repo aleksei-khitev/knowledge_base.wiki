@@ -226,6 +226,7 @@ High Cohesion твердит, что класс должен стараться 
 * availability — любой запрос к распределённой системе завершается корректным откликом, однако без гарантии, что ответы всех узлов системы совпадают;
 * partition tolerance — расщепление распределённой системы на несколько изолированных секций не приводит к некорректности отклика от каждой из секций.
 ![](https://i.stack.imgur.com/RAOBl.png)
+![](https://hsto.org/getpro/habr/post_images/5ea/6e0/5c6/5ea6e05c6e882b2c695570a487f7f1d0.gif)
 CAP - это, по сути, континуум, по которому BASE и ACID находятся на противоположных концах<br/>
 * ACID focuses on Consistency and availability.
 * BASE focuses on Partition tolerance and availability and throws consistency out the window.
