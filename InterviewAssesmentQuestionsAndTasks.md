@@ -438,6 +438,61 @@ public class PatrolMission {
     @Qualifier("agrippa")
     private OmegaDestroyer destroyer;
 ```
+## @Value
+С помощью аннотации @Value можно определить внедряемое значение.<br/>
+Помимо внедрения простых символьных строк, можно воспользоваться языком SpEL
+```java
+    public MessageBeam(@Value("#{message}") String message) {
+        this.message = message;
+    }
+```
+## @Autowired только в одном конструкторе!
+## Коллекции
+```xml
+<map><entry key="Nebulon-B 2"><value>6</value></entry>...</map>
+<set><value>Зоркий</value>...</set>
+<util:map id="scoutLineShips"
+map-class="java.util.HashMap" key-type="java.lang.String" value-type="java.lang.Integer"><entry key="Nebulon-B 2" value="6" />...</util:map>
+```
+```java
+    @Resource(name = "scoutLineShips")
+    private Map<String, Integer> ships;
+```
+## Основная причина внедрения через метод поиска
+Внедрение зависимостей через метод поиска позволяет объявить в singleton'е, что ему требуется неодиночная зависимость и что он будет получать новый экземпляр неодиночного компонента Spring Beans всякий раз, когда ему приходится взаимодействовать с ним, не прибегая к реализации любого характерного для Spring интерфейса
+```xml
+    <bean id="correctTurboLaser" class="ru.akhitev.kb.spring.lookup_method.CorrectTurboLaserTurret">
+        <lookup-method name="getNewShellBelt" bean="shellBelt" />
+    </bean>
+```
+```java
+@Component
+public abstract class CorrectTL50 implements MachineGun {
+    @Lookup
+    public abstract MachineGunBelt getNewShellBelt();
+...}
+```
+## Проведение замены. MethodReplacer
+```xml
+<bean id="jediTempleMessageBeaconReplacer"
+      class="ru.akhitev.kb.spring.replace_method.UpdatedByKenobiMessageBeacon"/>
+<bean id="replacementTarget"
+      class="ru.akhitev.kb.spring.replace_method.JediTempleMessageBeacon">
+    <replaced-method name="getMessage" replacer="jediTempleMessageBeaconReplacer"/>
+</bean>
+```
+```java
+public class UpdatedByKenobiMessageBeacon implements MethodReplacer {
+    @Override
+    public Object reimplement(Object obj, Method method, Object[] args) throws Throwable {
+        ...
+    }
+...
+}
+```
+## life cycle
+![](https://raw.githubusercontent.com/aleksei-khitev/knowledge_base/master/spring-bean-lifecycle.png)
+Помимо `init-method` может быть `default-init-method`
 
 ## Pre-Assessment
 * уровни изоляции транзакций
