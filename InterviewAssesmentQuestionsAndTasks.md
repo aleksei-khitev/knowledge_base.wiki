@@ -294,18 +294,55 @@ Stream API поддерживает множество паралельных о
 In order to use optimistic locking, we need to have an entity including a property with `@Version` annotation. While using it, each transaction that reads data holds the value of the version property.<br/>
 Before the transaction wants to make an update, it checks the version property again.<br/>
 If the value has changed in the meantime an `OptimisticLockException` is thrown. Otherwise, the transaction commits the update and increments a value version property. 
+```java
+@Version
+@Column(name = "version")
+public int getVersion() {
+     return version;
+}
+```
 ### Pessimistic Locking
 JPA specification defines three pessimistic lock modes which we're going to discuss:
 * PESSIMISTIC_READ – allows us to obtain a shared lock and prevent the data from being updated or deleted
 * PESSIMISTIC_WRITE – allows us to obtain an exclusive lock and prevent the data from being read, updated or deleted
 * PESSIMISTIC_FORCE_INCREMENT – works like PESSIMISTIC_WRITE and it additionally increments a version attribute of a versioned entity
+```java
+entityManager.find(Student.class, studentId, LockModeType.PESSIMISTIC_READ);
+```
+```java
+Query query = entityManager.createQuery("from Student where studentId = :studentId");
+query.setParameter("studentId", studentId);
+query.setLockMode(LockModeType.PESSIMISTIC_WRITE);
+query.getResultList()
+```
+## ACID
+* atomicity (атомарность). никакая транзакция не будет зафиксирована в системе частично.
+* consistency (согласованность). каждая успешная транзакция по определению фиксирует только допустимые результаты
+* isolation (изолированность). Во время выполнения транзакции параллельные транзакции не должны оказывать влияния на её результат
+* durability (долговечность). если пользователь получил подтверждение от системы, что транзакция выполнена, он может быть уверен, что сделанные им изменения не будут отменены из-за какого-либо сбоя. 
 
-https://www.baeldung.com/jpa-pessimistic-locking
-https://www.baeldung.com/jpa-optimistic-locking
+## Уровни изоляции
+| Уровень изоляции | Описание |
+| --- | --- |
+| `ISOLATION_DEFAULT` | Стандартный уровень изоляции базового информационного хранилища |
+| `ISOLATION_READ_UNCOMMITTED` |  Самый низкий, на котором транзакцию едва ли можно назвать таковой, поскольку на нем доступны данные, модифицированные в других незавершенных транзакциях |
+| `ISOLATION_READ_COMMITTED` | Стандартны уровень изоляции в большинстве БД.<br/>На эом уровне гарантируется, что нельзя читать  данные, которые еще не зафиксированы в текущей транзакции. Но данные, прочитанные в одной транзакции могут быть обновлены в других. |
+| `ISOLATION_REPEATABLE_READ` | Более строгий уровень, чем `ISOLATION_READ_COMMITTED`.<br/>На этом уровне гарантируется, что после выборки данных можно произвести повторную выборку, по крайней мере, того же самого набора данных.<br/>Если же новые данные были введены в других транзакциях, вновь введенные данные могут быть извлечены |
+| `ISOLATION_SERIALIZABLE` | Самый дорогостоящий и надежный уровень.<br/>На этом уровне все транзакции трактуются как выполняемые последовательно одна за другой |
+## Режим распространения
+| Режим распространения | Описание |
+| --- | --- |
+| `PROPAGATION_REQUIRED` | Поддерживает транзакцию, если она уже существует.<br/>А если транзакция отсутствует, то начинается новая транзакция |
+| `PROPAGATION_SUPPORTS` | Поддерживает транзакцию, если она уже существет.<br/>А если транзакция отсутствует,то выполнение осуществляется без транзакции |
+| `PROPAGATION_MANDATORY` | Поддерживает транзакцию, если она уже существет<br/>А если активная транзакция отсутствует, то генерирует исключение |
+| `PROPAGATION_REQUIRES_NEW` | Всегда начинает новую транзакцию.<br/>Если активная транзакция уже существет, она приостанавливается |
+| `PROPAGATION_NOT_SUPPORTED` | Не поддерживает выполнение с активной транзакцией.<br/>Всегда выполняется без транзакций и приостанавливает любые существующие транзакции |
+| `PROPAGATION_NEVER` | Всегда выполняется без транзакций, даже если имеется активная транзакция.<br/>Если же активная транзакция существет, генерируется исключение |
+| `PROPAGATION_NESTED` | Выполняется во вложенной транзакции, если существет актинвая транзакция.<br/>А если транзакция отсутствует, то выполняется так, как будто установлено значение `PROPAGATION_REQUIRED` |
+
 
 ## Pre-Assessment
 * уровни изоляции транзакций
-* Pessimistic and  optimistic locking
 * обзор существующих приложений для мониторинга
 * структуры данных
 * сложность алгоритмов
