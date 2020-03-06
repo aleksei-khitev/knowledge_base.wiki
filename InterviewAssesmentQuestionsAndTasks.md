@@ -581,12 +581,49 @@ public class BattleGround implements ApplicationContextAware {
     ...}
 }
 ```
+## Profiles
+```xml
+<beans ...
+       profile="ВКО" >
+```
+```java
+@Configuration
+@Profile("archeAge")
+public class ArcheAge {
+```
+Активация<br/>
+передав аргумент `-Dspring.profiles.active="archeAge"` в VM optons.
+```java
+context.getEnvironment().setActiveProfiles("lotro");
+context.load("spring/profiles/*.xml");
+context.refresh();
+```
+## @PropertySource, property-placeholder, Environment
+```xml
+<context:property-placeholder
+    location="spring/environment_properties_injection/infrastructure.properties" />
+```
+```java
+@Configuration
+@PropertySources({
+        @PropertySource("classpath:spring/environment_properties_injection/infrastructure.properties"),
+        @PropertySource("classpath:spring/environment_properties_injection/user.properties")
+})
+public class Launcher {
+```
+Получение через `context.getEnvironment().getProperty("transmission.address")`<br/>
+или `@Value("${transmission.address}"`
+## Groovy conf
+```groovy
+beans {
+    endemeon(Player, name: "Endemeon", level: 170)
+    emeon(Player, name: "Emeon", level: 45)
+    myCharacters(Roster, players: [endemeon, emeon])
+}
+```
 
 ## Pre-Assessment
-* уровни изоляции транзакций
 * обзор существующих приложений для мониторинга
-* структуры данных
-* сложность алгоритмов
 
 ## Сложности алгоритмов
 ![](https://camo.githubusercontent.com/70e21c78e4d641614e704c74846912cfab42b718/68747470733a2f2f6873746f2e6f72672f66696c65732f3336342f6437652f3431392f33363464376534313930376534353362386536303132386364616334353964632e706e67)
