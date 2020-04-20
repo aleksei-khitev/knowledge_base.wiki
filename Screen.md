@@ -1,0 +1,13 @@
+# Screen
+## Создать Screen
+```sh
+screen -S akhitev
+```
+
+## Подключиться к существующему screen'у
+```sh
+screen -r akhitev
+```
+
+## Отключиться от screen'а
+`Ctrl`+`A` и после этого `D`
