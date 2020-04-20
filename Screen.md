@@ -11,3 +11,5 @@ screen -r akhitev
 
 ## Отключиться от screen'а
 `Ctrl`+`A` и после этого `D`
+
+[Назад к Linux](linux)
