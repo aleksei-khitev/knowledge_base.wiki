@@ -12,4 +12,9 @@ screen -r akhitev
 ## Отключиться от screen'а
 `Ctrl`+`A` и после этого `D`
 
+## Просмотреть список существующих screen'ов
+```sh
+screen -ls
+```
+
 [Назад к Linux](linux)
