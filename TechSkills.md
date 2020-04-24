@@ -11,6 +11,7 @@
 ## JS
 * [NodeJS](NodeJS)
 * [ReactJS](ReactJS)
+* [HTML5 File API в Chrome](Html5FileApiChrome)
 
 ## Administarting, DevOpsing
 * [Linux](linux)
