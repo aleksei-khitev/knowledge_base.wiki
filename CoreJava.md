@@ -28,5 +28,6 @@
 * [Создание jar](ArchivingJar)
 * [Запуск класса из jar с зависимостями и дебагом из консоли](JavaClassFromJarWithDependenciesFromConsoleWithDebuggingLaunching)
 * [Подключение к JNLP  дебагом](debugJNLP)
+* [Запуск неподписанных JNLP с security all](UnsignJnlpWithSecurityAllLaunch)
 
 [Назад к Tech Skills](TechSkills)
