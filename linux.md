@@ -6,4 +6,7 @@
 * [Open Connect and it's DNS](OpenConnectDNS)
 * [LOTRO + Steam + Proton](LotroSteamProton)
 
+# Если посла установки Ubuntu не залогиниться
+Убрать автозапуск
+
 [Назад к Tech Skills](TechSkills)
