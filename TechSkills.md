@@ -5,6 +5,7 @@
 * [Java 8 Refactorings](Java8Refactorings)
 * [Java Enterprise Edition 8](JEE8)
 * [Java 9](Java9)
+* [Java 11](Java11)
 * [Средства профилирования, снятия и анализа heap/thread dump Java](HeapThreadDumpAnalyzersProfilers)
 * [Spring](Spring)
 
