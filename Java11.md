@@ -19,4 +19,69 @@
 </plugin>
 ```
 
+## Миграция на новый HttpClient
+Было
+```java
+private void request(String url, Object inputObject) throws MalformedURLException, IOException, JAXBException {
+
+    URL obj = new URL(url);
+    HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+
+
+    con.setRequestMethod("POST");
+    con.setRequestProperty("User-Agent", "Mozilla/5.0");
+    con.setRequestProperty("Accept-Language", "en-US,en;q=0.5");
+    con.setRequestProperty("Content-Type", "application/xml");
+
+    String urlParameters = "input=\n" + xmlObjectToString(inputObject);
+    con.setDoOutput(true);
+    DataOutputStream wr = new DataOutputStream(con.getOutputStream());
+    wr.writeBytes(urlParameters);
+    wr.flush();
+    wr.close();
+
+    int responseCode = con.getResponseCode();
+    System.out.println("\nSending 'POST' request to URL : " + url);
+    System.out.println("Post parameters : " + urlParameters);
+    System.out.println("Response Code : " + responseCode);
+
+    BufferedReader in = new BufferedReader(
+            new InputStreamReader(con.getInputStream()));
+    String inputLine;
+    StringBuilder response = new StringBuilder();
+
+    while ((inputLine = in.readLine()) != null) {
+        response.append(inputLine);
+    }
+    in.close();
+
+    //print result
+    System.out.println(response.toString());
+}
+```
+Стало:
+```java
+private void request(String url, Object inputObject) throws IOException, JAXBException, InterruptedException {
+
+    HttpClient httpClient = HttpClient.newHttpClient();
+    URI uri = URI.create(url);
+    String urlParameters = "input=\n" + xmlObjectToString(inputObject);
+    HttpRequest httpRequest = HttpRequest.newBuilder(uri)
+            .POST(HttpRequest.BodyPublishers.ofString(urlParameters))
+            .setHeader("User-Agent", "Mozilla/5.0")
+            .setHeader("Accept-Language", "en-US,en;q=0.5")
+            .setHeader("Content-Type", "application/xml")
+            .build();
+    HttpResponse<String> httpResponse = httpClient.send(httpRequest, HttpResponse.BodyHandlers.ofString());
+    int responseCode = httpResponse.statusCode();
+    System.out.println("\nSending 'POST' request to URL : " + url);
+    System.out.println("Post parameters : " + urlParameters);
+    System.out.println("Response Code : " + responseCode);
+    System.out.println(httpResponse.toString());
+}
+```
+[Статья на DZone](https://dzone.com/articles/java-11-standardized-http-client-api)<br/>
+[Статья на AnthonyBruno](https://anthonybruno.dev/2019/01/16/A-quick-look-at-java-11%27s-HttpClient.html)<br/>
+[Статья на Mkyong](https://mkyong.com/java/java-11-httpclient-examples/)
+
 [Назад к TechSkills](TechSkills)
