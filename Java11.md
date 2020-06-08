@@ -84,4 +84,7 @@ private void request(String url, Object inputObject) throws IOException, JAXBExc
 [Статья на AnthonyBruno](https://anthonybruno.dev/2019/01/16/A-quick-look-at-java-11%27s-HttpClient.html)<br/>
 [Статья на Mkyong](https://mkyong.com/java/java-11-httpclient-examples/)
 
+## Замена ConfigurableEmbededServletContainer при обновлении Spring Boot
+[Ссылка](https://stackoverflow.com/questions/49406779/embeddedservletcontainercustomizer-in-spring-boot-2-0)
+
 [Назад к TechSkills](TechSkills)
