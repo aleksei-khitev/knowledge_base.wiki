@@ -24,6 +24,9 @@
 ## guava
 requires com.google.common
 
+## commons-io
+requires org.apache.commons.io
+
 ## Миграция на новый HttpClient
 Было
 ```java
