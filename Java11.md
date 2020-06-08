@@ -21,8 +21,8 @@
 ## java.activation
 [Форум](https://stackoverflow.com/questions/46493613/what-is-the-replacement-for-javax-activation-package-in-java-9)
 
-## jdom
-replace with org.jdom jdom2
+## guava
+requires com.google.common
 
 ## Миграция на новый HttpClient
 Было
