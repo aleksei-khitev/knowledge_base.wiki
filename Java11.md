@@ -27,6 +27,10 @@ requires com.google.common
 ## commons-io
 requires org.apache.commons.io
 
+## Guava Objects toStringHelper
+Заменить на MoreObjects.ToStringHelper
+[deprecated list](https://guava.dev/releases/20.0/api/docs/deprecated-list.html)
+
 ## Миграция на новый HttpClient
 Было
 ```java
