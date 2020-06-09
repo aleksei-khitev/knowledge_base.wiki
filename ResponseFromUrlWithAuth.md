@@ -14,3 +14,4 @@
         return new BasicResponseHandler().handleResponse(response);
     }
 ```
+[Ссылка](https://www.baeldung.com/httpclient-4-basic-authentication)
