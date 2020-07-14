@@ -100,6 +100,11 @@ sudo docker-compose build --no-cache
 sudo docker-compose up -d
 ```
 
+### Запуск с пересборкой
+```sh
+sudo docker-compose -f docker-compose-snapshot.yml up -d --force-recreate --build
+```
+
 ### stop
 ``` sh
 sudo docker-compose down
@@ -108,6 +113,16 @@ sudo docker-compose down
 ## Shell inside container
 ``` sh
 sudo docker exec -t -i container_name /bin/bash
+```
+
+## Просмотр логов контейнера
+```sh
+sudo docker logs gat
+```
+
+Просмотр логов в режиме follow (как tail -f)
+```sh
+sudo docker logs --follow gat
 ```
 
 [Назад к Tech Skills](TechSkills)
