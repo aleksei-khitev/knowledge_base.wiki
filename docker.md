@@ -1,4 +1,22 @@
 # Docker Compose
+## Строение Dockerfile
+```yaml
+# Имя образа из docker hub
+FROM jboss/base-jdk:11
+# переменная среды окружение и значение через пробел
+ENV WILDFLY_VERSION 20.0.0.Final
+ENV JBOSS_HOME /opt/jboss/wildfly
+# команда, которую нужно выполнить при сборке. Может быть несколько
+RUN cd /opt/jboss && curl https://download.jboss.org/wildfly/$WILDFLY_VERSION/wildfly-$WILDFLY_VERSION.tar.gz | tar zx && mv /opt/jboss/wildfly-$WILDFLY_VERSION /opt/jboss/wildfly 
+# Какие порты открываем наружу?
+EXPOSE 8080
+EXPOSE 8787
+# Копирование чего либо в образ.
+# Файлы должны быть в том же каталоге или подкаталоге, что и конфиг. По абсолютному пути куда то еще не попасть - ошибка
+COPY log4j.properties /tmp/some_app_conf/log4j.properties
+
+ENV APP_CONF=/tmp/some_app_conf
+```
 ## Строение docker-compose
 ``` yaml
 version: '2'
@@ -49,7 +67,10 @@ services:
     ports:
       - "5005:5005"
   gat:
-    image: mukarev/docker-wildfly8
+    # Так определяется использование образа Docker. Где образ и какой файл
+    build:
+      context: .
+      dockerfile: Dockerfile-j11-wildfly15.0.0.Final
     network_mode: host
     depends_on:
         - nginx
@@ -61,10 +82,6 @@ services:
         # ...
     command: /opt/wildfly/bin/standalone.sh --debug 8787 -b 0.0.0.0 -bmanagement 0.0.0.0
     container_name: gat
-    # Портов может быть открыто несколько
-    ports:
-      - "8080:8080"
-      - "8787:8787"
 ```
 
 ## Увидеть информацию о контейнерах
