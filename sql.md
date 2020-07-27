@@ -54,3 +54,23 @@ WHERE u.group_id = 3
 AND (WHERE first_name != '' OR second_name != '')
 AND cost < 100
 ```
+### Сортировка
+ЗА сортировку отвечает оператор `ORDER BY`
+```sql
+SELECT *
+FROM users u
+ORDER BY u.online
+```
+Если нужно отсортировать в обратном порядке, то нужно добавить `DESC`
+```sql
+SELECT *
+FROM users u
+ORDER BY u.online DESC
+```
+Чтобы отсортировать по нескольким полям, их нужно перечислить через запятую
+```sql
+
+SELECT *
+FROM users u
+ORDER BY u.online, u.cost
+```
