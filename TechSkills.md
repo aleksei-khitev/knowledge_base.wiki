@@ -19,6 +19,9 @@
 * [WildFly](wildfly)
 * [Docker](docker)
 
+## Python
+* [Основы](PythonBasics)
+
 ## Data Base
 * [sql](sql)
 * [mariadb](mariadb)
