@@ -21,7 +21,7 @@
 
 ## Python
 * [Основы](PythonBasics)
-* [Скрипт в Linux/UNIX]()
+* [Скрипт в Linux/UNIX](LinuxUnitPythonScript)
 
 ## Data Base
 * [sql](sql)
