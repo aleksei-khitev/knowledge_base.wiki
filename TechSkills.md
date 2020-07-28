@@ -22,6 +22,7 @@
 ## Python
 * [Основы](PythonBasics)
 * [Скрипт в Linux/UNIX](LinuxUnitPythonScript)
+* [IDLE](IDLE)
 
 ## Data Base
 * [sql](sql)
