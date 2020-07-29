@@ -24,6 +24,7 @@
 * [Ввод/Вывод](PythonIO)
 * [Скрипт в Linux/UNIX](LinuxUnitPythonScript)
 * [IDLE](IDLE)
+* [Документация](PythonDocumentation)
 
 ## Data Base
 * [sql](sql)
