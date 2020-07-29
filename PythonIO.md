@@ -68,15 +68,15 @@ sys.stderr.write("Строка в поток вывода ошибок")
 _Прохоренок Н.А. Python. Самое необходимое. Стр.19_
 
 ## Консольный ввод 
-Ввода можно получить, используя `input` с текстом внутри
+Ввода можно получить, используя `input` с текстом внутри<br/>
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/python/percents_with_input.py)
 ```python3
-#!/usr/bin/env python3
-print('----------\n%s\n----------' % ('Расчет процентов'))
+...
 for_calculation_count = input('Введите Количество для расчета процентов:')
 overall_count = input('Введите общее количество:')
-print('percents = for_calculation_count * 100 / overall_count')
+...
 percents = float(for_calculation_count) * 100 / float(overall_count)
-print(percents)
+...
 ```
 ```
 ----------
@@ -88,5 +88,28 @@ percents = for_calculation_count * 100 / overall_count
 70.85110898864481
 ```
 _Прохоренок Н.А. Python. Самое необходимое. Стр.20_
+
+## Аргументы
+Аргументы можно получить через `sys.argv`.<br/>
+Нулевым будет путь к файлу, а с 1-го аргументы<br/>
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/python/percents_with_args.py)
+```python3
+#!/usr/bin/env python3
+import sys
+...
+for_calculation_count = args[1]
+overall_count = args[2]
+...
+```
+```
+----------
+Расчет процентов
+----------
+Путь к выполняемому файлу: /development/study/kb/python/percents_with_args.py
+Количество для расчета процентов: 200289
+Общее количество: 282690
+percents = for_calculation_count * 100 / overall_count
+70.85110898864481
+```
 
 [Назад к TechSkills](TechSkills)
