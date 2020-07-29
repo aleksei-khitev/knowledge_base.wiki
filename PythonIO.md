@@ -79,13 +79,13 @@ percents = float(for_calculation_count) * 100 / float(overall_count)
 print(percents)
 ```
 ```
-#!/usr/bin/env python3
-print('----------\n%s\n----------' % ('Расчет процентов'))
-for_calculation_count = input('Введите Количество для расчета процентов:')
-overall_count = input('Введите общее количество:')
-print('percents = for_calculation_count * 100 / overall_count')
-percents = float(for_calculation_count) * 100 / float(overall_count)
-print(percents)
+----------
+Расчет процентов
+----------
+Введите Количество для расчета процентов:200289
+Введите общее количество:282690
+percents = for_calculation_count * 100 / overall_count
+70.85110898864481
 ```
 _Прохоренок Н.А. Python. Самое необходимое. Стр.20_
 
