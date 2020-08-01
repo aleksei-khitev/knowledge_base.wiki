@@ -22,6 +22,7 @@
 ## Python
 * [Основы](PythonBasics)
 * [Ввод/Вывод](PythonIO)
+* [Коллекции](PythonCollection)
 * [Скрипт в Linux/UNIX](LinuxUnitPythonScript)
 * [IDLE](IDLE)
 * [Документация](PythonDocumentation)
