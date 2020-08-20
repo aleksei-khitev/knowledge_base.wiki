@@ -1,4 +1,5 @@
 # Linux
+* [Основные команды](MainTerminalCommands)
 * [Рекурсивная автозамена и исключением каталогов](replacementInCatalogsWithExclusion)
 * [Смена темы Midnight Commander](MidnightCommanderThemes)
 * [Nano Editor](Nano)
@@ -7,7 +8,7 @@
 * [LOTRO + Steam + Proton](LotroSteamProton)
 
 ## Если посла установки Ubuntu не залогиниться
-Убрать автозапуск
+Убрать автологин
 
 ## Доступы для ключей и конфига ssh
 ```sh
