@@ -84,6 +84,51 @@ services:
     container_name: gat
 ```
 
+## Замена "network_mode: host" в Windows
+В Windows `network_mode: host` не поддерживается.<br/>
+Для того, чтобы контейнеры видели друг друга, нужно создать общую сеть.
+```yaml
+version: '3.8'
+services:
+  nginx:
+    ...
+    networks:
+      - main_network
+...
+networks:
+    main_network:
+```
+
+## Обращение к контейнеру по имени от хоста
+Чтобы хост мог обращаться к контейнерам по имени, нужно добавить их в hosts<br/>
+Для Windows, он лежит в `C:\Windows\System32\drivers\etc`. К примеру
+```sh
+127.0.0.1 it-rganizer-backend
+```
+
+## Разрешение конфликта с hosts хоста за счет внутреннего DNS  Docker-а
+Чтобы контейнер использовал DNS docker-а, а не hosts хоста, нужно использовать резолвер `127.0.0.11`<br/>
+К примеру, в nginx это можно сделать так:
+```yaml
+http {
+    include       mime.types;
+    default_type  application/octet-stream;
+    sendfile        on;
+    keepalive_timeout  65;
+
+    server {
+        listen       80;
+        ...
+        location ~ \.jar$ {
+            resolver 127.0.0.11;
+            proxy_pass   http://it-organizer-backend:8080;
+        }
+```
+
+## Открытие порта для хоста
+Если использовать `EXPOSE`, то порт будет открыт для других контейнеров<br/>
+Если в docker-config использовать `ports`, то порт будет открыт и для хоста
+
 ## Увидеть информацию о контейнерах
 ``` sh
 docker ps -a
