@@ -14,7 +14,7 @@
 * [Основные черты](KotlinMainIdeas)
 * [Основы Kotlin](KotlinBasics)
 
-### Полезные ссылки
+_Полезные ссылки_
 * [Актуальные руководства](kotlinlang.org/docs/tutorials)
 * [Онлайн полигон](try.kotl.in)
 
