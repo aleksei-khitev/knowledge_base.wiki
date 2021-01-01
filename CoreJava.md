@@ -19,6 +19,7 @@
 * [Многопоточность](MultiThreading)
 * [Краеугольные камни парадигмы функционального программирования](FunctionalProgramming)
 * [Лямбда и ссылка на метод](LambdaAndMethodReference)
+* [Stream API](StreamAPI)
 * [Optional](Optional)
 * [java.time](JavaTime)
 * [Безопасность в Java](Security)
