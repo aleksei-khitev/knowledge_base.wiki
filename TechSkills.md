@@ -15,17 +15,8 @@
 * [Основы Kotlin](KotlinBasics)
 
 ### Полезные ссылки
-#### Актуальные руководства
-
-kotlinlang.org/docs/tutorials
-
-*Жемеров Д., Исакова С. Kotlin в действии. стр. 35*
-
-#### Онлайн полигон
-
-try.kotl.in
-
-*Жемеров Д., Исакова С. Kotlin в действии. стр. 36*
+* [Актуальные руководства](kotlinlang.org/docs/tutorials)
+* [Онлайн полигон](try.kotl.in)
 
 ## JS
 * [NodeJS](NodeJS)
