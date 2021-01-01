@@ -31,6 +31,7 @@ BEGIN
     WHERE author LIKE '%FEUERSTEIN, STEVEN%';
 END;
 ```
+`DBMS_OUTPUT.PUT_LINE` встроенная в пакет `DBMS_OUTPUT`, входящий в состав Oracle процедура вывода.<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.39-40_
 
 [Назад к TechSkills](TechSkills)
