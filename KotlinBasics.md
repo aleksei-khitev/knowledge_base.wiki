@@ -18,7 +18,7 @@
 Далее следует список параметров в круглых скобках.
 Тип возвращаемого значения указывается после списка параметров и отделяется от него доветочием.
 
-![fun_decl](C:\Users\Aleksei_Khitev\Dropbox\Reference Materials\KB\Source\Tech Skills\Kotlin\fun_decl.png)
+![fun_decl](https://github.com/aleksei-khitev/knowledge_base/blob/master/fun_decl.png)
 
 *Жемеров Д., Исакова С. Kotlin в действии. стр.41*
 
