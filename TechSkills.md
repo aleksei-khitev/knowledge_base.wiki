@@ -41,7 +41,7 @@ _Полезные ссылки_
 * [mariadb](mariadb)
 
 ## PL/SQL
-
+* [PL/SQL Introduction](PLSQLIntro)
 
 ***
 
