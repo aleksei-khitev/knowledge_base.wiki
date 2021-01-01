@@ -125,4 +125,4 @@ java -jar <имя jar-файла>
 
 *Жемеров Д., Исакова С. Kotlin в действии. стр. 37*
 
-[Назад к Kotlin](Kotlin)
+[Назад к TechSkills](TechSkills)
