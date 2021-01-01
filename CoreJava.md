@@ -17,6 +17,7 @@
 * [Перечислимые типы: Enum, EnumSet, EnumMap](EnumAndEnumSetEnumMap)
 * [Аннотации](Annotation)
 * [Многопоточность](MultiThreading)
+* [Функциональное программирование](FunctionalProgramming)
 * [Лямбда и ссылка на метод](LambdaAndMethodReference)
 * [Optional](Optional)
 * [java.time](JavaTime)
