@@ -13,23 +13,27 @@ _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для професс
 ## Пример интеграции PL/SQL и SQL в Oracle
 ```sql
 DECLARE
-    l_book_count INTEGER;
+    l_notes_count INTEGER;
 BEGIN
     SELECT COUNT(*)
-    INTO l_book_count
-    FROM books
-    WHERE author LIKE '%FEUERSTEIN, STEVEN%';
+    INTO l_notes_count
+    FROM Note
+    WHERE project_id = 0;
 
     DBMS_OUTPUT.PUT_LINE(
-        'Стивен является автором (или соавтором) ' ||
-        l_book_count ||
-        ' книг.');
+        'У проекта  ' ||
+        l_notes_count ||
+        ' заметок');
 
-    -- Я решил изменить написаие своего имени ...
-    UPDATE books
-    SET author = REPLACE (author, 'STEVEN', 'STEPHEN')
-    WHERE author LIKE '%FEUERSTEIN, STEVEN%';
+    -- После миграции вики на другую платформу, обновим ссылки 
+    UPDATE Reference_Link
+    SET link = REPLACE (link, 'confluence', 'mediawiki')
+    WHERE link LIKE '%confluence%';
 END;
+```
+Вывод в _Dbms Output_
+```
+У проекта  3 заметок
 ```
 `DBMS_OUTPUT.PUT_LINE` встроенная в пакет `DBMS_OUTPUT`, входящий в состав Oracle процедура вывода.<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.39-40_
