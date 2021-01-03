@@ -47,6 +47,7 @@ select * from Reference_Link
 1	0	jira	http://www.jira.com/VIProj
 ```
 `DBMS_OUTPUT.PUT_LINE` встроенная в пакет `DBMS_OUTPUT`, входящий в состав Oracle процедура вывода.<br/>
+[Код](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/introduction/pl_sql_and_sql_integration.sql)<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.39-40_
 
 [Назад к TechSkills](TechSkills)
