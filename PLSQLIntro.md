@@ -10,6 +10,9 @@ _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для професс
 
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.36_
 
+## Просмотр Dbms output
+В SQL Developer, открываем `View` -> `Dbms Output` -> Жмем на "плюсик" и подключаемся к нужному рабочему пространству
+
 ## Пример интеграции PL/SQL и SQL в Oracle
 ```sql
 DECLARE
@@ -34,6 +37,14 @@ END;
 Вывод в _Dbms Output_
 ```
 У проекта  3 заметок
+```
+Проверяем в sql
+```sql
+select * from Reference_Link
+```
+```
+0	0	wiki	http://www.mediawiki.com/VeryImportantProject
+1	0	jira	http://www.jira.com/VIProj
 ```
 `DBMS_OUTPUT.PUT_LINE` встроенная в пакет `DBMS_OUTPUT`, входящий в состав Oracle процедура вывода.<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.39-40_
