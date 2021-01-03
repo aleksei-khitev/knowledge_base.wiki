@@ -96,6 +96,7 @@ END anything_critical;
 ```
 EXECUTE anything_critical(0);
 ```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/introduction/control_structures_example.sql)<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.40-41_
 
 [Назад к TechSkills](TechSkills)
