@@ -99,4 +99,54 @@ EXECUTE anything_critical(0);
 [Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/introduction/control_structures_example.sql)<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.40-41_
 
+## Пример бросания и отлова исключения
+Бросить исключение можно при помощи `RAISE`, а поймать в блоке `EXCEPTION`<br/>
+Свое исключение можно определить, как переменную в блоке `IS`
+```sql
+CREATE OR REPLACE PROCEDURE throw_and_catch_exception
+IS
+    l_some_custom_exception EXCEPTION;
+BEGIN
+    IF 0 = 0
+    THEN
+        RAISE l_some_custom_exception;
+    END IF;
+    
+EXCEPTION
+    WHEN NO_DATA_FOUND
+    THEN
+        DBMS_OUTPUT.PUT_LINE('not found exception');
+        RAISE;
+    WHEN l_some_custom_exception
+    THEN
+        DBMS_OUTPUT.PUT_LINE('custom exception');
+        RAISE;
+END;
+```
+При вызове
+```sql
+EXECUTE throw_and_catch_exception();
+```
+В DBMS
+```
+custom exception
+```
+А в окне вывода
+```
+BEGIN throw_and_catch_exception(); END;
+Error report -
+ORA-06510: PL/SQL: unhandled user-defined exception
+ORA-06512: at "SYS.THROW_AND_CATCH_EXCEPTION", line 18
+ORA-06512: at "SYS.THROW_AND_CATCH_EXCEPTION", line 7
+ORA-06512: at line 1
+06510. 00000 -  "PL/SQL: unhandled user-defined exception"
+*Cause:    A user-defined exception was raised by PL/SQL code, but
+           not handled.
+*Action:   Fix the problem causing the exception or write an exception
+           handler for this condition. Or you may need to contact your
+           application administrator or DBA.
+```
+
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.41-42_
+
 [Назад к TechSkills](TechSkills)
