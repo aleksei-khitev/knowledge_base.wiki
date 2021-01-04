@@ -54,6 +54,25 @@ SQL> CONNECT sys/password as SYSDBA
 Connected.
 SQL>
 ```
-_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.53_
+### Подключение к сервису на нужном хосте
+```cmd
+sqlplus sys/password@//localhost/XEPDB1 as SYSDBA
+```
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.53_<br/>
+_https://docs.oracle.com/cd/B19306_01/server.102/b14357/qstart.htm_
+
+## Выполнение SQL-инструкции
+По умолчанию, конец инструкции - `;`
+```sql
+SQL> select * from Project;
+        ID
+----------
+NAME
+--------------------------------------------------------------------------------
+         0
+Main Project
+SQL>
+```
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.54_<br/>
 
 [Назад к TechSkills](TechSkills)
