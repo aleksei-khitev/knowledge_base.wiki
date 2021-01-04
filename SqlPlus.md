@@ -50,7 +50,7 @@ Version 18.4.0.0.0
 
 Copyright (c) 1982, 2018, Oracle.  All rights reserved.
 
-SQL> CONNECT sys/Tie_Interceptor as SYSDBA
+SQL> CONNECT sys/password as SYSDBA
 Connected.
 SQL>
 ```
