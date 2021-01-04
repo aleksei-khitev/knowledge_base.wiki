@@ -42,6 +42,7 @@ _Полезные ссылки_
 
 ## PL/SQL
 * [PL/SQL Introduction](PLSQLIntro)
+* [SQL*Plus](SqlPlus)
 
 ***
 
