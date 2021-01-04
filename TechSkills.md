@@ -36,13 +36,16 @@ _Полезные ссылки_
 * [IDLE](IDLE)
 * [Документация](PythonDocumentation)
 
+## PL/SQL
+* [PL/SQL Introduction](PLSQLIntro)
+* [SQL*Plus](SqlPlus)
+
 ## Data Base
 * [sql](sql)
 * [mariadb](mariadb)
 
-## PL/SQL
-* [PL/SQL Introduction](PLSQLIntro)
-* [SQL*Plus](SqlPlus)
+## Облака
+* [Приемы создания 12-факторных приложений](TwelveFactorAppMethodology)
 
 ***
 
