@@ -75,4 +75,26 @@ SQL>
 ```
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.54_<br/>
 
+## Включение вывода DBMS сообщений
+```sql
+SQL> BEGIN
+  2  DBMS_OUTPUT.PUT_LINE('Тестовый вывод');
+  3  END;
+  4  /
+
+PL/SQL procedure successfully completed.
+
+SQL> SET SERVEROUTPUT ON
+SQL> BEGIN
+  2  DBMS_OUTPUT.PUT_LINE('Тестовый вывод');
+  3  END;
+  4  /
+Тестовый вывод
+
+PL/SQL procedure successfully completed.
+
+SQL>
+```
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.55_<br/>
+
 [Назад к TechSkills](TechSkills)
