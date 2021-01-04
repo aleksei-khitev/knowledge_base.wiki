@@ -146,7 +146,7 @@ ORA-06512: at line 1
            handler for this condition. Or you may need to contact your
            application administrator or DBA.
 ```
-
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/introduction/throw_and_catch_exception_example.sql)<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.41-42_
 
 [Назад к TechSkills](TechSkills)
