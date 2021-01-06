@@ -199,4 +199,75 @@ _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для професс
 Косая черта используется в качестве разделителякаталогов как в UNIX/Linux, так и в ОС Mirosoft, что упрощает перенос сценариев между операционными системами.<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.57_
 
+## Пользовательские установки
+Команда `SHOW ALL` покажет все SET-установки
+```sql
+SQL> SHOW ALL
+appinfo is OFF and set to "SQL*Plus"
+arraysize 15
+autocommit OFF
+autoprint OFF
+autorecovery OFF
+autotrace OFF
+...
+```
+При помощи `SET LINESIZE n` задается максимальное количество символов в строке. Что не поместится - перенесется.
+```sql
+SQL> SELECT * FROM Task_Link;
+
+        ID    TASK_ID    TYPE_ID NAME
+---------- ---------- ---------- ----------------------------------------------------------------------------------------------------
+LINK
+----------------------------------------------------------------------------------------------------
+         0          3          0 Story
+http://jira.some_org.com/CODE-3312
+
+         1          3          1 Wiki to move
+http://confluence.some_org.com/important_info
+
+         2          3          1 Target Wiki
+http://mediawiki.some_org.com/important_info
+
+
+SQL> SET LINESIZE 250
+SQL> SELECT * FROM Task_Link;
+
+        ID    TASK_ID    TYPE_ID NAME                                                                                                 LINK
+---------- ---------- ---------- ---------------------------------------------------------------------------------------------------- ----------------------------------------------------------------------------------------------------
+         0          3          0 Story                                                                                                http://jira.some_org.com/CODE-3312
+         1          3          1 Wiki to move                                                                                         http://confluence.some_org.com/important_info
+         2          3          1 Target Wiki                                                                                          http://mediawiki.some_org.com/important_info
+
+SQL>
+```
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.58_
+
+## DEFINE- и VARIABLE-переменные
+DEFINE-переменные определяются командой `DEFINE` и всегда представляют собой символьную строку.<br/>
+Чтобы посмотреть значение, нужно использовать `DEFINE` без присваивания.
+```sql
+SQL>DEFINE x = "ответ 42";
+SQL> DEFINE x;
+DEFINE X               = "ответ 42" (CHAR)
+```
+VARIABLE-переменная или переменная привязки определяется командой `VARIABLE` и они уже используют нужный тип.
+```sql
+SQL> VARIABLE x VARCHAR2(10)
+SQL> BEGIN
+  2  :x := 'hullo';
+  3  END;
+  4  /
+
+PL/SQL procedure successfully completed.
+
+SQL> PRINT :x
+
+X
+--------------------------------
+hullo
+
+SQL>
+```
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.58_
+
 [Назад к TechSkills](TechSkills)
