@@ -270,4 +270,37 @@ SQL>
 ```
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.58_
 
+## Сохранение результатов в файле
+Сохранить результат можно командой `SPOOL имя файла`, а для завершения записи - `SPOOL OFF`
+```sql
+SQL> SPOOL report
+SQL> SELECT * FROM Task_Link;
+
+        ID    TASK_ID    TYPE_ID NAME                                                                                                 LINK
+---------- ---------- ---------- ---------------------------------------------------------------------------------------------------- ----------------------------------------------------------------------------------------------------
+         0          3          0 Story                                                                                                http://jira.some_org.com/CODE-3312
+         1          3          1 Wiki to move                                                                                         http://confluence.some_org.com/important_info
+         2          3          1 Target Wiki                                                                                          http://mediawiki.some_org.com/important_info
+
+SQL> SPOOL OFF
+```
+При этом генерируется файл `report.LST` в текущем каталоге с таким содержимом
+```
+SQL> SELECT * FROM Task_Link;
+
+        ID    TASK_ID    TYPE_ID NAME                                                                                                 LINK                                                                                                                
+---------- ---------- ---------- ---------------------------------------------------------------------------------------------------- ----------------------------------------------------------------------------------------------------                
+         0          3          0 Story                                                                                                http://jira.some_org.com/CODE-3312                                                                                  
+         1          3          1 Wiki to move                                                                                         http://confluence.some_org.com/important_info                                                                       
+         2          3          1 Target Wiki                                                                                          http://mediawiki.some_org.com/important_info                                                                        
+
+SQL> SPOOL OFF
+```
+Если расширение `.lst` не подходит, можно задать конркетное в имени файла.<br/>
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.59_
+
+## Выход из SQL*Plus и Disconnect
+
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.59_
+
 [Назад к TechSkills](TechSkills)
