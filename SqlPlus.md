@@ -348,30 +348,43 @@ _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для професс
 1. если нет в текущем каталоге `login.sql`, смотрит содержимое `SQLPATH` (каталоги разделенные двоеточием) и выполняет первый найденный `login.sql`
 
 Если присутствует оба файла, то сначала выполняется `glogin.sql`, а заметм `login.sql`<br/>
-Пример файла login.sql
+[Пример файла login.sql](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/infrastructure/login.sql)<br/>
+После применения, все начинает выглядеть так
 ```sql
-REM Количество строк выходных данных инструкции SELECT
-REM перед повторным выводом заголовков
-SET PAGESIZE 999
+SYS@//localhost/XEPDB1 > select * from task;
 
-REM Ширина выводимой строки в символах
-SET LINESIZE 132
+        ID PROJECT_ID NAME
+---------- ---------- ----------------------------------------------------------------------------------------------------
+PRIORITY_ID WORKSPACE
+----------- ----------------------------------------------------------------------------------------------------
+USEFUL_INFO                                                                                          ESTIMATION
+---------------------------------------------------------------------------------------------------- ----------
+DUE_DATE                                                                     STATUS_ID
+--------------------------------------------------------------------------- ----------
+         0          0 Update version number
+          2
+New release is 21.1.1                                                                                         2
+                                                                                     3
 
-REM Включение вывода сообщений DBMS_OUTPUT.
-REM В версиях, предшествующих Oracle Database 10g Release 2,
-REM вместо UNLIMITED следует использовать значение 1000000.
-SET SERVEROUTPUT ON SIZE UNLIMITED FORMAT WRAPPED
+         1          0 Configure Docker Compose for local environment
+          1
+Dockerfiles can be found in configs                                                                           4
+                                                                                     0
 
-REM Замена внешнего текстового редактора
-DEFINE _EDITOR = "C:\Program Files\Notepad++\notepad++.exe"
+         2          0 Investigate memory issue
+          0
+Logs and dump were attached                                                                                   8
+                                                                                     1
 
-REM Форматирование столбцов, извлекаемых из словаря данных
-COLUMN segment_name FORMAT A30 WORD_WRAP
-COLUMN object_name FORMAT A30 WORD_WRAP
+         3          0 Move info to the new wiki
+          1
+                                                                                                              8
+                                                                                     1
 
-REM Настройка приглашения (работает в SQL*Plus Oracle9i и выше)
-SET SQLPROMPT "_USER'@'_CONNECT_IDENTIFIER > "
+
+SYS@//localhost/XEPDB1 >
 ```
+**Внимание:** `login.sql` в текущем каталоге не подхватился, но после добавления переменной среды `SQLPATH` со значением `D:\study\knowledge_base\pl sql\infrastructure` (каталог, в котором лежит `login.sql`), все заработало.<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.60-61_
 
 
