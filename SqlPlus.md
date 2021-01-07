@@ -351,37 +351,6 @@ _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для професс
 [Пример файла login.sql](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/infrastructure/login.sql)<br/>
 После применения, все начинает выглядеть так
 ```sql
-SYS@//localhost/XEPDB1 > select * from task;
-
-        ID PROJECT_ID NAME
----------- ---------- ----------------------------------------------------------------------------------------------------
-PRIORITY_ID WORKSPACE
------------ ----------------------------------------------------------------------------------------------------
-USEFUL_INFO                                                                                          ESTIMATION
----------------------------------------------------------------------------------------------------- ----------
-DUE_DATE                                                                     STATUS_ID
---------------------------------------------------------------------------- ----------
-         0          0 Update version number
-          2
-New release is 21.1.1                                                                                         2
-                                                                                     3
-
-         1          0 Configure Docker Compose for local environment
-          1
-Dockerfiles can be found in configs                                                                           4
-                                                                                     0
-
-         2          0 Investigate memory issue
-          0
-Logs and dump were attached                                                                                   8
-                                                                                     1
-
-         3          0 Move info to the new wiki
-          1
-                                                                                                              8
-                                                                                     1
-
-
 SYS@//localhost/XEPDB1 >
 ```
 **Внимание:** `login.sql` в текущем каталоге не подхватился, но после добавления переменной среды `SQLPATH` со значением `D:\study\knowledge_base\pl sql\infrastructure` (каталог, в котором лежит `login.sql`), все заработало.<br/>
