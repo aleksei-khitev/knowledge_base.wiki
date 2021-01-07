@@ -347,7 +347,31 @@ _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для професс
 1. файл `login.sql` в текущем каталоге, если он существует
 1. если нет в текущем каталоге `login.sql`, смотрит содержимое `SQLPATH` (каталоги разделенные двоеточием) и выполняет первый найденный `login.sql`
 
-Если присутствует оба файла, то сначала выполняется `glogin.sql`, а заметм `login.sql`
+Если присутствует оба файла, то сначала выполняется `glogin.sql`, а заметм `login.sql`<br/>
+Пример файла login.sql
+```sql
+REM Количество строк выходных данных инструкции SELECT
+REM перед повторным выводом заголовков
+SET PAGESIZE 999
+
+REM Ширина выводимой строки в символах
+SET LINESIZE 132
+
+REM Включение вывода сообщений DBMS_OUTPUT.
+REM В версиях, предшествующих Oracle Database 10g Release 2,
+REM вместо UNLIMITED следует использовать значение 1000000.
+SET SERVEROUTPUT ON SIZE UNLIMITED FORMAT WRAPPED
+
+REM Замена внешнего текстового редактора
+DEFINE _EDITOR = "C:\Program Files\Notepad++\notepad++.exe"
+
+REM Форматирование столбцов, извлекаемых из словаря данных
+COLUMN segment_name FORMAT A30 WORD_WRAP
+COLUMN object_name FORMAT A30 WORD_WRAP
+
+REM Настройка приглашения (работает в SQL*Plus Oracle9i и выше)
+SET SQLPROMPT "_USER'@'_CONNECT_IDENTIFIER > "
+```
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.60-61_
 
 
