@@ -169,4 +169,62 @@ SYS@//localhost/XEPDB1 >
 Для функции еще будет приведена информация о возвращаемом типа.<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.66_
 
+## Управление правами
+Предоставление прав пользователю
+```sql
+GRANT EXECUTE ON task_count TO used_123;
+```
+Лишение прав пользователя
+```sql
+REVOKE EXECUTE ON task_count FROM user_123;
+```
+Предоставление прав роли
+```sql
+GRANT EXECUTE ON task_count TO managers;
+```
+Предоставление прав всем пользователям
+```sql
+GRANT EXECUTE ON task_count TO PUBLIC;
+```
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.66_
+
+## Просмотр прав
+```sql
+SYS@//localhost/XEPDB1 > SELECT table_name, grantee, privilege FROM  USER_TAB_PRIVS_MADE WHERE table_name like 'ANYTHING_CRITICAL';
+
+TABLE_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+GRANTEE                                                                                                                          PRIVILEGE
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------
+ANYTHING_CRITICAL
+PUBLIC                                                                                                                           EXECUTE
+
+
+SYS@//localhost/XEPDB1 >
+```
+При этом, `table_name` содержит и названия программ.<br/>
+**Внимание:88 Даже если при создании имя программы было написано в нижнем регистре, тут оно будет в верхнем.<br/>
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.67_
+
+## Создание и удаление синонимов
+Создание
+```sql
+SYS@//localhost/XEPDB1 > CREATE OR REPLACE SYNONYM criticals FOR anything_critical;
+
+Synonym created.
+```
+Удаление
+```sql
+SYS@//localhost/XEPDB1 > DROP SYNONYM criticals;
+
+Synonym dropped.
+
+SYS@//localhost/XEPDB1 >
+```
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.67_
+
+## Удаление хранимой программы
+
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.67_
+
 [Назад к TechSkills](TechSkills)
