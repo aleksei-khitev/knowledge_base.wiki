@@ -37,8 +37,9 @@ _Полезные ссылки_
 * [Документация](PythonDocumentation)
 
 ## PL/SQL
-* [PL/SQL Introduction](PLSQLIntro)
+* [PL/SQL Введение](PLSQLIntro)
 * [SQL*Plus](SqlPlus)
+* [Базовые операции PL/SQL](PLSQLBasicOps)
 
 ## Data Base
 * [sql](sql)
