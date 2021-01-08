@@ -356,5 +356,47 @@ SYS@//localhost/XEPDB1 >
 **Внимание:** `login.sql` в текущем каталоге не подхватился, но после добавления переменной среды `SQLPATH` со значением `D:\study\knowledge_base\pl sql\infrastructure` (каталог, в котором лежит `login.sql`), все заработало.<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.60-61_
 
+## Обработка ошибок в SQL*Plus
+Для большинства команд SQL*Plus признаком успеха является отсутствие сообщений об ошибках.<br/>
+Если ошибка содержиться в команде SQL или PL/SQL, SQL*Plus по умолчанию сообщает о ней и продолжает работу. Это удобно в интерактивном режиме, но при выполнении сценария желательно, чтобы при возникновении ошибки работа SQL*Plus прерывалась.
+Для этого применяется команда `WHENEVER SQLERROR EXIT SQL.CODE`<br/>
+Без этого
+```sql
+SYS@//localhost/XEPDB1 > @db_update_1
+INSERT INTO Task_Link_Type(id, name) VALUES (0, 'Jira')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (SYS.SYS_C007408) violated
+
+
+INSERT INTO Task_Link_Type(id, name) VALUES (1, 'Wiki')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (SYS.SYS_C007408) violated
+...
+```
+После команды
+```sql
+SYS@//localhost/XEPDB1 > WHENEVER SQLERROR EXIT SQL.CODE
+SYS@//localhost/XEPDB1 > @db_update_1
+INSERT INTO Task_Link_Type(id, name) VALUES (0, 'Jira')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (SYS.SYS_C007408) violated
+
+
+SP2-0584: EXIT variable "SQL.CODE" was non-numeric
+Usage: { EXIT | QUIT }  [ SUCCESS | FAILURE | WARNING | n |
+       <variable> | :<bindvariable> ]  [ COMMIT | ROLLBACK ]
+Disconnected from Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
+Version 18.4.0.0.0
+PS D:\study\knowledge_base\pl sql\infrastructure>
+```
+При получении сообщения об ошибке при выполнении команды, SQL*Plu прекращает работу.<br/>
+`SQL.CODE` означает, что при завершении работы SQL*Plus установит ненулевой код завершения, значение которого можно проверить на стороне вызова. В противном случае SQL*Plus всегда завершается с кодом `0`, что может быть неверно истолковано как признак успешного выполнения сценария.<br/>
+Еще можно использовать `WHENEVER SQLERROR SQL.SQLCODE EXIT ROLLBACK`.
+Эта форма означает, что перед завершением SQL*Plus откатит несохраненные изменения данных.<br/>
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.61_
+
 
 [Назад к TechSkills](TechSkills)
