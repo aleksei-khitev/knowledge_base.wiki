@@ -1,6 +1,104 @@
 # Базовые операции PL/SQL
-## Создание хранимых программы
+## Создание хранимых программ
+Используя SQL инструкцию `CREATE` можно создать хранимую функцию или процедуру.
+```sql
+CREATE FUNCTION task_count(project_id IN INTEGER)
+    RETURN PLS_INTEGER
+AS
+    -- объявление локальных переменных
+BEGIN
+    -- сам алгоритм
+END;
+/
+```
+Если в схеме уже имеется объект с таким именем, то будет получено сообщение об ошибке `ORA-00955: name is already USED by an existing object`<br/>
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.62-63_
 
-_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.62_
+## Создание с пересозданием хранимых программ
+Oracle поддерживает инструкцию `CREATE OR REPLACE FUNCTION`Бик.Ю
+Связка `OR REPLACE` позволяет избежать побочных эффектов, вызванных удалением и повторным созданием программ.<br/>
+Она **сохраняет все привилегии** на объект, предоставленные другим пользователям и ролям.<br/>
+При этом, она заменяет только объекты одного типа и не станет автоматически удалять таблицу с таким же именем, как у функции только потому что функция имеет такое имя.<br/>
+Обычно хранимые программы сохраняют в файлы в операционной системе и вызываеют через `@`
+```sql
+SQL> @task_count.fun
+```
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.63_
+
+## Вывод содержимого сценария на экран
+По умолчанию, SQL*Plus не выводит содержимое сценария на экран.<br/>
+Чтобы отобразить исходный код с номерами строк можно воспользоваться командой `SET ECHO ON`<br/>
+Без эхо.
+```sql
+SYS@//localhost/XEPDB1 > @task_count.fun
+
+Warning: Function created with compilation errors.
+
+```
+С включенным эхо<br/>
+```sql
+SYS@//localhost/XEPDB1 > SET ECHO ON
+SYS@//localhost/XEPDB1 > @task_count.fun
+SYS@//localhost/XEPDB1 > CREATE OR REPLACE FUNCTION task_count(project_id IN INTEGER)
+  2      RETURN PLS_INTEGER
+  3  AS
+  4      l_count := 0;
+  5      -- ╨╛╨▒╤К╤П╨▓╨╗╨╡╨╜╨╕╨╡ ╨╗╨╛╨║╨░╨╗╤М╨╜╤Л╤Е ╨┐╨╡╤А╨╡╨╝╨╡╨╜╨╜╤Л╤Е
+  6  BEGIN
+  7      -- ╤Б╨░╨╝ ╨░╨╗╨│╨╛╤А╨╕╤В╨╝
+  8  END;
+  9  /
+
+Warning: Function created with compilation errors.
+
+SYS@//localhost/XEPDB1 >
+```
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.63_
+
+## Показать ошибку
+Чтобы увидеть подробности об ошибке, получив сообщение об ошибке компиляции, нужно выполнить команду `SHOW ERRORS` или сокращенно `SHO ERR`
+```sql
+SYS@//localhost/XEPDB1 > CREATE OR REPLACE FUNCTION task_count(project_id IN INTEGER)
+  2      RETURN PLS_INTEGER
+  3  AS
+  4      l_count := 0;
+  5      -- ╨╛╨▒╤К╤П╨▓╨╗╨╡╨╜╨╕╨╡ ╨╗╨╛╨║╨░╨╗╤М╨╜╤Л╤Е ╨┐╨╡╤А╨╡╨╝╨╡╨╜╨╜╤Л╤Е
+  6  BEGIN
+  7      -- ╤Б╨░╨╝ ╨░╨╗╨│╨╛╤А╨╕╤В╨╝
+  8  END;
+  9  /
+
+Warning: Function created with compilation errors.
+
+SYS@//localhost/XEPDB1 > SHO ERR
+Errors for FUNCTION TASK_COUNT:
+
+LINE/COL ERROR
+-------- -----------------------------------------------------------------
+4/13     PLS-00103: Encountered the symbol "=" when expecting one of the
+         following:
+         constant exception <an identifier>
+         <a double-quoted delimited-identifier> table columns long
+         double ref char time timestamp interval date binary national
+         character nchar
+         The symbol "<an identifier>" was substituted for "=" to continue.
+
+
+8/1      PLS-00103: Encountered the symbol "END" when expecting one of the
+         following:
+         ( begin case declare exit for goto if loop mod null pragma
+         raise return select update while with <an identifier>
+         <a double-quoted delimited-identifier> <a bind variable> <<
+         continue close current delete fetch lock insert open rollback
+         savepoint set sql execute commit forall merge pipe purge
+         json_exists json_value json_query json_object json_array
+
+SYS@//localhost/XEPDB1 >
+```
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.63_
+
+## Разрешения на создание хранимых программ
+Для создания процедур и функций нужно иметь привилегию `CREATE PROCEDURE`<br/>
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.63_
 
 [Назад к TechSkills](TechSkills)
