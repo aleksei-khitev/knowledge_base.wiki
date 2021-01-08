@@ -158,10 +158,15 @@ _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для професс
 SYS@//localhost/XEPDB1 > DESCRIBE throw_and_catch_exception;
 PROCEDURE throw_and_catch_exception
 
+SYS@//localhost/XEPDB1 > DESCRIBE anything_critical;
+PROCEDURE anything_critical
+ Argument Name                  Type                    In/Out Default?
+ ------------------------------ ----------------------- ------ --------
+ PROJECT_ID                     NUMBER(38)              IN
+
 SYS@//localhost/XEPDB1 >
 ```
 Для функции еще будет приведена информация о возвращаемом типа.<br/>
-У программ с аргументами, будет приведена информация об аргументах.<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.66_
 
 [Назад к TechSkills](TechSkills)
