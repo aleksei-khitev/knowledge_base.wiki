@@ -12,7 +12,9 @@ PL/SQL позволяет создавать как _именованные_, т
 | **Исполняемый раздел** | Команды, выполняемые ядром PL/SQL во время работы приложения | Обязателен |
 | **Раздел исключений** | Обрабатывает исключения | Не обязателен |
 
-
+![](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/fundamentals/block_structure.png)
+Пример программы со всеми 4-мя блоками
+![](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/fundamentals/procedure_with_all_blocks.png)
 
 * . . .
 Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.75-76
