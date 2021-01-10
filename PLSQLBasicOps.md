@@ -224,7 +224,38 @@ SYS@//localhost/XEPDB1 >
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.67_
 
 ## Удаление хранимой программы
-
+Удаление функции
+```sql
+DROP FUNCTION tasks;
+```
+Удаление пакета (и спецификации, и тела)
+```sql
+DROP PACKAGE some_pkg;
+```
+Удаление только тела пакета (вызывающие удаляемый код программы помечаются как `INVALID`)
+```sql
+DROP PACKAGE BODY some_pkg;
+```
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.67_
+
+## Вызов pl/sql через jdbc
+```java
+DriverManager.registerDriver (new oracle.jdbc.driver.OracleDriver ());
+Connection conn = DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:o92", "scott", "tiger");
+
+// Метод prepareCall использует "call"-синтаксис ANSI92
+CallableStatement cstmt = conn.prepareCall("{? = call booktitle(?)}");
+
+// Связывание переменных и параметров
+cstmt.registerOutParameter(1, Types.VARCHAR);
+cstmt.setString(2, "0-596-00180-0");
+
+// Теперь можно выполнить запрос и получить результат,
+// закрыть подключение и вывести результат.
+cstmt.executeUpdate();
+String bookTitle = cstmt.getString(1);
+conn.close();
+```
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.71_
 
 [Назад к TechSkills](TechSkills)
