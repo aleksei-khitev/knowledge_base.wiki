@@ -40,6 +40,7 @@ _Полезные ссылки_
 * [PL/SQL Введение](PLSQLIntro)
 * [SQL*Plus](SqlPlus)
 * [Базовые операции PL/SQL](PLSQLBasicOps)
+* [Основы язык PL/SQL](PLSQLLangFundamentals)
 
 ## Data Base
 * [sql](sql)
