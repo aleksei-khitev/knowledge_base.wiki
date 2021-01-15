@@ -18,6 +18,9 @@ _Полезные ссылки_
 * [Актуальные руководства](kotlinlang.org/docs/tutorials)
 * [Онлайн полигон](try.kotl.in)
 
+## Build Tools
+* [Запуск сборки Maven без тестов](mavenSkipTests)
+
 ## JS
 * [NodeJS](NodeJS)
 * [ReactJS](ReactJS)
