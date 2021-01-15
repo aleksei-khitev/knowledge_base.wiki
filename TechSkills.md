@@ -23,6 +23,7 @@ _Полезные ссылки_
 
 ## Build Tools
 * [Запуск сборки Maven без тестов](mavenSkipTests)
+* [Добавление библиотек из локальных файлов](mvnAddLocalJars)
 
 ## JS
 * [NodeJS](NodeJS)
