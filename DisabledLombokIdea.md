@@ -1,0 +1,5 @@
+# В Idea "so lombok will not work and has been disabled"
+Нужно добавить `-Djps.track.ap.dependencies=false` в _Build, Execution, Deployment_ -> _Compiler_ -> _Shared build process VM options_<br/>
+[Источник](https://github.com/rzwitserloot/lombok/issues/2592)
+
+[Назад к TechSkills](TechSkills)
