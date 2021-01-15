@@ -30,6 +30,7 @@ _Полезные ссылки_
 * [Linux](linux)
 * [WildFly](wildfly)
 * [Docker](docker)
+* [Tomcat](Tomcat)
 
 ## Python
 * [Основы](PythonBasics)
