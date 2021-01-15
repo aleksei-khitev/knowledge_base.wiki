@@ -85,7 +85,31 @@ _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для професс
 
 ## Вложенные блоки
 Как и Pascal, PL/SQL относится к _языкам с блочной структурой_, то есть блоки PL/SQL могут вкладываться в другие блоки.
+```sql
+CREATE OR REPLACE PROCEDURE calc_totals
+IS
+    l_year_total NUMBER;
+BEGIN
+    l_year_total := 5;
+    DBMS_OUTPUT.PUT_LINE('Количество лет = ' || l_year_total);
 
+    /* Начало вложенного блока */
+    DECLARE
+        l_month_total NUMBER;
+    BEGIN
+        l_month_total := l_year_total / 12;
+        DBMS_OUTPUT.PUT_LINE('Количество месяцев = ' || l_month_total);
+    END set_l_month_total;
+    /* Конец вложенного блока */
+
+END;
+/
+
+execute calc_totals
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/fundamentals/inner_block.sql)<br/>
+Главное их преимущетво в том, что они ограничивают область видимости и действия синтаксических элементов<br/>
+Может быть несколько уровней вложенности<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.78-79_
 
 [Назад к TechSkills](TechSkills)
