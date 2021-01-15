@@ -2,5 +2,8 @@
 ```sh
 mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file -Dfile="fightfirewithfire-2.0.0.jar"
 ```
+```sh
+mvn install:install-file -Dfile="ojdbc6-11.2.0.1.0.jar" -DgroupId="com.oracle" -DartifactId="ojdbc6" -Dversion="11.2.0.1.0" -Dpackaging="jar"
+```
 
 [Назад к TechSkills](TechSkills)
