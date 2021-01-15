@@ -10,6 +10,9 @@
 * [Средства профилирования, снятия и анализа heap/thread dump Java](HeapThreadDumpAnalyzersProfilers)
 * [Spring](Spring)
 
+_Проблемы и решения_
+* [В Idea, "...so lombok will not work and has been disabled"](DisabledLombokIdea)
+
 ## Kotlin
 * [Основные черты](KotlinMainIdeas)
 * [Основы Kotlin](KotlinBasics)
