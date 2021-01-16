@@ -23,10 +23,6 @@ curl https://downloads.plex.tv/plex-keys/PlexSign.key | sudo apt-key add -
 ```sh
 echo deb https://downloads.plex.tv/repo/deb public main | sudo tee /etc/apt/sources.list.d/plexmediaserver.list
 ```
-В результате
-```sh
-deb https://downloads.plex.tv/repo/deb public main
-```
 ```sh
 sudo apt-get update
 ```
