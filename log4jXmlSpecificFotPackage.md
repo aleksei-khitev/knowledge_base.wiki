@@ -1,4 +1,4 @@
-# xml
+# В xml log4j определить специфический уровень для пакета
 ```xml
 ...
 <logger name="com.journaldev.log4j" additivity="true">
@@ -8,5 +8,6 @@
 </logger>
 ...
 ```
+[Источник](https://www.journaldev.com/10718/log4j-xml-example-configurations)
 
 [Назад к TechSkills](TechSkills)
