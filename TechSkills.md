@@ -12,6 +12,7 @@
 
 _Проблемы и решения_
 * [В Idea, "...so lombok will not work and has been disabled"](DisabledLombokIdea)
+* [В xml log4j определить специфический уровень для пакета](log4jXmlSpecificFotPackage)
 
 ## Kotlin
 * [Основные черты](KotlinMainIdeas)
