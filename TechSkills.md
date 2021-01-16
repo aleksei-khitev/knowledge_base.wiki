@@ -57,6 +57,7 @@ _Полезные ссылки_
 * [mariadb](mariadb)
 
 ## Облака
+* [Paas, SaaS, IaaS](PaasSaaSIaaS)
 * [Приемы создания 12-факторных приложений](TwelveFactorAppMethodology)
 
 ***
