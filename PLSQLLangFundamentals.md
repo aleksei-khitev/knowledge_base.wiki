@@ -117,4 +117,70 @@ _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для професс
 Когда выполнение блока будет завершено, все эти структуры становяться недоступными<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.79_
 
+## Уточнение ссылок
+По аналогии с запросом SQL (`select u.name from users u`), можно уточнять ссылки на переменные и прочее в PL/SQL<br/>
+К примеру, если есть процедура `set_global`, то можно обратиться к ее переменной `set_global.l_count`. Аналогично с пакетами и прочим.
+```sql
+CREATE OR REPLACE PROCEDURE calc_totals
+IS
+    l_year_total NUMBER;
+BEGIN
+    l_year_total := 5;
+    DBMS_OUTPUT.PUT_LINE('years count = ' || calc_totals.l_year_total);
+    ...
+
+    /* Начало вложенного блока */
+    <<local_block>>
+    DECLARE
+        l_month_total NUMBER;
+        ....
+    BEGIN
+        local_block.l_month_total := calc_totals.l_year_total / 12;
+        DBMS_OUTPUT.PUT_LINE('Months count = ' || local_block.l_month_total);
+        ...
+    END set_l_month_total;
+    /* Конец вложенного блока */
+
+END;
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/fundamentals/inner_block_with_clarifications.sql)<br/>
+Локальные переменные перекрывают родительские
+```sql
+CREATE OR REPLACE PROCEDURE calc_totals
+IS
+    ...
+    l_owner_block VARCHAR2(20);
+BEGIN
+    ...
+    l_owner_block := 'PROCEDURE';
+
+    /* Начало вложенного блока */
+    <<local_block>>
+    DECLARE
+        ...
+        l_owner_block VARCHAR2(20);
+    BEGIN
+        ...
+        l_owner_block := 'LOCAL BLOCK';
+        DBMS_OUTPUT.PUT_LINE('l_owner_block = ' || l_owner_block);
+        DBMS_OUTPUT.PUT_LINE('calc_totals.l_owner_block = ' || calc_totals.l_owner_block);
+    END set_l_month_total;
+    /* Конец вложенного блока */
+
+END;
+```
+Вывод
+```
+SYS@//localhost/XEPDB1 > @inner_block_with_clarifications.sql
+
+Procedure created.
+
+years count = 5
+Months count = .4166666666666666666666666666666666666667
+l_owner_block = LOCAL BLOCK
+calc_totals.l_owner_block = PROCEDURE
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/fundamentals/inner_block_with_clarifications.sql)<br/>
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.80-81_
+
 [Назад к TechSkills](TechSkills)
