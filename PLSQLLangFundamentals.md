@@ -144,6 +144,9 @@ BEGIN
 END;
 ```
 [Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/fundamentals/inner_block_with_clarifications.sql)<br/>
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.80-81_
+
+## Видимость
 Локальные переменные перекрывают родительские
 ```sql
 CREATE OR REPLACE PROCEDURE calc_totals
@@ -181,6 +184,46 @@ l_owner_block = LOCAL BLOCK
 calc_totals.l_owner_block = PROCEDURE
 ```
 [Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/fundamentals/inner_block_with_clarifications.sql)<br/>
-_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.80-81_
+В общем случае видимым идентификатором может быть:
+* идентификатор, объевленный в текущем блоке
+* идентификатор, объявленный в блоке, который включает текущий блок
+* отдельный объект базы данных (таблица, представление...) или объект PL/SQL (процедура, функция), владельцем которого вы являетесь
+* индексная переменная цикла (только внутри цикла)
+
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.82_
+
+## Объявление переменной в пакете
+```sql
+CREATE OR REPLACE PACKAGE eso
+IS
+    resistance_cap NUMBER := 33;
+END eso;
+/
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('resistance cap = ' || eso.resistance_cap);
+END;
+/
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/fundamentals/pkg_with_variable.sql)
+Вывод
+```
+SYS@//localhost/XEPDB1 > @pkg_with_variable
+
+Package created.
+
+resistance cap = 33
+
+PL/SQL procedure successfully completed.
+```
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.83_
+
+## Вложенные программы
+Влаженная программа (_nested programs_) представляет собой процедуру или функцию, которая полностью размещается в разделе объявлений внешнего блока.<br/>
+Вложенная программа может обращаться ко всем переменным и параметрам, объявленным ранее во внешнем блока.
+```sql
+
+```
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.84_
 
 [Назад к TechSkills](TechSkills)
