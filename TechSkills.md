@@ -52,6 +52,9 @@ _Полезные ссылки_
 * [Базовые операции PL/SQL](PLSQLBasicOps)
 * [Основы язык PL/SQL](PLSQLLangFundamentals)
 
+## XSL(T)
+* [Язык XSL T](XSLTLang)
+
 ## Data Base
 * [sql](sql)
 * [mariadb](mariadb)
