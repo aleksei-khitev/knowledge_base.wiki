@@ -57,7 +57,7 @@ _XSLT_ трансформирует каждый элемент XML в (X)HTML<b
 
 </xsl:stylesheet>
 ```
-[Пример XSL](https://github.com/aleksei-khitev/knowledge_base/blob/master/xslt/basic/ticket_catalog_list.xsl)
-За счет прилинковки xsl в xml, при открытии XML файла в браузере, документ будет отображен, как прописано в XSL<br/>
+[Пример XSL](https://github.com/aleksei-khitev/knowledge_base/blob/master/xslt/basic/ticket_catalog_list.xsl)<br/>
+За счет прилинковки xsl в xml `<?xml-stylesheet type="text/xsl" href="ticket_catalog_list.xsl"?>`, при открытии XML файла в браузере, документ будет отображен, как прописано в XSL<br/>
 ![](https://github.com/aleksei-khitev/knowledge_base/blob/master/xslt/basic/xslt.png)<br/>
 [Источник](https://www.w3schools.com/xml/xsl_transformation.asp)
