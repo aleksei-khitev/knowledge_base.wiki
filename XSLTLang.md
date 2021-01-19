@@ -1,0 +1,63 @@
+# Язык XSL(T)
+## XSL
+**XSL** - E**X**tensible **S**tylesheet **L**anguage - язык стилей основанный на XML<br/>
+_XSL_ определяет, как отображать элементы `XML`<br/>
+[Источник](https://www.w3schools.com/xml/xsl_languages.asp)
+
+## Состав XSL
+* **XSLT** - язык для трансофрмации XML документов
+* **XPath** - язык для навигации по XML документу
+* **XQuery** - язык для запроса XML документа
+
+[Источник](https://www.w3schools.com/xml/xsl_languages.asp)
+
+## XSLT
+**XSLT** используется для трансформации документа XML в другой XML документ или другой документ, который может быть отображен браузером, как _HTML_ или _XHTML_. Наиболее важная часть _XSL_<br/>
+_XSLT_ трансформирует каждый элемент XML в (X)HTML<br/>
+При помощи, _XSLT_ можно добавить элементы, атрибуты, сортировать, скрывать, элементы, проверять условия, и т.д.
+[Источник](https://www.w3schools.com/xml/xsl_languages.asp)
+
+## Пример
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="ticket_catalog_list.xsl"?>
+<tickets>
+    <ticket>
+        <key>SP-123</key>
+        <name>Java 11 Migration</name>
+    </ticket>
+    ...
+</tickets>
+```
+[Пример XML](https://github.com/aleksei-khitev/knowledge_base/blob/master/xslt/basic/data.xml)
+```xsl
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="2.0"
+                xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:template match="/">
+        <html>
+            <body>
+                <h2>Current Tickets</h2>
+                <table border="1">
+                    <tr bgcolor="#9acd32">
+                        <th>Key</th>
+                        <th>Name</th>
+                    </tr>
+                    <xsl:for-each select="tickets/ticket">
+                        <tr>
+                            <td><xsl:value-of select="key"/></td>
+                            <td><xsl:value-of select="name"/></td>
+                        </tr>
+                    </xsl:for-each>
+                </table>
+            </body>
+        </html>
+    </xsl:template>
+
+</xsl:stylesheet>
+```
+[Пример XSL](https://github.com/aleksei-khitev/knowledge_base/blob/master/xslt/basic/ticket_catalog_list.xsl)
+За счет прилинковки xsl в xml, при открытии XML файла в браузере, документ будет отображен, как прописано в XSL
+![](https://github.com/aleksei-khitev/knowledge_base/blob/master/xslt/basic/xslt.png)
+[Источник](https://www.w3schools.com/xml/xsl_transformation.asp)
