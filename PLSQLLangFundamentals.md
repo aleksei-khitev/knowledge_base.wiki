@@ -302,7 +302,7 @@ _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для професс
 | Тип | Примеры |
 | --- | --- |
 | Числа | `415`, `21.6`, `3.14152654f`, `7D`, `NULL` |
-| Строки | `'This is my sentence'`, `'01-OCT-1986'`, `q'!hello!'`, NULL |
+| Строки | `'This is my sentence'`, `'01-OCT-1986'`, `q'!hello!'`, `NULL` |
 | Временные интервалы | `INTERVAL '25-6' YEAR TO MONTH`, `INTERVAL '-18' MONTH`, `NULL` |
 | Логические | `TRUE`, `FALSE`, `NULL` |
 
