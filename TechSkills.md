@@ -53,7 +53,8 @@ _Полезные ссылки_
 * [Основы язык PL/SQL](PLSQLLangFundamentals)
 
 ## XSL(T)
-* [Язык XSL T](XSLTLang)
+* [Язык XSL(T)](XSLTLang)
+* [Альтернатива скабкам (val | anotherval)](xsltParanthelessAlternative)
 
 ## Data Base
 * [sql](sql)
