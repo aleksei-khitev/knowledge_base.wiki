@@ -64,6 +64,8 @@ _Полезные ссылки_
 * [Paas, SaaS, IaaS](PaasSaaSIaaS)
 * [Приемы создания 12-факторных приложений](TwelveFactorAppMethodology)
 
+## GIT
+* [push локальной ветки на сервер](gitLocalBranchPush)
 ***
 
 * [Шаблоны и примеры](TemplatesAndExamples)
