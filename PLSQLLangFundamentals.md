@@ -308,4 +308,30 @@ _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для професс
 
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.88-89_
 
+## NULL
+Переменные почти всех типов данных могут существовать в состоянии `NULL` (отсутствие значения). Кроме ассоциативных массивов, экземпляры которых всегда отличны от `NULL`<br/>
+`NULL`-строка _обычно_ неотличима от литерала из нуля символов `''`
+```sql
+'' IS NULL
+```
+Это уловие равно `TRUE` как в SQL, так и в PL/SQL. Аналогично для переменной типа `VARCHAR2`
+```sql
+SYS@//localhost/XEPDB1 > DECLARE
+  2      str VARCHAR2(1) := '';
+  3  BEGIN
+  4      IF str IS NULL
+  5      THEN
+  6          DBMS_OUTPUT.PUT_LINE('NULL');
+  7      ELSE
+  8          DBMS_OUTPUT.PUT_LINE('NOT NULL');
+  9      END IF;
+ 10  END;
+ 11  /
+NULL
+
+PL/SQL procedure successfully completed.
+```
+Однако ля `CHAR` дело обстоит сложнее<br/>
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.89-90_
+
 [Назад к TechSkills](TechSkills)
