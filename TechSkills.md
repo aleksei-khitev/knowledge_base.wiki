@@ -24,6 +24,7 @@ _Полезные ссылки_
 
 ## Build Tools
 * [Запуск сборки Maven без тестов](mavenSkipTests)
+* [Запуск конкретного теста в Maven](mavenSingleTestLuaunch)
 * [Добавление библиотек из локальных файлов](mvnAddLocalJars)
 
 ## JS
