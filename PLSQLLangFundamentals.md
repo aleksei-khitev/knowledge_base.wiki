@@ -357,4 +357,57 @@ NOT NULL
 Время от времени могут возникнуть необходимость в выполнении явных преобразований с использованием синтаксических конструкций вида `TO_NUMBER(NULL)` или `CAST(NULL AS NUMBER)`<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.89-90_
 
+## Одинарные кавычки внутри строки
+До выхода Oracle10g для включения одинарной кавычки, приходилось удваивать их.
+```sql
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('There''s no buiness like show business');
+    DBMS_OUTPUT.PUT_LINE('"Hound of the Baskervilles"');
+    DBMS_OUTPUT.PUT_LINE(''');
+
+```
+NOT NULL
+```
+При замене условя `IF str IS NULL` на `IF str = ' '` результат положительный
+### Преобразование NULL
+БД пытается неявно преобразовать `NULL` к типу значения, необходимому для текущей операции.<br/>
+Время от времени могут возникнуть необходимость в выполнении явных преобразований с использованием синтаксических конструкций вида `TO_NUMBER(NULL)` или `CAST(NULL AS NUMBER)`<br/>
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.89-90_
+
+## Одинарные кавычки внутри строки
+До выхода Oracle10g для включения одинарной кавычки, приходилось удваивать их, но это приводит к увеличению кавыче.<br/>
+Для спредоставления литерала из двух одиночных кавычек требуется целых **шесть** символов
+```sql
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('There''s no buiness like show business');
+    DBMS_OUTPUT.PUT_LINE('"Hound of the Baskervilles"');
+    DBMS_OUTPUT.PUT_LINE('''');
+    DBMS_OUTPUT.PUT_LINE('''hello''');
+    DBMS_OUTPUT.PUT_LINE('''''');
+END;
+/
+```
+Вывод
+```
+There's no buiness like show business
+"Hound of the Baskervilles"
+'
+'hello'
+''
+```
+Для упрощения в Oracle10g появились специальные ограничители - литерал начинается с символа `q`, а выражение в ограничителях заключается в одиночные кавычи
+```sql
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(q'( There's no buiness like show business)');
+    DBMS_OUTPUT.PUT_LINE(q'{ "Hound of the Baskervilles" }');
+    DBMS_OUTPUT.PUT_LINE(q'[ ' ]');
+    DBMS_OUTPUT.PUT_LINE(q'!'hello'!');
+    DBMS_OUTPUT.PUT_LINE(q'|''|');
+END;
+/
+```
+Вывод тот же<br/>
+ВМожно использовать как простые ограничители (`!`, `|` и т.д.), так и _парные_: левые и правая круглые, фигурные и квадратные скобки<br/>
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.90-91_
+
 [Назад к TechSkills](TechSkills)
