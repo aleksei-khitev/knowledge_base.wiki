@@ -1,0 +1,10 @@
+# Запуск конкретного теста в Maven
+```sh
+mvn test -Dtest=TestClass
+```
+Не проверенно, но говорят, что метод теста можно запустить так
+```sh
+mvn test -Dtest=TestClass#testMethod
+```
+
+[Назад к TechSkills](TechSkills)
