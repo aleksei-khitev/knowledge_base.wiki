@@ -481,4 +481,81 @@ END;
 ```
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.94_
 
+## Метки
+Метки предназначены для присваивания имени определенной части программы
+```sql
+<<идентификатор>>
+```
+Метка не имеет завершителя и располагается непосредственно перед фрагментом кода, имя которого она определяет.<br/>
+С помощью метки можно задать имя анонимного блока
+```sql
+ ...
+
+    /* Начало вложенного блока */
+    <<local_block>>
+    DECLARE
+        l_month_total NUMBER;
+        ....
+    BEGIN
+        local_block.l_month_total := calc_totals.l_year_total / 12;
+        DBMS_OUTPUT.PUT_LINE('Months count = ' || local_block.l_month_total);
+        ...
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/fundamentals/inner_block_with_clarifications.sql)<br/>
+`END` может быть с имененм метки `END local_block;`
+### Метки для уточнения ссылок
+Метки можно использовать для уточнения ссылок на элементы внешнего блока
+```sql
+CREATE OR REPLACE PROCEDURE multiply
+IS
+    l_multiplier NUMBER := 0.9;
+BEGIN
+    <<outer_block>>
+    DECLARE
+        l_multiplier NUMBER := 0.8;
+    BEGIN
+
+        DECLARE
+            l_multiplier NUMBER := 0.7;
+        BEGIN
+            DBMS_OUTPUT.PUT_LINE('nested multiplier = ' || l_multiplier);
+            DBMS_OUTPUT.PUT_LINE('outer multiplier = ' || outer_block.l_multiplier);
+            DBMS_OUTPUT.PUT_LINE('procedure multiplier = ' || multiply.l_multiplier);
+        END;
+    END outer_block;
+    /* Конец вложенного блока */
+
+END;
+```
+При выполнении вывод
+```
+nested multiplier = .7
+outer multiplier = .8
+procedure multiplier = .9
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/fundamentals/label.sql)
+### Метки как точки перехода
+Метки могут быть целевыми точками перехода для команд `GOTO`
+```sql
+BEGIN
+    <<outer_loop>>
+    LOOP
+        DBMS_OUTPUT.PUT_LINE('Outer Iteration');
+        LOOP
+            DBMS_OUTPUT.PUT_LINE('Inner Iteration');
+            EXIT outer_loop;
+        END LOOP;
+    END LOOP;
+END;
+/
+```
+Вывод
+```
+Outer Iteration
+Inner Iteration
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/fundamentals/label_as_goto.sql)<br/>
+Без метки `<<outer_loop>>` команда `EXIT` вышла бы только из текущего внутреннего цикла<br/>
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.94-95_
+
 [Назад к TechSkills](TechSkills)
