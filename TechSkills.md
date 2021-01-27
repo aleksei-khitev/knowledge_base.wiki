@@ -52,6 +52,7 @@ _Полезные ссылки_
 * [SQL*Plus](SqlPlus)
 * [Базовые операции PL/SQL](PLSQLBasicOps)
 * [Основы язык PL/SQL](PLSQLLangFundamentals)
+* [Условия и переходы в PL/SQL](PLSQLConditionsAndGoTo)
 
 ## XSL(T)
 * [Язык XSL(T)](XSLTLang)
