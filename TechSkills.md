@@ -69,6 +69,7 @@ _Полезные ссылки_
 
 ## GIT
 * [push локальной ветки на сервер](gitLocalBranchPush)
+* [Локальный merge](gitLocalMerge)
 * [Просмотреть неза-push-енные commit-ы и различия](gitUnPushedCommitsAndDiffs)
 ***
 
