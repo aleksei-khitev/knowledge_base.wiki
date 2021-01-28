@@ -4,7 +4,7 @@
 git checkout -b new-feature master
 # Какие то изменения и commit
 git add <file>
-git commit -m "СCHange something"
+git commit -m "Change something"
 # Переход на ветку В КОТОРУЮ нужно мерджить
 git checkout master
 # merge ветки
