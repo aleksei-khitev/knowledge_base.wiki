@@ -30,6 +30,7 @@ _Полезные ссылки_
 ## JS
 * [NodeJS](NodeJS)
 * [ReactJS](ReactJS)
+* [AngularJS 1.7](AngularJS)
 * [HTML5 File API в Chrome](Html5FileApiChrome)
 
 ## Administarting, DevOpsing
