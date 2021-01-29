@@ -29,10 +29,20 @@ npm start
 Используется для обозначения корня элемента приложения<br/>
 
 ### Подключение Angular-а
-`<script src="lib/angular/angular.js"></script>` загружает и выполняет callback, который ищет `ngApp` и загружает приложение angular<br/>
+`<script src="lib/angular/angular.js"></script>` загружает и выполняет callback, который ищет `ngApp` и начинает bootstrapping<br/>
 
 ### Выражение в двойных фигурных скобках
 В строке `Nothing here {{'yet' + '!'}}` конструкция `{{...}}` обозначает, что выражение в скобках должно быть вычисленно и подставлено в это место<br/>
+
+### Bootstrapping
+Во время bootstrapping-а:
+1. создается injector
+1. injector создает root scope, который будет контекстом для модели приложения
+1. "компилирует" DOM начиная с корневого элемента `ngApp`, вычисляя все значения и выполняя привязки
+
+После окончания bootstrapping-а, приложение переходит в ожидание входящих события из браузера или hhtp, которые могут изменить модель.<br/>
+При изменении значений в модели, приложение отразит их за счет обновления соотвествтующих привязок<br/>
+![](https://code.angularjs.org/1.7.9/docs/img/tutorial/tutorial_00.png)<br/>
 [Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_00)
 
 [Назад к TechSkills](TechSkills)
