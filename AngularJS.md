@@ -1,4 +1,7 @@
 ## AngularJS 1.7
+## Ссылка на путой проект (семя)
+[angular-seed](https://github.com/angular/angular-seed)
+
 ## Сборка и запуск
 ```sh
 npm install
