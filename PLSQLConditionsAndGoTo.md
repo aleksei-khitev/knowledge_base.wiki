@@ -116,7 +116,7 @@ END CASE;
     END CASE;
 ...
 ```
-[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/conditions/simple_case.sql)
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/conditions/simple_case.sql)<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.106-107_
 
 [Назад к TechSkills](TechSkills)
