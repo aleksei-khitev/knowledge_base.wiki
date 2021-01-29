@@ -91,4 +91,32 @@ END IF;
 Если _условие1_ равно `FALSE` или `NULL`, PL/SQL прервет вычисление и не пойдет в ветвь `THEN`<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.103_
 
+Простые команды CASE
+```sql
+CASE выражение
+WHEN результат_1 THEN
+    команды_1
+WHEN результат_2 THEN
+    команды_2
+...
+ELSE
+    команды_else
+END CASE;
+```
+Ветвь `ELSE` не обязательна
+```sql
+...
+    CASE craft_shortcut
+    WHEN 'MS' THEN
+        DBMS_OUTPUT.PUT_LINE('Metall Smith');
+    WHEN 'T' THEN
+        DBMS_OUTPUT.PUT_LINE('Tailor');
+    ELSE
+        RAISE invalid_craft_shortcut;
+    END CASE;
+...
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/conditions/simple_case.sql)
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.106-107_
+
 [Назад к TechSkills](TechSkills)
