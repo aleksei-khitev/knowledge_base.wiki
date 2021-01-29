@@ -29,7 +29,7 @@ _XSLT_ трансформирует каждый элемент XML в (X)HTML<b
     ...
 </tickets>
 ```
-[Пример XML](https://github.com/aleksei-khitev/knowledge_base/blob/master/xslt/basic/data.xml)
+[Пример XML первого коммита](https://github.com/aleksei-khitev/knowledge_base/blob/85bc6797b8c87c1b6fcbb092803264222dcc7a4a/xslt/basic/data.xml)
 ```xsl
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet version="2.0"
@@ -57,7 +57,7 @@ _XSLT_ трансформирует каждый элемент XML в (X)HTML<b
 
 </xsl:stylesheet>
 ```
-[Пример XSL](https://github.com/aleksei-khitev/knowledge_base/blob/master/xslt/basic/ticket_catalog_list.xsl)<br/>
+[Пример XSL](https://github.com/aleksei-khitev/knowledge_base/blob/85bc6797b8c87c1b6fcbb092803264222dcc7a4a/xslt/basic/ticket_catalog_list.xsl)<br/>
 За счет прилинковки xsl в xml `<?xml-stylesheet type="text/xsl" href="ticket_catalog_list.xsl"?>`, при открытии XML файла в браузере, документ будет отображен, как прописано в XSL<br/>
 ![](https://github.com/aleksei-khitev/knowledge_base/blob/master/xslt/basic/xslt.png)<br/>
 [Источник](https://www.w3schools.com/xml/xsl_transformation.asp)
@@ -66,5 +66,65 @@ _XSLT_ трансформирует каждый элемент XML в (X)HTML<b
 `<xsl:template>` используется для построения template-ов.<br/>
 Атрибут `match` используется для определения XML элемента. К примеру, `match="/"` указывает, что применить нужно ко всему документу.<br/>
 [Источник](https://www.w3schools.com/xml/xsl_templates.asp)
+
+## <xsl:value-of>
+Элемент `<xsl:value-of>` может быть использован для извлечения значения элемента XML
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="ticket_catalog_list.xsl"?>
+<project>
+    <id>1</id>
+    <name>IT Organizer</name>
+    ...
+</project>
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/9fc4989c0866330a8285a04ddb029d9265f82913/xslt/basic/data.xml)
+[Источник](https://www.w3schools.com/xml/xsl_value_of.asp)
+```xsl
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="2.0"
+                xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:template match="/">
+        <html>
+            <body>
+                <h1><xsl:value-of select="project/name"/></h1>
+                ...
+            </body>
+        </html>
+    </xsl:template>
+
+</xsl:stylesheet>
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/9fc4989c0866330a8285a04ddb029d9265f82913/xslt/basic/ticket_catalog_list.xsl)<br/>
+[Источник](https://www.w3schools.com/xml/xsl_value_of.asp)
+
+## <xsl:for-each>
+Элемент `<xsl:for-each>` может использоваться для выбор всех элементов XML определенной ноды
+```xsl
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="2.0"
+                xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:template match="/">
+        <html>
+            <body>
+                ...
+                    <xsl:for-each select="tickets/ticket">
+                        <tr>
+                            <td><xsl:value-of select="key"/></td>
+                            <td><xsl:value-of select="name"/></td>
+                        </tr>
+                    </xsl:for-each>
+                </table>
+            </body>
+        </html>
+    </xsl:template>
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/xslt/basic/ticket_catalog_list.xsl)
+[Источник](https://www.w3schools.com/xml/xsl_for_each.asp)
+
+## Фильтрация в <xsl:for-each>
+[Источник](https://www.w3schools.com/xml/xsl_for_each.asp)
 
 [Назад к TechSkills](TechSkills)
