@@ -119,4 +119,45 @@ END CASE;
 [Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/conditions/simple_case.sql)<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.106-107_
 
+## Поисковая команда CASE
+```sql
+CASE
+WHEN выражение_1 THEN
+    команды_1
+WHEN выражение_2 THEN
+    команды_2
+...
+ELSE
+    команды_else
+END CASE;
+```
+Или в более длинной записи
+```sql
+CASE TRUE
+WHEN выражение_1 THEN
+    команды_1
+WHEN выражение_2 THEN
+    команды_2
+...
+ELSE
+    команды_else
+END CASE;
+```
+Условия `WHEN` проверяются в строго определенном порядке, от начала к концу.<br/>
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.107-109_
+
+## Вложенные CASE
+```sql
+CASE
+WHEN выражение_1 THEN
+    CASE TRUE
+    WHEN внутреннее_выражение_1 THEN
+        внутренние_команды_1
+    END CASE;
+WHEN выражение_2 THEN
+    команды_2
+END CASE;
+```
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.109_
+
 [Назад к TechSkills](TechSkills)
