@@ -122,9 +122,97 @@ _XSLT_ трансформирует каждый элемент XML в (X)HTML<b
     </xsl:template>
 ```
 [Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/xslt/basic/ticket_catalog_list.xsl)
-[Источник](https://www.w3schools.com/xml/xsl_for_each.asp)
 
-## Фильтрация в <xsl:for-each>
+### Фильтрация в <xsl:for-each>
+**Допустимые операторы при фильтрации:**
+* `=`  (equal)
+* `!=` (not equal)
+* `&lt;` less than
+* `&gt;` greater than
+
+
+```xml
+...
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="ticket_catalog_list.xsl"?>
+<project>
+    ...
+    <tickets>
+        <ticket>
+            ...
+            <priority>P2</priority>
+        </ticket>
+        <ticket>
+            ...
+            <priority>P1</priority>
+        </ticket>
+        <ticket>
+            ...
+            <priority>P3</priority>
+        </ticket>
+    </tickets>
+</project>
+...
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/060a22807b6944b4d0c1eb384f726b4d5263ae9a/xslt/basic/data.xml)
+```xsl
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="2.0"
+                xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:template match="/">
+        <html>
+            <body>
+                ...
+                <h2>Blockers</h2>
+                <table border="1">
+                    ...
+                    <xsl:for-each select="project/tickets/ticket[priority='P1']">
+                        ...
+                    </xsl:for-each>
+                </table>
+                <h2>Other Tickets</h2>
+                <table border="1">
+                    ...
+                    <xsl:for-each select="project/tickets/ticket[priority='P2']|project/tickets/ticket[priority='P3']">
+                        ...
+                    </xsl:for-each>
+                </table>
+            </body>
+        </html>
+    </xsl:template>
+
+</xsl:stylesheet>
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/060a22807b6944b4d0c1eb384f726b4d5263ae9a/xslt/basic/ticket_catalog_list.xsl)<br/>
+
+### <xsl:sort>
+Элемент `<xsl:sort>` внутри `<xsl:for-each>` используется для сортировки
+```xsl
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="2.0"
+                xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:template match="/">
+        <html>
+            <body>
+                ...
+                <h2>Other Tickets</h2>
+                <table border="1">
+                    ...
+                    <xsl:for-each select="project/tickets/ticket[priority='P2']|project/tickets/ticket[priority='P3']">
+                        <xsl:sort select="priority"/>
+                        ...
+                    </xsl:for-each>
+                </table>
+            </body>
+        </html>
+    </xsl:template>
+
+</xsl:stylesheet>
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/69a1f3963d9192d52799ede1e44116c40f3874f2/xslt/basic/ticket_catalog_list.xsl)
+
 [Источник](https://www.w3schools.com/xml/xsl_for_each.asp)
 
 [Назад к TechSkills](TechSkills)
