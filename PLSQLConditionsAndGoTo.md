@@ -160,4 +160,32 @@ END CASE;
 ```
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.109_
 
+## Выражения CASE
+Результат CASE-а можно записать в переменную или вернуть как результат из функции
+```sql
+...
+    l_addition_to_salary :=
+        CASE
+            WHEN good_calls >= 98 THEN 3000
+            WHEN good_calls >= 97 THEN 2000
+            WHEN good_calls >= 96 THEN 1000
+            ELSE 0
+        END;
+...
+```
+[Пример]()<br/>
+В случае с функцией, можно без присваиваний сразу соеденить `RETURN` и `CASE`<br/>
+Кроеме того, `CASE` можно вставить в вызов программы, как тут
+```sql
+give_bonus(employee_id,
+    CASE
+        WHEN salary >= 10000 AND salary <= 20000 THEN 1500
+        WHEN salary > 20000 AND salary <= 40000 THEN 1000
+        WHEN salary > 40000 THEN 500
+        ELSE 0
+    END);
+```
+В качестве выражения, можно использовать и _простой_ и _поисковый_ варианты CASE<br/>
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.110-111_
+
 [Назад к TechSkills](TechSkills)
