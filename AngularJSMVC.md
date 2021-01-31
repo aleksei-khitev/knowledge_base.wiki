@@ -1,3 +1,76 @@
 # AngularJS MVC
+AngularJS использует design pattern MVC<br/>
+[Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_02)
 
-[Наад к ]()
+## View и Template
+В AngularJS _view_ является проекцией модели через HTML _template_<br/>
+Когда модель меняется, AngularJS обновляет соответствующие точки binding-а, которые обновляют _view_<br/>
+Angular строит _view_ из _tenplate_-а
+```html
+<!doctype html>
+<html lang="en" ng-app="statusReaderView">
+  <head>
+    <meta charset="utf-8">
+    <title>My HTML File</title>
+    <link rel="stylesheet" href="lib/bootstrap/dist/css/bootstrap.css" />
+    <script src="lib/angular/angular.js"></script>
+    <script src="app.js"></script>
+  </head>
+  <body ng-controller="StatusesController">
+    <h1>Statuses</h1>
+    <ul>
+      <li ng-repeat="status in statuses">
+        <span>{{status.name}}</span>
+        <p>{{status.status}}</p>
+      </li>
+    </ul>
+  </body>
+</html>
+```
+[app/index.html](https://github.com/aleksei-khitev/knowledge_base/blob/38b34e5c6d7e3a174601a7fdf991b6b965239ecf/angular/app/index.html)<br/>
+
+### ng-repeat="status in statuses"
+```html
+      <li ng-repeat="status in statuses">
+        <span>{{status.name}}</span>
+        <p>{{status.status}}</p>
+      </li>
+```
+является повторяющей директивой. `ng-repeat` говорит AngularJS-у создать элемент `<li>` для каждого эемента `status ` из списка `statuses`, используя элемент `<li>`как _template_<br/>
+
+### Выраженеия {{}} внутри блока ng-repeat
+Выражения, обернутые в двойные фигурные скобки (`{{status.name}}`, `{{status.status}}`) заменяются значениями выражения
+
+### ng-controller="StatusesController"
+Созданные в AngularJS контроллер прикрепляется к тегу `<body>`<br/>
+`StatusesController` отвечает за под-дерево DOM под элементом `<body>`
+
+[Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_02)
+
+## Модель и контроллер
+```js
+'use strict';
+
+// Define the `statusReaderView` module
+var statusReaderView = angular.module('statusReaderView', []);
+
+// Define the `StatusesController` controller on the `statusReaderView` module
+statusReaderView.controller('StatusesController', function StatusesController($scope) {
+  $scope.statuses = [
+    {
+      name: 'Tomcat',
+      status: 'Ok'
+    }, {
+      name: 'Free Space',
+      status: '800MB'
+    }, {
+      name: 'Apache',
+      status: 'Ok'
+    }
+  ];
+});
+```
+[app/app.js](https://github.com/aleksei-khitev/knowledge_base/blob/38b34e5c6d7e3a174601a7fdf991b6b965239ecf/angular/app/app.js)
+[Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_02)
+
+[Наад к AngularJS](https://github.com/aleksei-khitev/knowledge_base/wiki/AngularJS)
