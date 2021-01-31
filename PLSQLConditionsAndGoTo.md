@@ -173,7 +173,7 @@ _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для професс
         END;
 ...
 ```
-[Пример]()<br/>
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/conditions/case_expression.sql)<br/>
 В случае с функцией, можно без присваиваний сразу соеденить `RETURN` и `CASE`<br/>
 Кроеме того, `CASE` можно вставить в вызов программы, как тут
 ```sql
