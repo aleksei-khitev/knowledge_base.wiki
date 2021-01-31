@@ -215,4 +215,58 @@ _XSLT_ трансформирует каждый элемент XML в (X)HTML<b
 
 [Источник](https://www.w3schools.com/xml/xsl_for_each.asp)
 
+## <xsl:if>
+`<xsl:if>` используется для проверки условий<br/>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="ticket_catalog_list.xsl"?>
+<project>
+    ...
+    <tickets>
+        <ticket>
+            ...
+            <due_date>03.03.2021</due_date>
+        </ticket>
+        <ticket>
+            ...
+        </ticket>
+        <ticket>
+            ...
+        </ticket>
+    </tickets>
+</project>
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/d9f6e3c1d994d0d692042eca265ff14f2e88ca50/xslt/basic/data.xml)
+```xsi
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="2.0"
+                xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:template match="/">
+        <html>
+            <body>
+                ...
+                <table border="1">
+                    ...
+                    <xsl:for-each select="project/tickets/ticket[priority='P2']|project/tickets/ticket[priority='P3']">
+                        <xsl:sort select="priority"/>
+                        <tr>
+                            ...
+                            <td>
+                                <xsl:if test="due_date != ''">
+                                    <xsl:value-of select="due_date"/>
+                                </xsl:if>
+                            </td>
+                        </tr>
+                    </xsl:for-each>
+                </table>
+            </body>
+        </html>
+    </xsl:template>
+
+</xsl:stylesheet>
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/d9f6e3c1d994d0d692042eca265ff14f2e88ca50/xslt/basic/ticket_catalog_list.xsl)<br/>
+[Источник](https://www.w3schools.com/xml/xsl_if.asp)
+
 [Назад к TechSkills](TechSkills)
