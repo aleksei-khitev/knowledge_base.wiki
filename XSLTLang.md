@@ -269,4 +269,55 @@ _XSLT_ трансформирует каждый элемент XML в (X)HTML<b
 [Пример](https://github.com/aleksei-khitev/knowledge_base/blob/d9f6e3c1d994d0d692042eca265ff14f2e88ca50/xslt/basic/ticket_catalog_list.xsl)<br/>
 [Источник](https://www.w3schools.com/xml/xsl_if.asp)
 
+## <xsl:choose>
+Элемент `<xsl:choose>` используется для проверки нескольких условий.<br/>
+В этом элементе есть аналог `else` из других языков - элемент `<xsl:otherwise>`
+```xsl
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="2.0"
+                xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:template match="/">
+        <html>
+            <body>
+                ...
+                <h2>Blockers</h2>
+                <xsl:choose>
+                    <xsl:when test="project/tickets/ticket[priority='P1'] != ''">
+                        <table border="1">
+                            ...
+                        </table>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        No blockers
+                    </xsl:otherwise>
+                </xsl:choose>
+                ...
+            </body>
+        </html>
+    </xsl:template>
+
+</xsl:stylesheet>
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/93e66acdf502b1c2441b0157698aaf025b93a2ea/xslt/basic/ticket_catalog_list.xsl)<br/>
+Можно сделать проверку нескольких условий (аналог `switch` или `case` из других языков)
+```xsl
+...
+      <xsl:choose>
+        <xsl:when test="price &gt; 10">
+          <td bgcolor="#ff00ff">
+          <xsl:value-of select="artist"/></td>
+        </xsl:when>
+        <xsl:when test="price &gt; 9">
+          <td bgcolor="#cccccc">
+          <xsl:value-of select="artist"/></td>
+        </xsl:when>
+        <xsl:otherwise>
+          <td><xsl:value-of select="artist"/></td>
+        </xsl:otherwise>
+      </xsl:choose>
+...
+```
+[Источник](https://www.w3schools.com/xml/xsl_choose.asp)
+
 [Назад к TechSkills](TechSkills)
