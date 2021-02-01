@@ -70,7 +70,31 @@ statusReaderView.controller('StatusesController', function StatusesController($s
   ];
 });
 ```
-[app/app.js](https://github.com/aleksei-khitev/knowledge_base/blob/38b34e5c6d7e3a174601a7fdf991b6b965239ecf/angular/app/app.js)
+[app/app.js](https://github.com/aleksei-khitev/knowledge_base/blob/38b34e5c6d7e3a174601a7fdf991b6b965239ecf/angular/app/app.js)<br/>
+Модель данных (в данном случае) инстанциируется внутри контроллера `StatusesController`<br/>
+**Контроллер** - просто конструктор, принимающий `$scope` в качестве параметра
+```js
+...
+statusReaderView.controller('StatusesController', function StatusesController($scope) {
+    ...
+}
+...
+```
+Тут определяем, что контроллер называется `StatusesController` и он регистрируется в модуле AngularJS `statusReaderView`<br/>
+Модуль создается ранее в _app.js_ (`angular.module('phonecatApp', []);`)<br/>
+В HTML, имя модуля определяется в `ngApp` (`<html lang="en" ng-app="statusReaderView">`)<br/>
+Использование контроллера определяется в HTML при помощи `ng-controller`
+```html
+...
+<body ng-controller="StatusesController">
+...
+</body>
+...
+```
+Внутри эта элемента возможно использование `scope`, определенного в подключенном контроллере<br/>
+[Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_02)
+
+## Scope
 [Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_02)
 
 [Наад к AngularJS](https://github.com/aleksei-khitev/knowledge_base/wiki/AngularJS)
