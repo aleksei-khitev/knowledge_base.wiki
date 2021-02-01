@@ -33,6 +33,9 @@ _Полезные ссылки_
 * [AngularJS 1.7](AngularJS)
 * [HTML5 File API в Chrome](Html5FileApiChrome)
 
+## Архитектура
+* [С4 или Контекстная диаграмма](C4Diagram)
+
 ## Administarting, DevOpsing
 * [Linux](linux)
 * [Сеть](Net)
