@@ -54,6 +54,7 @@ _Полезные ссылки_
 * [Базовые операции PL/SQL](PLSQLBasicOps)
 * [Основы язык PL/SQL](PLSQLLangFundamentals)
 * [Условия и переходы в PL/SQL](PLSQLConditionsAndGoTo)
+* [Циклы](PLSQLLoops)
 
 ## XSL(T)
 * [Язык XSL(T)](XSLTLang)
