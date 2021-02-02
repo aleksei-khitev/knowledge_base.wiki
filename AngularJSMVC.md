@@ -95,6 +95,13 @@ statusReaderView.controller('StatusesController', function StatusesController($s
 [Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_02)
 
 ## Scope
-[Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_02)
+Концепция scope-а в AngularJS крайне важна. Его можно считать клеем, сцепляющем модель, контроллеры и template-ы.<br/>
+AngularJS использует scope  содержащимися данными в template-ах, контроллерах и модели данных, чтобы держать view-хи и модели раздельными, но при этом синхронизированными.<br/>
+Любые изменения в модели данных отражаются во view-хах и наоборот<br/>
+![](https://code.angularjs.org/1.7.9/docs/img/tutorial/tutorial_02.png)<br/>
+
+### Построение scope и наследование
+Scope в AngularJS наследуется от родительского scope и так дальше вплоть до root scope-а приложения. Это позволяет использовать значения в разных частяж приложения<br/>
+[Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_02)<br/>
 
 [Наад к AngularJS](https://github.com/aleksei-khitev/knowledge_base/wiki/AngularJS)
