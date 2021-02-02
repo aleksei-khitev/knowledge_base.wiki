@@ -26,7 +26,7 @@ LOOP
     apply_something(balance_remaining);
 END LOOP;
 ```
-В PL/SQL нет цикла REPEAT UNTIL, так что .это поведение можно сымитировать с помощью `EXIT WHEN условие;`<br/>
+В PL/SQL нет цикла **REPEAT UNTIL**, так что .это поведение можно сымитировать с помощью `EXIT WHEN условие;`<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.116-118_
 
 [Назад к TechSkills](TechSkills)
