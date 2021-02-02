@@ -34,7 +34,8 @@ _Полезные ссылки_
 * [HTML5 File API в Chrome](Html5FileApiChrome)
 
 ## Архитектура
-* [С4 или Контекстная диаграмма](C4Diagram)
+* [Контекстная диаграмма или С4](C4Diagram)
+* [Диаграмма контейнеров](ContainerDiagram)
 
 ## Administarting, DevOpsing
 * [Linux](linux)
