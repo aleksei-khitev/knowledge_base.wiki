@@ -13,6 +13,8 @@ C4 расшифорвывается, как [Context, Container, Component and C
 * Добавьте связи между системой, пользователями и внешними системами.
 * Напишите содержательные комментарии по каждому компоненту.
 
+![](https://github.com/aleksei-khitev/knowledge_base/blob/master/architecture/status_reader_c4.png)<br/>
+
 ## Диаграмма контейнеров в C4
 **Контейнер** — это любой развертываемый объект или хранилище данных с точки зрения C4<br/>
 К примеру, мобильное приложение, сайт, виртуалка, докер-контейнер, БД, хранилище объектов.<br/>
@@ -27,7 +29,6 @@ C4 расшифорвывается, как [Context, Container, Component and C
 
 ![](https://github.com/aleksei-khitev/knowledge_base/blob/master/architecture/Status%20Reader%20Container%20Diagram.png)
 
-![](https://github.com/aleksei-khitev/knowledge_base/blob/master/architecture/status_reader_c4.png)<br/>
 [Источник](https://habr.com/ru/company/epam_systems/blog/538018/)
 
 [Назад к TechSkills](TechSkills)
