@@ -320,4 +320,72 @@ _XSLT_ трансформирует каждый элемент XML в (X)HTML<b
 ```
 [Источник](https://www.w3schools.com/xml/xsl_choose.asp)
 
+## <xsl:apply-templates>
+Элемент `<xsl:apply-templates>` применяет правила template-а к текущему элементу или дочерней node-е элемента<br/>
+Если добавить атрибут `select`, будет обработан только дочерние элементы, указанные в значении атрибута `select`<br/>
+Иными словами, при помощт `select`-ов можно определить, в каком порядке должны быть обработаны дочерние node-ы
+```xsl
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="2.0"
+                xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:template match="/">
+        <html>
+            <body>
+                ...
+                <xsl:choose>
+                    <xsl:when test="project/tickets/ticket[priority='P1'] != ''">
+                        <table border="1">
+                            ...
+                            <xsl:for-each select="project/tickets/ticket[priority='P1']">
+                                <tr>
+                                    <td><xsl:apply-templates select="key"/></td>
+                                    <td><xsl:apply-templates select="name"/></td>
+                                    <td><xsl:apply-templates select="due_date"/></td>
+                                </tr>
+                            </xsl:for-each>
+                        </table>
+                    </xsl:when>
+                    ...
+                </xsl:choose>
+                <h2>Other Tickets</h2>
+                <table border="1">
+                    ...
+                    <xsl:for-each select="project/tickets/ticket[priority='P2']|project/tickets/ticket[priority='P3']">
+                        <xsl:sort select="priority"/>
+                        <tr>
+                            <td><xsl:apply-templates select="key"/></td>
+                            <td><xsl:apply-templates select="name"/></td>
+                            <td><xsl:apply-templates select="priority"/></td>
+                            <td><xsl:apply-templates select="due_date"/></td>
+                        </tr>
+                    </xsl:for-each>
+                </table>
+            </body>
+        </html>
+    </xsl:template>
+
+    <xsl:template match="key">
+        <xsl:value-of select="."/>
+    </xsl:template>
+
+    <xsl:template match="name">
+        <span style="font-weight: bold"><xsl:value-of select="."/></span>
+    </xsl:template>
+
+    <xsl:template match="priority">
+        <span style="color:#ff0000"><xsl:value-of select="."/></span>
+    </xsl:template>
+
+    <xsl:template match="due_date">
+        <xsl:if test=". != ''">
+            <xsl:value-of select="."/>
+        </xsl:if>
+    </xsl:template>
+
+</xsl:stylesheet>
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/e9e26931b481239ebb4091ea02442deec23833dd/xslt/basic/ticket_catalog_list.xsl)<br/>
+[Источник](https://www.w3schools.com/xml/xsl_apply_templates.asp)
+
 [Назад к TechSkills](TechSkills)
