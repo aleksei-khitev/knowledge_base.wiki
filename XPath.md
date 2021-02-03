@@ -30,11 +30,16 @@
 ```
 Тут
 
-| | |
+| Название | Пояснение |
 | --- | --- |
 | Root Element | `project` |
-| Atomic value | `SP-198`, `logs Investigation` и т.д. |
+| Atomic value | `SP-198`, `logs Investigation` и т.д.<br/>Не имеют дочерних или родительских элементов |
 | Items | атомарные значения или node-ы |
+| Parent | У `tickets` parent-ом является `project`<br/>Parent может быть только один |
+| Children | У `ticket`, childern-элементами являются `estimation`, `priority`, `name` и `key`<br/>Их может быть 0, 1 или много |
+| Siblings | У элемента `estimation` sibling-ами являются `priority`, `name` и `key`<br/>Братья и сетры<br/>Node-ы, у которых тот же parent, что и у текущего |
+| Ancestors | У элемента `estimation`, ancestors-ами являются `ticket`, `tickets`, `project`<br/>Предок текущей node-ы, предок предка и т.д. |
+| Descendants | У `tickets` descendants-ами являются `ticket`, `estimation`, `priority`, `name` и `key`<br/>Дети текущей node-ы, дети детей и т.д. |
 
 [Источник](https://www.w3schools.com/xml/xpath_nodes.asp)
 
