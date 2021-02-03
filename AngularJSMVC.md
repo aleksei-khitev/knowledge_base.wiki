@@ -107,7 +107,26 @@ Scope в AngularJS наследуется от родительского scope 
 ## Тестирование контроллера
 Благодаря отделению контроллера от представления в AngularJS, можно легко протестировать контроллер<br/>
 В тесте мы используем сервис AngularJS `$controller`, который получает нужный контроллер. Еще в него могут быть переданы зависимости.<br/>
+```js
+describe('StatusesController', function() {
+  beforeEach(module('statusReaderView'));
 
+  it('should create a `statuses` model with 3 statuses', inject(function($controller) {
+    var scope = {};
+    var ctrl = $controller('StatusesController', {$scope: scope});
+    expect(scope.statuses.length).toBe(3);
+  }));
+
+});
+```
+[app/app.spec.js](https://github.com/aleksei-khitev/knowledge_base/blob/149d47baf18eb5043a6f13647f5098da8a0e1efa/angular/app/app.spec.js)пример<br/>
+Вначале теста, загружается модуль `statusReaderView`<br/>
+После этого мы инжектим сервис `$controller` и используем его для создания контроллера `StatusesController` с mock-ом scope-а и проверяется, что в итоге, scope содержит массив статусов с 3 элементами<br/>
+Для запуска етста нужно выполнить команду
+```sh
+npm test
+```
+Конфигурация framework-а тестирования производится в файле `karma.conf.js`<br/>
 [Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_02)<br/>
 
 [Наад к AngularJS](https://github.com/aleksei-khitev/knowledge_base/wiki/AngularJS)
