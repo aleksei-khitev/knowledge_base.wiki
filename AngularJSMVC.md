@@ -119,7 +119,7 @@ describe('StatusesController', function() {
 
 });
 ```
-[app/app.spec.js](https://github.com/aleksei-khitev/knowledge_base/blob/149d47baf18eb5043a6f13647f5098da8a0e1efa/angular/app/app.spec.js)пример<br/>
+[app/app.spec.js](https://github.com/aleksei-khitev/knowledge_base/blob/149d47baf18eb5043a6f13647f5098da8a0e1efa/angular/app/app.spec.js)<br/>
 Вначале теста, загружается модуль `statusReaderView`<br/>
 После этого мы инжектим сервис `$controller` и используем его для создания контроллера `StatusesController` с mock-ом scope-а и проверяется, что в итоге, scope содержит массив статусов с 3 элементами<br/>
 Для запуска етста нужно выполнить команду
