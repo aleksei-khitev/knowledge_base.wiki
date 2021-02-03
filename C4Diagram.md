@@ -48,6 +48,8 @@ C4 расшифорвывается, как [Context, Container, Component and C
 * Добавьте сетевые вызовы между узлами.
 * Добавьте ресурсы мониторинга.
 
+![](https://github.com/aleksei-khitev/knowledge_base/blob/master/architecture/status_reader_deployment_diagram.png)
+
 [Источник](https://habr.com/ru/company/epam_systems/blog/538018/)
 
 [Назад к TechSkills](TechSkills)
