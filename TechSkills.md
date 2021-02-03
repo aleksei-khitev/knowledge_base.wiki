@@ -60,8 +60,9 @@ _Полезные ссылки_
 * [Условия и переходы в PL/SQL](PLSQLConditionsAndGoTo)
 * [Циклы](PLSQLLoops)
 
-## XSL(T)
+## XML, XSL(T), XPath, XQuery
 * [Язык XSL(T)](XSLTLang)
+* [XPath](XPath)
 * [Альтернатива скабкам (val | anotherval)](xsltParanthelessAlternative)
 
 ## Data Base
