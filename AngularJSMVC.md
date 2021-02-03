@@ -104,4 +104,10 @@ AngularJS использует scope  содержащимися данными 
 Scope в AngularJS наследуется от родительского scope и так дальше вплоть до root scope-а приложения. Это позволяет использовать значения в разных частяж приложения<br/>
 [Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_02)<br/>
 
+## Тестирование контроллера
+Благодаря отделению контроллера от представления в AngularJS, можно легко протестировать контроллер<br/>
+В тесте мы используем сервис AngularJS `$controller`, который получает нужный контроллер. Еще в него могут быть переданы зависимости.<br/>
+
+[Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_02)<br/>
+
 [Наад к AngularJS](https://github.com/aleksei-khitev/knowledge_base/wiki/AngularJS)
