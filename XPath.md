@@ -43,4 +43,16 @@
 
 [Источник](https://www.w3schools.com/xml/xpath_nodes.asp)
 
+## Выбор node
+| Название | Пояснение |
+| `имя_node-ы` | Выбор всех node с этим именем в текущей node-е |
+| `/` | Конревая node-а |
+| `//` | Выбор node относительно текущей node-ы |
+| `.` | Выбор текущей node-ы |
+| `..` | Выбор родительской node-ы |
+| `@` | Выбор атрибутов |
+
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/xslt/xpath/viewer.html)<br/>
+[Источник](https://www.w3schools.com/xml/xpath_syntax.asp)
+
 [Назад к TechSkills](TechSkills)
