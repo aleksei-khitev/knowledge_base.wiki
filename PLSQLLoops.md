@@ -55,4 +55,63 @@ _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для професс
 
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.118_
 
+## Цикл FOR со счетчиком
+```sql
+FOR счетчик IN [REVERSE] начальное_значение .. конечное_значение
+LOOP
+    исполняемые_команды
+END LOOP;
+```
+Выходить из `FOR` можно и по `EXIT`, но делать это не рекомендуется.<br/>
+Если значение выходит за пределы диапазона, то тело не выполняется ни разу.<br/>
+### Правила:
+* **Не объявлять счетчик цикла**. PL/SQL автоматически неявно объявляет локальную переменную с типом `INTEGER`. Область действия этой переменной сопадает с границей цикла
+* **Выражения, используемые при определении диапазона, вычисляются один раз**. Они не пересчитываются в ходе выполнения цикла. При их изменении внутри цикла, границы останутся прежними
+* **Никогда не менять значения счетчика или границ диапазона внутри цикла**. Компилятор либо проигнорирует изменения, либо выдаст ошибку
+* **REVERSE используется для уменьшения счетчика в направлении от конечного к начальному
+```sql
+...
+    FOR iterator_variable IN min_border .. max_border
+    LOOP
+        DBMS_OUTPUT.PUT_LINE('Iterator Value = ' || iterator_variable);
+    END LOOP;
+    ...
+    FOR iterator_variable IN REVERSE min_border .. max_border
+    LOOP
+        DBMS_OUTPUT.PUT_LINE('Iterator Value = ' || iterator_variable);
+    END LOOP;
+...
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/loop/for_with_counter.sql)<br/>
+При вызове `EXEC simple_counter(1, 10)` такой вывод
+```
+Borders = [1, 10]
+Iteration with normal order
+---------------------------
+Iterator Value = 1
+Iterator Value = 2
+Iterator Value = 3
+Iterator Value = 4
+Iterator Value = 5
+Iterator Value = 6
+Iterator Value = 7
+Iterator Value = 8
+Iterator Value = 9
+Iterator Value = 10
+---------------------------
+Iteration with reverse order
+---------------------------
+Iterator Value = 10
+Iterator Value = 9
+Iterator Value = 8
+Iterator Value = 7
+Iterator Value = 6
+Iterator Value = 5
+Iterator Value = 4
+Iterator Value = 3
+Iterator Value = 2
+Iterator Value = 1
+```
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.120-123_
+
 [Назад к TechSkills](TechSkills)
