@@ -39,7 +39,7 @@ angular.
     }
   });
 ```
-[app/statuses.component.js](https://github.com/aleksei-khitev/knowledge_base/blob/ec6f694cc342b298ff5509bd0ea8581feab4bba9/angular/app/statuses.component.js)
+[app/statuses.component.js](https://github.com/aleksei-khitev/knowledge_base/blob/ec6f694cc342b298ff5509bd0ea8581feab4bba9/angular/app/statuses.component.js)<br/>
 Применяя `$ctrl` мы как раз и получаем к scope-у, изолированному в экземпляре контроллера<br/>
 И используется он просто
 ```html
