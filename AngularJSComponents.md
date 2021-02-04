@@ -58,7 +58,7 @@ angular.
   </body>
 </html>
 ```
-[index.html](https://github.com/aleksei-khitev/knowledge_base/blob/ec6f694cc342b298ff5509bd0ea8581feab4bba9/angular/app/index.html)
+[index.html](https://github.com/aleksei-khitev/knowledge_base/blob/ec6f694cc342b298ff5509bd0ea8581feab4bba9/angular/app/index.html)<br/>
 Из app.js описание контроллера в таком случае можно спокойно удалять<br/>
 [Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_03)
 [Назад к AngularJS](AngularJS)
