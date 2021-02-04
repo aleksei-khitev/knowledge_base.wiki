@@ -83,9 +83,9 @@ END LOOP;
 ...
 ```
 [Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/loop/for_with_counter.sql)<br/>
-При вызове `EXEC simple_counter(1, 10)` такой вывод
+При вызове `EXEC simple_counter(1, 5)` такой вывод
 ```
-Borders = [1, 10]
+Borders = [1, 5]
 Iteration with normal order
 ---------------------------
 Iterator Value = 1
@@ -93,19 +93,9 @@ Iterator Value = 2
 Iterator Value = 3
 Iterator Value = 4
 Iterator Value = 5
-Iterator Value = 6
-Iterator Value = 7
-Iterator Value = 8
-Iterator Value = 9
-Iterator Value = 10
 ---------------------------
 Iteration with reverse order
 ---------------------------
-Iterator Value = 10
-Iterator Value = 9
-Iterator Value = 8
-Iterator Value = 7
-Iterator Value = 6
 Iterator Value = 5
 Iterator Value = 4
 Iterator Value = 3
