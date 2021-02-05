@@ -4,7 +4,8 @@
 * scope не является изолированным и имзенение в каком то месте может иметь side-эффект
 
 В AngularJS используется подход, комбинирующие template и controller в изолированную и переиспользуемую единицу, называемую **компонентом**<br/>
-Для каждого экземпляра компонента, AngularJS создает **изолированный scope**
+Для каждого экземпляра компонента, AngularJS создает **изолированный scope**<br/>
+![](https://code.angularjs.org/1.7.9/docs/img/tutorial/tutorial_03.png)<br/>
 
 ## Создание компонента
 Для создания компонента используется метод `component()` модуля AngularJS.<br/>
@@ -61,4 +62,28 @@ angular.
 [index.html](https://github.com/aleksei-khitev/knowledge_base/blob/ec6f694cc342b298ff5509bd0ea8581feab4bba9/angular/app/index.html)<br/>
 Из app.js описание контроллера в таком случае можно спокойно удалять<br/>
 [Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_03)
+
+## Тестирование компонента
+```js
+describe('statusesList', function() {
+
+  // Load the module that contains the `phoneList` component before each test
+  beforeEach(module('statusReaderView'));
+
+  // Test the controller
+  describe('StatusesController', function() {
+
+    it('should create a `phones` model with 3 phones', inject(function($componentController) {
+      var ctrl = $componentController('statusesList');
+
+      expect(ctrl.statuses.length).toBe(3);
+    }));
+
+  });
+
+});
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/angular/app/statuses.component.spec.js)<br/>
+[Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_03)
+
 [Назад к AngularJS](AngularJS)
