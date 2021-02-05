@@ -35,7 +35,7 @@ _Полезные ссылки_
 
 ## Архитектура
 * [Контекстная диаграмма или С4](C4Diagram)
-* [Диаграмма контейнеров](ContainerDiagram)
+* [Диаграмма вариантов использования](UsageOptionsDiagram)
 
 ## Administarting, DevOpsing
 * [Linux](linux)
