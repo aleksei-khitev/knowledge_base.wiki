@@ -7,6 +7,7 @@
 * Добавьте варианты использования внутри системы с помощью овалов.
 * Добавьте связи между участниками и вариантами использования.
 
+![](https://github.com/aleksei-khitev/knowledge_base/blob/master/architecture/status-reader_usage_options_diagram.png)<br/>
 [Источник](https://habr.com/ru/company/epam_systems/blog/538018/)
 
 [Назад к TechSkills](TechSkills)
