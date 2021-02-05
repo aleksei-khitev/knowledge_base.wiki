@@ -104,4 +104,32 @@ Iterator Value = 1
 ```
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.120-123_
 
+## FOR с курсором
+```sql
+FOR запись IN {имя_курсора | (команда_SELECT)}
+LOOP
+    исполняемые_команды
+END LOOP;
+```
+Пример с SQL
+```sql
+...
+FOR task_rec IN (SELECT * FROM task)
+LOOP
+    DBMS_OUTPUT.PUT_LINE('Task name ' || task_rec.name);
+END LOOP;
+...
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/loop/for_with_cursor.sql)<br/>
+Вывод:
+```
+Task name Update version number
+Task name Configure Docker Compose for local environment
+Task name Investigate memory issue
+Task name Move info to the new wiki
+```
+Обеспеспечивает тесную и эффективную интеграцию процедурных конструкций с мощью языка SQL<br/>
+Используется в том случае, если надо обратать все записи курсора.<br/>
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.123-124_
+
 [Назад к TechSkills](TechSkills)
