@@ -6,5 +6,6 @@
 * [Работа с поручениями](WorkingWithOrders)
 * [Дела, проекты и образ жизни](BusinessProjectAndLifeStyle)
 * [Работа с проектами](WorkingWithProjects)
+* [Регулярные обзоры системы](RegularSystemOverview)
 
 [Назад к Time Management](TimeManagement)
