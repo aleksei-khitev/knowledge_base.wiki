@@ -1,6 +1,7 @@
 ## AngularJS 1.7
 * [AngularJS MVC](AngularJSMVC)
 * [Компоненты AngularJS](AngularJSComponents)
+* [Организация файлов, каталогов, модулей](AngularJSFilesDirsOrg)
 
 ## Ссылка на путой проект (семя)
 [angular-seed](https://github.com/angular/angular-seed)
