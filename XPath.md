@@ -86,6 +86,7 @@
 | --- | --- |
 | `/project/tickets/ticket/key | /project/tickets/ticket/name` | Выбор и ключа, и имени |
 
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/ae40ca46f48efd2209330f5ca35222c16dbf5506/xslt/xpath/viewer.html)<br/>
 [Источник](https://www.w3schools.com/xml/xpath_syntax.asp)
 
 [Назад к TechSkills](TechSkills)
