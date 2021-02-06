@@ -3,6 +3,7 @@
 * [Разбор входящих](WorkingWithInput)
 * [Работа с задачами](WorkingWithTasks)
 * [Работа с поручениями](WorkingWithOrders)
+* [Дела, проекты и образ жизни](BusinessProjectAndLifeStyle)
 * [Работа с проектами](WorkingWithProjects)
 
 [Назад к Time Management](TimeManagement)
