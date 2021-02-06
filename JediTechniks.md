@@ -1,5 +1,6 @@
 # Джедайские техники
 * [Восстановление](Recovering)
+* [Разгрузка рабочей памяти](WorkingMemoryUnLoading)
 * [Разбор входящих](WorkingWithInput)
 * [Работа с задачами](WorkingWithTasks)
 * [Работа с поручениями](WorkingWithOrders)
