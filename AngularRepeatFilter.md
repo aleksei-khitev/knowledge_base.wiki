@@ -10,6 +10,7 @@ Search: <input ng-model="$ctrl.query" /><br/>
     </li>
 </ul>
 ```
+[status-list/status-list.template.html](https://github.com/aleksei-khitev/knowledge_base/blob/73afad29da3699caa7538ca401003fca9fb076c2/angular/app/status-list/status-list.template.html)<br/>
 При вводе текста в поле поиска, данные в списке будут автоматически фильтроваться<br/>
 ![](https://code.angularjs.org/1.7.9/docs/img/tutorial/tutorial_05.png)<br/>
 
