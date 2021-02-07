@@ -3,6 +3,7 @@
 * [Компоненты AngularJS](AngularJSComponents)
 * [Организация файлов, каталогов, модулей](AngularJSFilesDirsOrg)
 * [Фильтрация в ng-repeat](AngularRepeatFilter)
+* [End to End тесты](AngularJSE2ETests)
 
 ## Ссылка на путой проект (семя)
 [angular-seed](https://github.com/angular/angular-seed)
