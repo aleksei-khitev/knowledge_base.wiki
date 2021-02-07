@@ -59,6 +59,15 @@ angular.
   });
 ```
 [app/status-list/status-list.component.js](https://github.com/aleksei-khitev/knowledge_base/blob/7ae1b51dbe7ef6d31fc9447159e7440d7e2845cb/angular/app/status-list/status-list.component.js)<br/><br/>
+Для полноты осталось сменить модуль в тесте
+```js
+describe('statusList', function() {
+
+  // Load the module that contains the `statusList` component before each test
+  beforeEach(module('statusList'));
+ ...
+});
+```
 [Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_04)
 
 [Назад к AngularJS](AngularJS)
