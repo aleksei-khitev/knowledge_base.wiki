@@ -89,4 +89,17 @@
 [Пример](https://github.com/aleksei-khitev/knowledge_base/blob/ae40ca46f48efd2209330f5ca35222c16dbf5506/xslt/xpath/viewer.html)<br/>
 [Источник](https://www.w3schools.com/xml/xpath_syntax.asp)
 
+## XPath Axes
+| Название | Пояснение |
+| --- | --- |
+| `/project/tickets/ticket/key/ancestor::ticket` | Выбор родительского элемента |
+| `/project/tickets/ticket/key/ancestor-or-self::ticket` | Выбор родительского элемента и текущего элемента |
+| `/project/tickets/child::ticket` | Выбор дочерних элементов текущей node-ы |
+| `/project/tickets/descendant::ticket` | Выбор дочерних и подочерних элементов |
+| `/project/tickets/ticket/attribute::db_i` | Выбор указанных атрибутов текущей node-ы |
+| `/project/tickets/self::tickets` | Выбор текущей node-ы |
+
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/886092c6c85da215a74a04aa3be0aa3034efe10a/xslt/xpath/viewer.html)<br/>
+[Источник](https://www.w3schools.com/xml/xpath_axes.asp)
+
 [Назад к TechSkills](TechSkills)
