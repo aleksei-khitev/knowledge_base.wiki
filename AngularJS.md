@@ -2,6 +2,7 @@
 * [AngularJS MVC](AngularJSMVC)
 * [Компоненты AngularJS](AngularJSComponents)
 * [Организация файлов, каталогов, модулей](AngularJSFilesDirsOrg)
+* [Фильтрация в ng-repeat](AngularRepeatFilter)
 
 ## Ссылка на путой проект (семя)
 [angular-seed](https://github.com/angular/angular-seed)
