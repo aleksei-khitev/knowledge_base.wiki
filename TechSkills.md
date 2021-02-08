@@ -59,6 +59,7 @@ _Полезные ссылки_
 * [Основы язык PL/SQL](PLSQLLangFundamentals)
 * [Условия и переходы в PL/SQL](PLSQLConditionsAndGoTo)
 * [Циклы](PLSQLLoops)
+* [Исключения](PLSQLExceptions)
 
 ## XML, XSL(T), XPath, XQuery
 * [Язык XSL(T)](XSLTLang)
