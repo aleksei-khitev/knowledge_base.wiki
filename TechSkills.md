@@ -63,6 +63,7 @@ _Полезные ссылки_
 ## XML, XSL(T), XPath, XQuery
 * [Язык XSL(T)](XSLTLang)
 * [XPath](XPath)
+* [DTD](DTD)
 * [Альтернатива скабкам (val | anotherval)](xsltParanthelessAlternative)
 
 ## Data Base
