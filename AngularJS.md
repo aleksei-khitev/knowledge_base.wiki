@@ -4,6 +4,7 @@
 * [Организация файлов, каталогов, модулей](AngularJSFilesDirsOrg)
 * [Фильтрация в ng-repeat](AngularRepeatFilter)
 * [End to End тесты](AngularJSE2ETests)
+* [Сортировка и e2e тесты для нее](AngularJSSorting)
 
 ## Ссылка на путой проект (семя)
 [angular-seed](https://github.com/angular/angular-seed)
