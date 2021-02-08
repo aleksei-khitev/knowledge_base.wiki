@@ -158,6 +158,19 @@ _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для професс
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.125-128_
 
 ## SQL как цикл
+```sql
+DECLARE
+    CURSOR types IS SELECT code, name FROM document_types;
+BEGIN
+    FOR record IN types
+    LOOP
+        DBMS_OUTPUT.PUT_LINE('Record Name ' || record.name);
+    END LOOP;
+END;
+/
+```
+В PL/SQL можно сделать `CURSOR` из SQL запроса и перебрать его в цикле `FOR`.<br/>
+При этом, в теле цикла можно обновлять записи в каких то таблицыах или удалять на основе получаемых данных.<br/>
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.130_
 
 [Назад к TechSkills](TechSkills)
