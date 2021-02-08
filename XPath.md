@@ -102,4 +102,8 @@
 [Пример](https://github.com/aleksei-khitev/knowledge_base/blob/886092c6c85da215a74a04aa3be0aa3034efe10a/xslt/xpath/viewer.html)<br/>
 [Источник](https://www.w3schools.com/xml/xpath_axes.asp)
 
+## Операции в XPath
+`|` (вычисляет дван= набора узлов), `+`, `-`, `*`, `div` (деление), `=`, `!=`, `<`, `<=`, `>`, `>=`, `or`, `and`, `mod` (остаток от деления)<br/>
+[Источник](https://www.w3schools.com/xml/xpath_operators.asp)
+
 [Назад к TechSkills](TechSkills)
