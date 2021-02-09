@@ -5,6 +5,7 @@
 * [Фильтрация в ng-repeat](AngularRepeatFilter)
 * [End to End тесты](AngularJSE2ETests)
 * [Сортировка и e2e тесты для нее](AngularJSSorting)
+* [Получение данных для контроллера извне](AngularJSCOntrollerDataRecieving)
 
 ## Ссылка на путой проект (семя)
 [angular-seed](https://github.com/angular/angular-seed)
