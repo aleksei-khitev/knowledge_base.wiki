@@ -40,4 +40,25 @@
 [data.xml](https://github.com/aleksei-khitev/knowledge_base/blob/76551c2cb34fc0b13b0317be2dda9ad47c116f70/xslt/dtd/data.xml)<br/>
 [Источник](https://www.w3schools.com/xml/xml_dtd_intro.asp)
 
+## Блоки документа XML
+**ELEMENT**<br/>
+Примеры: `<project>`, `<id>`<br/>
+**ATTRIBUTE**<br/>
+Примеры: `db_id` в `<ticket db_id="1">`<br/>
+**ENTITY**
+Символы, которые пришлось закодировать, так как они используются в XML
+| | |
+| --- | --- |
+| `&lt;` | `<` |
+| `&gt;` | `>` |
+| `&amp;` | `&` |
+| `&quot;` | `"` |
+| `&apos;` | `'` |
+
+**PCDATA**<br/>
+Тест, который обрабатывается парсером. Он обрабатывается парсером на предмет entity и прочего<br/>
+**CDATA**<br/>
+Тест, который не обрабатывается парсером. Теги и entity не будут обработаны<br/>
+[Источник](https://www.w3schools.com/xml/xml_dtd_building.asp)
+
 [Назад к TechSkills](TechSkills)
