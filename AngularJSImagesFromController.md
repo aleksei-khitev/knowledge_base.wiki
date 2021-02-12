@@ -1,0 +1,30 @@
+# Вставка изображений по ссылкам из контроллера
+Если добавить в получаемые данные ссылкт на иконки (к примеру)
+```json
+[
+  {
+    "id": 1,
+    "name": "Tomcat Server",
+    "status": "Ok",
+    "value": "Running",
+    "icon": "img/status/Ok_status.png"
+  },
+  ...
+]
+```
+[status-list/status-list.json](https://github.com/aleksei-khitev/knowledge_base/blob/e097ccd06c49436f7e4188f6f2fb28931553d0ec/angular/app/status-list/status-list.json)<br/>
+В template-е, в блоке с `ng-repeat` можно добавить резолвинг ссылки на иконку
+```html
+...
+<ul>
+    <li ng-repeat="status in $ctrl.statuses | filter:$ctrl.query | orderBy:$ctrl.orderProp">
+        ...
+            <img ng-src="{{status.icon}}" alt="{{status.name}}" style="width:20px;height:20px;"/>
+        ...
+    </li>
+</ul>
+```
+[status-list/status-list.template.html](https://github.com/aleksei-khitev/knowledge_base/blob/e097ccd06c49436f7e4188f6f2fb28931553d0ec/angular/app/status-list/status-list.template.html)<br/>
+[Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_08)
+
+[Назад к AngularJS](AngularJS)
