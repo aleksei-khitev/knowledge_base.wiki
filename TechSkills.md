@@ -76,6 +76,7 @@ _Полезные ссылки_
 * [Приемы создания 12-факторных приложений](TwelveFactorAppMethodology)
 
 ## GIT
+* [Настройка имени и почты](gitUserAndEmail)
 * [push локальной ветки на сервер](gitLocalBranchPush)
 * [Локальный merge](gitLocalMerge)
 * [Просмотреть неза-push-енные commit-ы и различия](gitUnPushedCommitsAndDiffs)
