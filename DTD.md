@@ -61,4 +61,71 @@
 Тест, который не обрабатывается парсером. Теги и entity не будут обработаны<br/>
 [Источник](https://www.w3schools.com/xml/xml_dtd_building.asp)
 
+## ELEMENT
+Объявлется в общем случае так
+```dtd
+<!ELEMENT element-name category>
+```
+или так
+```dtd
+<!ELEMENT element-name (element-content)> 
+```
+### Пустой элемент
+```dtd
+<!ELEMENT element-name EMPTY>
+```
+Пример
+```dtd
+<!ELEMENT br EMPTY>
+```
+```xml
+<br />
+```
+### С определенным типом
+```dtd
+<!ELEMENT element-name EMPTY>
+```
+Пример
+```dtd
+<!ELEMENT element-name (#PCDATA)>
+```
+### С любым содержимым
+```dtd
+<!ELEMENT element-name ANY>
+```
+### С дочерними элементами
+```dtd
+<!ELEMENT element-name (child1)>
+```
+или
+```dtd
+<!ELEMENT element-name (child1,child2,...)>
+```
+#### С только одним экземпляром дочернего элемента
+```dtd
+<!ELEMENT element-name (child-name)>
+```
+#### С минимум одним экземпляром дочернего элемента
+```dtd
+<!ELEMENT element-name (child-name+)>
+```
+#### С нулем или более эземпляров дочернего элемента
+```dtd
+<!ELEMENT element-name (child-name*)>
+```
+#### С нулем или одним эземпляров дочернего элемента
+```dtd
+<!ELEMENT element-name (child-name?)>
+```
+### Или с одним или с другим дочерним элементом
+```dtd
+<!ELEMENT note (to,from,header,(message|body))> 
+```
+### Смешанный набор дочерниъ элементов
+В этом примере, ноль или более экземпляров этих элементов
+```dtd
+<!ELEMENT note (#PCDATA|to|from|header|message)*> 
+```
+[Источник](https://www.w3schools.com/xml/xml_dtd_elements.asp)
+
 [Назад к TechSkills](TechSkills)
