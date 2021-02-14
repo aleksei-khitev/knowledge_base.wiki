@@ -53,5 +53,93 @@ angular.
     ]);
 ```
 [app.config.js](https://github.com/aleksei-khitev/knowledge_base/blob/1d8ce9564e760e5134d472871dd72a4003c219eb/angular/app/app.config.js)<br/>
+Далее можно обновить главный модульt, добавив туда новый компонент/модуль и модуль маршрутизации
+```js
+var statusReader = angular.module('statusReader',
+    [
+        'ngRoute',
+        'statusDetail',
+        'statusList'
+    ]
+);
+```
+[app.module.js](https://github.com/aleksei-khitev/knowledge_base/blob/1d8ce9564e760e5134d472871dd72a4003c219eb/angular/app/app.module.js)<br/>
+И добавить новые js-файлы в `index.html`, заменив там компонент для отображения
+```html
+<!doctype html>
+<html lang="en" ng-app="statusReader">
+  <head>
+    <meta charset="utf-8">
+    <title>My HTML File</title>
+    <link rel="stylesheet" href="lib/bootstrap/dist/css/bootstrap.css" />
+    <script src="lib/angular/angular.js"></script>
+    <script src="lib/angular-route/angular-route.js"></script>
+    <script src="app.module.js"></script>
+    <script src="app.config.js"></script>
+    <script src="status-list/status-list.module.js"></script>
+    <script src="status-list/status-list.component.js"></script>
+    <script src="status-detail/status-detail.module.js"></script>
+    <script src="status-detail/status-detail.component.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+  </head>
+  <body>
+    <div ng-view></div>
+  </body>
+</html>
+```
+[index.html](https://github.com/aleksei-khitev/knowledge_base/blob/1d8ce9564e760e5134d472871dd72a4003c219eb/angular/app/index.html)<br/>
+
+## Тесты
+Для тестов, нужно добавить зависимость и изменить сценарий
+```js
+module.exports = function(config) {
+  config.set({
+
+    basePath: './app',
+
+    files: [
+      'lib/angular/angular.js',
+      'lib/angular-route/angular-route.js',
+...
+```
+[karma.conf.js](https://github.com/aleksei-khitev/knowledge_base/blob/1d8ce9564e760e5134d472871dd72a4003c219eb/angular/karma.conf.js)
+```js
+describe('StatusReader Application', function() {
+
+    it('should redirect `index.html` to `index.html#!/statuses', function() {
+        browser.get('index.html');
+        expect(browser.getCurrentUrl()).toContain('index.html#!/statuses');
+    });
+
+
+    describe('View: Status List', function() {
+
+        beforeEach(function() {
+            browser.get('index.html#!/statuses');
+        });
+
+        it('should filter the status list as a user types into the search box', function() {
+            ...
+        });
+
+  });
+
+    describe('View: Status detail', function() {
+
+        beforeEach(function() {
+            browser.get('index.html#!/statuses/2');
+        });
+
+        it('should display placeholder page with `phoneId`', function() {
+            expect(element(by.binding('$ctrl.id')).getText()).toBe('2');
+        });
+
+    });
+
+});
+```
+[e2e-tests/scenarios.js](https://github.com/aleksei-khitev/knowledge_base/blob/1d8ce9564e760e5134d472871dd72a4003c219eb/angular/e2e-tests/scenarios.js)<br/>
+[Источник](https://code.angularjs.org/1.7.9/docs/tutorial/step_09)
+
 
 [Назад к AngularJS](AngularJS)
