@@ -7,6 +7,7 @@
 * [Сортировка и e2e тесты для нее](AngularJSSorting)
 * [Получение данных для контроллера извне](AngularJSCOntrollerDataRecieving)
 * [Вставка изображений по ссылкам из контроллера](AngularJSImagesFromController)
+* [Маршрутизация](AngularJSRouting)
 
 ## Ссылка на путой проект (семя)
 [angular-seed](https://github.com/angular/angular-seed)
