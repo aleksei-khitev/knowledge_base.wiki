@@ -126,6 +126,8 @@
 ```dtd
 <!ELEMENT note (#PCDATA|to|from|header|message)*> 
 ```
+[data.dtd](https://github.com/aleksei-khitev/knowledge_base/blob/0438dbabedf9578733400a87c273dd247f873f7e/xslt/dtd/data.dtd)<br/>
+[data.xml](https://github.com/aleksei-khitev/knowledge_base/blob/0438dbabedf9578733400a87c273dd247f873f7e/xslt/dtd/data.xml)<br/>
 [Источник](https://www.w3schools.com/xml/xml_dtd_elements.asp)
 
 ## Attribute
@@ -215,6 +217,8 @@
     ...
 </ticket>
 ```
+[data.dtd](https://github.com/aleksei-khitev/knowledge_base/blob/0438dbabedf9578733400a87c273dd247f873f7e/xslt/dtd/data.dtd)<br/>
+[data.xml](https://github.com/aleksei-khitev/knowledge_base/blob/0438dbabedf9578733400a87c273dd247f873f7e/xslt/dtd/data.xml)<br/>
 [Источник](https://www.w3schools.com/xml/xml_dtd_attributes.asp)
 
 [Назад к TechSkills](TechSkills)
