@@ -128,4 +128,93 @@
 ```
 [Источник](https://www.w3schools.com/xml/xml_dtd_elements.asp)
 
+## Attribute
+В общем виде, аттрибут определяется так
+```dtd
+<!ATTLIST element-name attribute-name attribute-type attribute-value>
+```
+### Типы атрибута
+| Тип | Описание |
+| --- | --- |
+| `CDATA` | Текстовое значение |
+| `(en1|en2|..)` | Одно из значений из списка |
+| `ID` | Уникальный ID |
+| `IDREF` | ID другого элемента |
+| `IDREFS` | список id других элементов |
+| `NMTOKEN` | Валидный элемент XML |
+| `NMTOKENS` | Список валидных XML элементов |
+| `ENTITY` | entity |
+| `ENTITIES` | Список entity |
+| `NOTATION` | Имя нотации |
+| `xml:` | Предопределенный xml элемент |
+
+### Значения атрибутов
+| Значение | Описание |
+| --- | --- |
+| `value` | Значение атрибута по умолчанию |
+| `#REQUIRED` | Атрибут требуется |
+| `#IMPLIED` | Атрбиут не обязателен |
+| `#FIXED value` | Значение фиксировано и предопределено |
+
+#### Значение по умолчанию
+```dtd
+<!ATTLIST ticket db_id CDATA "null">
+```
+```xml
+        <ticket db_id="3">
+            ...
+        </ticket>
+        <ticket>
+            ...
+        </ticket>
+```
+#### #REQUIRED
+`<!ATTLIST element-name attribute-name attribute-type #REQUIRED>`
+```dtd
+<!ATTLIST ticket created_date CDATA #REQUIRED>
+```
+```xml
+<ticket db_id="3" created_date="02.02.2021">
+    ...
+</ticket>
+```
+#### #IMPLIED
+`<!ATTLIST element-name attribute-name attribute-type #IMPLIED>`
+```dtd
+<!ATTLIST ticket updated_date CDATA #IMPLIED>
+```
+```xml
+<ticket db_id="2" created_date="04.02.2021" updated_date="13.02.2021">
+    ...
+</ticket>
+<ticket db_id="3" created_date="02.02.2021">
+    ...
+</ticket>
+```
+#### #FIXED
+`<!ATTLIST element-name attribute-name attribute-type #FIXED "value">`
+```dtd
+<!ATTLIST project system CDATA #FIXED "it-organizer">
+```
+```xml
+<project system="it-organizer">
+...
+<project>
+```
+При попытке ввода другого значения - ошибка
+#### Перечисление значений
+`<!ATTLIST element-name attribute-name (en1|en2|..) default-value>`
+```dtd
+<!ATTLIST ticket source (Jira|Manual) "Manual">
+```
+```xml
+<ticket db_id="3" created_date="02.02.2021" source="Jira">
+    ...
+</ticket>
+<ticket created_date="01.12.2020">
+    ...
+</ticket>
+```
+[Источник](https://www.w3schools.com/xml/xml_dtd_attributes.asp)
+
 [Назад к TechSkills](TechSkills)
