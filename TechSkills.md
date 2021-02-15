@@ -65,7 +65,7 @@ _Полезные ссылки_
 * [Язык XSL(T)](XSLTLang)
 * [XPath](XPath)
 * [DTD](DTD)
-* [Альтернатива скабкам (val | anotherval)](xsltParanthelessAlternative)
+* [XSD](XSD)
 
 ## Data Base
 * [sql](sql)
