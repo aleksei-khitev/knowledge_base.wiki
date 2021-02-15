@@ -1,4 +1,6 @@
 # Язык XSL(T)
+* [Альтернатива скабкам (val | anotherval)](xsltParanthelessAlternative)
+
 ## XSL
 **XSL** - E**X**tensible **S**tylesheet **L**anguage - язык стилей основанный на XML<br/>
 _XSL_ определяет, как отображать элементы `XML`<br/>
