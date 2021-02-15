@@ -221,4 +221,26 @@
 [data.xml](https://github.com/aleksei-khitev/knowledge_base/blob/0438dbabedf9578733400a87c273dd247f873f7e/xslt/dtd/data.xml)<br/>
 [Источник](https://www.w3schools.com/xml/xml_dtd_attributes.asp)
 
+## Объявление своих ENTITY
+Синтаксис `<!ENTITY entity-name "entity-value">`
+```dtd
+<!ENTITY author_name "Some Name">
+<!ENTITY author_email "some.name@domain.ru">
+```
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE project SYSTEM "./data.dtd">
+<?xml-stylesheet type="text/xsl" href="ticket_catalog_list.xsl"?>
+<project system="it-organizer">
+    ...
+    <author>&author_name; (&author_email;)</author>
+</project>
+```
+Можно получить entity и из-вне
+```dtd
+<!ENTITY writer SYSTEM "https://www.w3schools.com/entities.dtd">
+<!ENTITY copyright SYSTEM "https://www.w3schools.com/entities.dtd">
+```
+[Источник](https://www.w3schools.com/xml/xml_dtd_entities.asp)
+
 [Назад к TechSkills](TechSkills)
