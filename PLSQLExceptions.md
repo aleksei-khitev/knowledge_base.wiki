@@ -96,4 +96,42 @@ THEN
 ```
 _Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.142-143_
 
+## Встроенные функции ошибки
+* `SQLCODE` - возвращает код ошибки последнего исключения, инциированного в блоке.<br/>
+При отсутствии возвращает `0`
+* `SQLERRM` - возвращает сообщение об ошибке для заданного кода ошибки
+* `DBMS_UTILITY.FORMAT_ERROR_STACK` как и `SQLERRM` возвращает сообщение, связанное с текущей ошибкой, но без усечения и она не принимает на входе код ошибки, а работает с последним исключением в блоке
+* `DBMS_UTILITY.FORMAT_ERROR_BACKTRACE` возвращает отформатированную строку с содержимым стека программы и номеров строк
+* `DBMS_UTILITY.FORMAT_CALL_STACK` возвращает отформатированную строку со стеком вызовов в приложении
+```sql
+...
+BEGIN
+    RAISE NO_DATA_FOUND;
+EXCEPTION
+WHEN NO_DATA_FOUND THEN
+    DBMS_OUTPUT.PUT_LINE('SQLCODE = '||SQLCODE);
+    DBMS_OUTPUT.PUT_LINE('SQLERRM = '||SQLERRM(SQLCODE));
+    DBMS_OUTPUT.PUT_LINE('DBMS_UTILITY.FORMAT_ERROR_STACK = '||DBMS_UTILITY.FORMAT_ERROR_STACK);
+    DBMS_OUTPUT.PUT_LINE('DBMS_UTILITY.FORMAT_ERROR_BACKTRACE = '||DBMS_UTILITY.FORMAT_ERROR_BACKTRACE);
+    DBMS_OUTPUT.PUT_LINE('DBMS_UTILITY.FORMAT_CALL_STACK = '||DBMS_UTILITY.FORMAT_CALL_STACK);
+END;
+...
+```
+[Пример](https://github.com/aleksei-khitev/knowledge_base/blob/master/pl%20sql/exception/internal_error_functions.sql)<br/>
+Вывод
+```
+SQLCODE = 100
+SQLERRM = ORA-01403: no data found
+DBMS_UTILITY.FORMAT_ERROR_STACK = ORA-01403: no data found
+
+DBMS_UTILITY.FORMAT_ERROR_BACKTRACE = ORA-06512: at "USRREPOS.INTERNAL_ERROR_FUNCS", line 4
+
+DBMS_UTILITY.FORMAT_CALL_STACK = ----- PL/SQL Call Stack -----
+  object      line  object
+  handle    number  name
+0x7cac6750        11  procedure USRREPOS.INTERNAL_ERROR_FUNCS
+0x7caaad00         1  anonymous block
+```
+_Фейерштейн С., Прибыл Б. Oracle PL/SQL. Для профессионалов. 6-е изд. Стр.143-144_
+
 [Назад к TechSkills](TechSkills)
