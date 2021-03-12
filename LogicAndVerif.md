@@ -37,7 +37,7 @@ _p. Хаггарти. Дискретная математика для прог�
 Когда `P = 0`, мы имеем логически корректное высказывание и когда `Q = 0`, и когда `Q = 1`<br/>
 Обозначается стрелкой ![](https://latex.codecogs.com/svg.latex?\Rightarrow) (**символ импликации**)<br/>
 В логике условное высказывание ![](https://latex.codecogs.com/svg.latex?P%20\Rightarrow%20Q) **принято считать ложным только в** том случае, когда _предпосылка P_ истинна, а _заключение Q_ ложно<br/>
-| P | Q | ( ![](https://latex.codecogs.com/svg.latex?P%20\Rightarrow%20Q) ) |
+| P | Q | ![](https://latex.codecogs.com/svg.latex?P%20\Rightarrow%20Q) |
 | --- | --- | --- |
 | 1 | 1 | 1 |
 | 1 | 0 | 0 |
