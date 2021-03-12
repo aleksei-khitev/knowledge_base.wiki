@@ -55,6 +55,7 @@ _p. Хаггарти. Дискретная математика для прог�
 * для всех или ![](https://latex.codecogs.com/svg.latex?\forall)
 * существует или ![](https://latex.codecogs.com/svg.latex?\exists)
 
+**Эквивалентность** обозначается двунаправленной стрелкой. ![](https://latex.codecogs.com/svg.latex?\Leftrightarrow)<br/>
 _p. Хаггарти. Дискретная математика для программистов. Стр. 28-30_
 
 [Назад к Математике](Math)
