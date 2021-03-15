@@ -1,5 +1,5 @@
 Content:
 * [Tech Skills](TechSkills)
 * [Soft Skills](SoftSkills)
-* [Математика](Math)
+* [Math](Math)
 * [English](English)
