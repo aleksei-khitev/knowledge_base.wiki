@@ -70,6 +70,7 @@ _Полезные ссылки_
 ## Data Base
 * [sql](sql)
 * [mariadb](mariadb)
+* [Смена пароля у пользователя в Oracle](OracleUserChangePwd)
 
 ## Облака
 * [Paas, SaaS, IaaS](PaasSaaSIaaS)
