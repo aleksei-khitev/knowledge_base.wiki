@@ -59,3 +59,37 @@ sudo chown -R wildfly:wildfly $WILDFLY_HOME
 sudo update-rc.d wildfly defaults
 ```
 Для нужд редактировать `/etc/default/wildfly`
+
+# Добавить и зарегистрировать драйвер БД, которого нет
+К примеру, для mariadb, нужно скачать mariadb-java-client-2.7.2.jar, в каталоге `wildfly-23.0.0.Final\modules\system\layers\base\` создать подкаталоги `org\mariadb\main\` и скопировать туда клиент.<br/>
+Там же нужно создать файл `module.xml` с таким содержимым
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:jboss:module:1.1" name="org.mariadb">
+	<resources>
+		<resource-root path="mariadb-java-client-2.7.2.jar"/>
+	</resources>
+	<dependencies>
+		<module name="javax.api"/>
+		<module name="javax.transaction.api"/>
+	</dependencies>
+</module>
+```
+В файле `wildfly-23.0.0.Final\standalone\configuration\standalone.xml` и добавить туда инфу о драйвере
+```xml
+<?xml version='1.0' encoding='UTF-8'?>
+
+<server xmlns="urn:jboss:domain:16.0">
+        ...
+    <profile>
+        ...
+        <subsystem xmlns="urn:jboss:domain:datasources:6.0">
+            <datasources>
+                ...
+                <drivers>
+                    ...
+                    <driver name="mariadb" module="org.mariadb">
+                        <xa-datasource-class>org.mariadb.jdbc.MariaDbDataSource</xa-datasource-class>
+                    </driver>
+                </drivers>
+```
