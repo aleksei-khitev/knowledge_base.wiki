@@ -73,6 +73,7 @@ _Полезные ссылки_
 * [Смена пароля у пользователя в Oracle](OracleUserChangePwd)
 
 ## Облака
+* [Принципы архитектуры cloud-native](PrinciplesForCloudNativeArchitecture)
 * [Paas, SaaS, IaaS](PaasSaaSIaaS)
 * [Приемы создания 12-факторных приложений](TwelveFactorAppMethodology)
 
