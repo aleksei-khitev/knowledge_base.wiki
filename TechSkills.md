@@ -42,6 +42,7 @@ _Полезные ссылки_
 * [Сеть](Net)
 * [WildFly](wildfly)
 * [Docker](docker)
+* [Kubernetes](Kubernetes)
 * [Tomcat](Tomcat)
 
 ## Python
