@@ -77,6 +77,7 @@ _Полезные ссылки_
 * [Принципы архитектуры cloud-native](PrinciplesForCloudNativeArchitecture)
 * [Paas, SaaS, IaaS](PaasSaaSIaaS)
 * [Приемы создания 12-факторных приложений](TwelveFactorAppMethodology)
+* [AWS](AWS)
 
 ## GIT
 * [Настройка имени и почты](gitUserAndEmail)
