@@ -123,4 +123,91 @@ CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 При этом, выход из консоли контейнера останавливает контейнер
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
+## Запуск контейнера с портом
+Аттрибут `-P` говорит, чтобы докер назначил какие то порты из пула и прокинул его к контейнеру, ко всем expose-ным портам
+```sh
+~$ sudo docker container run -d --name test_app_server -P jboss/wildfly
+bdf595726f7980ddb019272052fd0c38bdace6cb4ea8a926dff16ece18d32c54
+~$ sudo docker container list
+CONTAINER ID   IMAGE           COMMAND                  CREATED         STATUS         PORTS                     NAMES
+bdf595726f79   jboss/wildfly   "/opt/jboss/wildfly/…"   9 seconds ago   Up 8 seconds   0.0.0.0:49154->8080/tcp   test_app_server
+~$ curl -vv http://localhost:49154/
+*   Trying 127.0.0.1:49154...
+* Connected to localhost (127.0.0.1) port 49154 (#0)
+> GET / HTTP/1.1
+...
+* Mark bundle as not supporting multiuse
+< HTTP/1.1 200 OK
+...
+<!DOCTYPE html>
+<html>
+<head>
+    ...
+</head>
+<body>
+<div class="wrapper">
+    <div class="content">
+        <div class="logo">
+                <img src="wildfly_logo.png" alt="WildFly" border="0" />
+        </div>
+```
+В `docker container list` в разделе `PORTS` можно увидеть порт, по которому приложение в контейнере доступно на реальной машине<br/>
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Назначение конкретных портов для контейнера
+После аттрибута `-p` сначала идет порт реальной машины, а дальше порт контейнера
+```sh
+~$ sudo docker container run -d --name test_app_server -p 8080:8080 jboss/wildfly
+cfd7adba4bfa9bd2c73f067491f88d0c054b607b2733e901b94b7d898f5f12a9
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Просмотр логов контейнера
+```sh
+~$ sudo docker container logs  test_app_server
+=========================================================================
+
+  JBoss Bootstrap Environment
+
+  JBOSS_HOME: /opt/jboss/wildfly
+
+  JAVA: /usr/lib/jvm/java/bin/java
+...
+11:19:47,202 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0212: Resuming server
+11:19:47,204 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 24.0.0.Final (WildFly Core 16.0.0.Final) started in 3392ms - Started 319 of 558 services (344 services are lazy, passive or on-demand)
+11:19:47,205 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0060: Http management interface listening on http://127.0.0.1:9990/management
+11:19:47,206 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0051: Admin console listening on http://127.0.0.1:9990
+```
+### Просмотр логов контейнера в реальном времени
+```sh
+ sudo docker container logs  test_app_server -f
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Монтирование Volume в контейнер
+```sh
+chapter2$ ll
+итого 28
+drwxrwxr-x 3 aleksei_khitev aleksei_khitev 4096 апр  9  2017 ./
+drwxrwxr-x 8 aleksei_khitev aleksei_khitev 4096 апр  9  2017 ../
+drwxrwxr-x 3 aleksei_khitev aleksei_khitev 4096 апр  9  2017 myapp/
+-rw-rw-r-- 1 aleksei_khitev aleksei_khitev 6490 апр  9  2017 readme.adoc
+-rw-rw-r-- 1 aleksei_khitev aleksei_khitev 6599 апр  9  2017 webapp.war
+chapter2$ sudo docker container run -d --name test_app_server -p 8080:8080 -v /home/aleksei_khitev/Загрузки/docker-for-java-master/chapter2/webapp.war:/opt/jboss/wildfly/standalone/deployments/webapp.war jboss/wildfly
+d5e48c9c426303c1b286ce1a5cbaba76fbcea405b91453346aa9441c3559b044
+chapter2$ sudo docker container logs  test_app_server
+=========================================================================
+
+  JBoss Bootstrap Environment
+...
+11:46:34,155 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 80) WFLYUT0021: Registered web context: '/webapp' for server 'default-server'
+11:46:34,215 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 45) WFLYSRV0010: Deployed "webapp.war" (runtime-name : "webapp.war")
+11:46:34,257 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0212: Resuming server
+...
+```
+chapter2$ curl http://localhost:8080/webapp/resources/persons
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><collection><person><name>Penny</name></person><person><name>Leonard</name></person><person><name>Sheldon</name></person><person><name>Amy</name></person><person><name>Howard</name></person><person><name>Bernadette</name></person><person><name>Raj</name></person><person><name>Priya</name></person></collection>
+У меня не сработал с `./webapp.war` или `webapp.war`. Пришлось задать полный путь<br/>
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
 ## [Назад к Docker](docker)
