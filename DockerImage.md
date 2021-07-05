@@ -150,4 +150,12 @@ OpenJDK 64-Bit Server VM (build 25.171-b11, mixed mode)
 ```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
+## Разница между COPY, ADD
+* `COPY` - копирует новые файлы или папки в файловую систему контейнера
+* `ADD` - равен `COPY`, но еще позволяет:
+* * автораспаковку архивов `.tar` в образ (`ADD app.tar.gz /opt/var/myapp` произойдет автораспаковка)
+* * загружать файлы через URL (но рекомендуется скачать файл и подключать уже загруженные копии)
+
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
 [Назад к docker](docker)
