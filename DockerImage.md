@@ -155,7 +155,38 @@ OpenJDK 64-Bit Server VM (build 25.171-b11, mixed mode)
 * `ADD` - равен `COPY`, но еще позволяет:
 * * автораспаковку архивов `.tar` в образ (`ADD app.tar.gz /opt/var/myapp` произойдет автораспаковка)
 * * загружать файлы через URL (но рекомендуется скачать файл и подключать уже загруженные копии)
+```sh
+image_copy_war$ cat Dockerfile 
+FROM jboss/wildfly
 
+COPY webapp.war /opt/jboss/wildfly/standalone/deployments/webapp.war
+
+image_copy_war$ sudo docker image build -t deployed_war_image .
+[sudo] пароль для aleksei_khitev: 
+Sending build context to Docker daemon  9.216kB
+Step 1/2 : FROM jboss/wildfly
+ ---> a6ba50806be9
+Step 2/2 : COPY webapp.war /opt/jboss/wildfly/standalone/deployments/webapp.war
+ ---> f7bca6f23b92
+Successfully built f7bca6f23b92
+Successfully tagged deployed_war_image:latest
+
+image_copy_war$ sudo docker history deployed_war_image
+IMAGE          CREATED              CREATED BY                                      SIZE      COMMENT
+f7bca6f23b92   About a minute ago   /bin/sh -c #(nop) COPY file:02d8975f04d7731e…   6.6kB     
+a6ba50806be9   13 days ago          /bin/sh -c #(nop)  CMD ["/opt/jboss/wildfly/…   0B        
+<missing>      13 days ago          /bin/sh -c #(nop)  EXPOSE 8080                  0B
+...
+
+image_copy_war$ sudo docker container run -d -p 8080:8080 deployed_war_image
+74f4835418df331d0b0db022650e28bc83f2806666fd532b4df88d97fada5476
+
+image_copy_war$ curl http://localhost:8080/webapp/resources/persons
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><collection><person><name>Penny</name></person><person><name>Leonard</name></person><person><name>Sheldon</name></person><person><name>Amy</name></person><person><name>Howard</name></person><person><name>Bernadette</name></person><person><name>Raj</name></person><person><name>Priya</name></person></collection>
+```
+`CMD` в Dockerfile-е не обязательно, потому что команда уже прописана в Dockerfile образа самого jboss/wildfly<br/>
+Только одна `CMD` выполняется. Если в своем образе определить `CMD`, то он будет вызван при запуске, а `CMD` базового образа - нет.<br/>
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
 
 [Назад к docker](docker)
