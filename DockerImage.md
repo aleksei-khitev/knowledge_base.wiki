@@ -57,6 +57,37 @@ IMAGE          CREATED         CREATED BY                                      S
 helloimage$ sudo docker container run helloworld
 Hello World
 ```
+`Hello World` в выводе - результат команды `CMD`<br/>
+К примеру для образа с выводом версии джавы, аналогичный вывод будет такой
+```sh
+chapter2/helloworldjava$ cat Dockerfile
+FROM openjdk
+
+CMD java -version
+
+chapter2/helloworldjava$ sudo docker image build -t hellojava .
+[sudo] пароль для aleksei_khitev: 
+Sending build context to Docker daemon  2.048kB
+Step 1/2 : FROM openjdk
+latest: Pulling from library/openjdk
+9660ffb7976c: Pull complete 
+e4f8b4ca74ea: Pull complete 
+1d9cb8f68ad4: Pull complete 
+Digest: sha256:e0e86bf6675712b0116831045fbb44bd6cc3ba5706b4377e0d5e884aebcfbd0b
+Status: Downloaded newer image for openjdk:latest
+ ---> f4f1dadedfab
+Step 2/2 : CMD java -version
+ ---> Running in 5eaad7b131df
+Removing intermediate container 5eaad7b131df
+ ---> eb258bb7b127
+Successfully built eb258bb7b127
+Successfully tagged hellojava:latest
+
+chapter2/helloworldjava$ sudo docker container run hellojava
+openjdk version "16.0.1" 2021-04-20
+OpenJDK Runtime Environment (build 16.0.1+9-24)
+OpenJDK 64-Bit Server VM (build 16.0.1+9-24, mixed mode, sharing)
+```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
 [Назад к docker](docker)
