@@ -90,4 +90,40 @@ OpenJDK 64-Bit Server VM (build 16.0.1+9-24, mixed mode, sharing)
 ```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
+## Указание версии базового образа
+```sh
+chapter2/helloworldjava$ cat Dockerfile
+FROM openjdk:jdk-alpine
+
+CMD java -version
+
+chapter2/helloworldjava$ sudo docker image build -t hellojava .
+Sending build context to Docker daemon  2.048kB
+Step 1/2 : FROM openjdk:jdk-alpine
+jdk-alpine: Pulling from library/openjdk
+8e3ba11ec2a2: Pull complete 
+311ad0da4533: Pull complete 
+df312c74ce16: Pull complete 
+Digest: sha256:1fd5a77d82536c88486e526da26ae79b6cd8a14006eb3da3a25eb8d2d682ccd6
+Status: Downloaded newer image for openjdk:jdk-alpine
+ ---> 5801f7d008e5
+Step 2/2 : CMD java -version
+ ---> Running in c107957c122f
+Removing intermediate container c107957c122f
+ ---> 86040375831a
+Successfully built 86040375831a
+Successfully tagged hellojava:latest
+
+hapter2/helloworldjava$ sudo docker image ls
+REPOSITORY       TAG          IMAGE ID       CREATED          SIZE
+...
+hellojava        latest       86040375831a   5 seconds ago    103MB
+openjdk          latest       f4f1dadedfab   4 days ago       467MB
+openjdk          8-jre-slim   73c63778326a   13 months ago    184MB
+openjdk          jdk-alpine   5801f7d008e5   2 years ago      103MB
+```
+Можно заметить, что размер у `jdk-alpine` размер меньше, чем у `latest`<br/>
+Можно также заметить, что размер hellojava не отличается от `openjdk:jdk-alpine`, так в образе ничего кроме команды<br/>
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
 [Назад к docker](docker)
