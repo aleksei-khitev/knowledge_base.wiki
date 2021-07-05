@@ -204,9 +204,9 @@ chapter2$ sudo docker container logs  test_app_server
 11:46:34,215 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 45) WFLYSRV0010: Deployed "webapp.war" (runtime-name : "webapp.war")
 11:46:34,257 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0212: Resuming server
 ...
-```
 chapter2$ curl http://localhost:8080/webapp/resources/persons
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?><collection><person><name>Penny</name></person><person><name>Leonard</name></person><person><name>Sheldon</name></person><person><name>Amy</name></person><person><name>Howard</name></person><person><name>Bernadette</name></person><person><name>Raj</name></person><person><name>Priya</name></person></collection>
+```
 У меня не сработал с `./webapp.war` или `webapp.war`. Пришлось задать полный путь<br/>
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
