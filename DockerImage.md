@@ -188,5 +188,43 @@ image_copy_war$ curl http://localhost:8080/webapp/resources/persons
 Только одна `CMD` выполняется. Если в своем образе определить `CMD`, то он будет вызван при запуске, а `CMD` базового образа - нет.<br/>
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
+## Разница между RUN, CMD
+`RUN` используется для установки приложений и выполнения подготовительных скриптов
+```yaml
+RUN apt update && apt install -y mc
+RUN /opt/jboss/wildfly/bin/add-user.sh admin AdminPassword -silent
+```
+`CMD` - команда выполняющая контейнер. Может быть override-ина в CLI. Выполняется только последняя
+```yaml
+CMD ["/opt/jboss/wildfly/bin/standalone.sh|, "-b", "0.0.0.0", "-bmanagement", "0.0.0.0"]
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## ENTRYPOINT
+конфигурирует испольнителя конейнера.<br/>МОжет быть переопределен в CLI<br/>
+по умолчанию, `/bin/sh -c`<br/>
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## EXPOSE
+Сетевой порт, которомый будет слушать контейнер
+```yaml
+EXPOSE 9990
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## VOLUME
+Монтирует файловый ресурс<br/>
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## USER
+имя пользователя или UID, который должен быть использован, когда работает образ<br/>
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## HEALTHCHECK
+мониторинг внутри контейнера
+```yaml
+HEALTHCHECK --interval=5s --timeout=3s CDM curl --fail http://localhost:8091/pools || exit 1
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
 [Назад к docker](docker)
