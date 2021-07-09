@@ -150,6 +150,14 @@ OpenJDK 64-Bit Server VM (build 25.171-b11, mixed mode)
 ```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
+## Несколько тегов и latest
+Можно задать несколько тегов.<br/>
+Тег `latest` создается вручную - это не какой то самый свежий образ
+```sh
+docker image tag helloworld:1 helloworld:latest
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
 ## Разница между COPY, ADD
 * `COPY` - копирует новые файлы или папки в файловую систему контейнера
 * `ADD` - равен `COPY`, но еще позволяет:
