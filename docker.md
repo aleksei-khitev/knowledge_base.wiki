@@ -2,6 +2,7 @@
 * [Основная информация и базовые команды](DockerMain)
 * [Контейнер Docker](docker-container)
 * [Образ Docker](DockerImage)
+* [docker-compose](DockerCompose)
 
 # Docker Compose
 ## Строение Dockerfile
