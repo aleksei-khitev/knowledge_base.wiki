@@ -72,6 +72,15 @@ chapter3/hellojava$ sudo docker-compose ps
 ---------------------------------------------------------------------------------
 hellojava_web_1   /opt/jboss/wildfly/bin/sta ...   Up      0.0.0.0:8080->8080/tcp
 ```
+Если в `docker-compose.yml` описаны несколько сервисов, то вывод будет таким
+```sh
+chapter3/travel$ sudo docker-compose ps
+    Name                  Command               State                                                                              Ports                                                                           
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+travel_db_1    /entrypoint.sh /opt/couchb ...   Up      11207/tcp, 0.0.0.0:11210->11210/tcp, 11211/tcp, 18091/tcp, 18092/tcp, 18093/tcp, 0.0.0.0:8091->8091/tcp, 0.0.0.0:8092->8092/tcp, 0.0.0.0:8093->8093/tcp,   
+                                                        8094/tcp                                                                                                                                                   
+travel_web_1   /opt/jboss/wildfly/bin/sta ...   Up      0.0.0.0:8080->8080/tcp, 0.0.0.0:9990->9990/tcp
+```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
 ## Просмтр логов
@@ -96,10 +105,87 @@ web_1  | =======================================================================
 web_1  | 
 web_1  |   JBoss Bootstrap Environment
 ```
+### Логи с несколькими сервисами
+Если в `docker-compose.yml` описаны несколько сервисов, то корманда `log` выведет логи с нескольких сервисов
+```sh
+chapter3/travel$ cat docker-compose.yml 
+version: '3'
+services:
+  web:
+    image: arungupta/couchbase-javaee:travel
+    environment:
+      - COUCHBASE_URI=db
+    ports:
+      - 8080:8080
+      - 9990:9990
+    depends_on:
+      - db
+  db:
+    image: arungupta/couchbase:travel
+    ports:
+      - 8091:8091
+      - 8092:8092
+      - 8093:8093
+      - 11210:11210
+
+chapter3/travel$ sudo docker-compose logs
+db_1   | ++ '[' '' = WORKER ']'
+db_1   | ++ fg 1
+db_1   | /entrypoint.sh couchbase-server
+web_1  | 11:47:44,017 INFO  [stdout] (ServerService Thread Pool -- 64) Trying to connect to the database
+web_1  | 11:47:44,044 INFO  [com.couchbase.client.core.node.Node] (cb-io-1-3) Connected to Node db
+```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
 ## volume
-При использовании volume
+При использовании volume, в подключенную папку можно во время работы сервиса добавить файл и он будет сразу доступен в контейнере.<br/>
+К примеру, если поджлючить папку `deployments` и после запуска скопировать в нее `.war`-файл, он будет задеплоен<br/>
+```sh
+chapter3/hellojava$ cat docker-compose.yml 
+version: '3'
+services:
+  web:
+    image: jboss/wildfly
+    volumes:
+      - /home/aleksei_khitev/deployments:/opt/jboss/wildfly/standalone/deployments
+    ports:
+      - 8080:8080
+
+chapter3/hellojava$ ll ~/deployments/
+итого 20
+drwxrwxr-x  2 aleksei_khitev aleksei_khitev 4096 июл 12 14:28 ./
+drwxr-xr-x 46 aleksei_khitev aleksei_khitev 4096 июл 12 14:27 ../
+-rw-rw-r--  1 aleksei_khitev aleksei_khitev 6599 апр  9  2017 webapp.war
+-rw-r--r--  1 aleksei_khitev aleksei_khitev   10 апр  9  2017 webapp.war.deployed
+
+chapter3/hellojava$ curl http://localhost:8080/webapp/resources/persons
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><collection><person><name>Penny</name></person><person><name>Leonard</name></person><person><name>Sheldon</name></person><person><name>Amy</name></person><person><name>Howard</name></person><person><name>Bernadette</name></person><person><name>Raj</name></person><person><name>Priya</name></person></collection>
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Остановка контейнера (и не только)
+При выполнении команды остановки
+```sh
+chapter3/hellojava$ sudo docker-compose down
+Stopping hellojava_web_1 ... done
+Removing hellojava_web_1 ... done
+Removing network hellojava_default
+```
+Происходит при выполнении:
+* остановка контейнера
+* удаление контейнера
+* удаление сети
+
+Нет нужды удалять отдельной команды контейнеров<br/>
+В случае с несколькими сервисами, команда `down` завершит, уничтожит все и сеть потом
+```sh
+chapter3/travel$ sudo docker-compose down
+Stopping travel_web_1 ... done
+Stopping travel_db_1  ... done
+Removing travel_web_1 ... done
+Removing travel_db_1  ... done
+Removing network travel_default
+```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
 [Назад к docker](docker)
