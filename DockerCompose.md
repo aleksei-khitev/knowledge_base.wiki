@@ -270,6 +270,11 @@ chapter3/hellojava$ sudo docker-compose ps
 ------------------------------------------------------------------------------------------------------
 hellojava_web_1   /opt/jboss/wildfly/bin/sta ...   Up      0.0.0.0:80->8080/tcp,0.0.0.0:8080->8080/tcp
 ```
+### Указани нескольких файлов через -f
+Если не обойтись одном `docker-compose.override.yml` (если есть несколько конфигов для разных сред к примеру), можно составить цепучку так
+```sh
+docker-compose -f docker-compose.yml -f docker-compose.stable.yml up -d
+```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
 [Назад к docker](docker)
