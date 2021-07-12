@@ -47,4 +47,59 @@ Commands:
 ```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
+## Запуск в detached mode
+```sh
+chapter3/hellojava$ cat docker-compose.yml 
+version: '3'
+services:
+  web:
+    image: jboss/wildfly
+    volumes:
+      - ~/Загрузки/docker-for-java-master/chapter2:/opt/jboss/wildfly/standalone/deployments
+    ports:
+      - 8080:8080
+chapter3/hellojava$ sudo docker-compose up -d
+Creating network "hellojava_default" with the default driver
+Creating hellojava_web_1 ... done
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Просмотр запущенных сервисов
+Для работы ps, нужно находиться в папке с файлом docker-compose.yml, иначе возникает ошибка
+```sh
+chapter3/hellojava$ sudo docker-compose ps
+     Name                    Command               State           Ports         
+---------------------------------------------------------------------------------
+hellojava_web_1   /opt/jboss/wildfly/bin/sta ...   Up      0.0.0.0:8080->8080/tcp
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Просмтр логов
+Для работы ps, нужно находиться в папке с файлом docker-compose.yml, иначе возникает ошибка
+```sh
+chapter3/hellojava$ sudo docker-compose logs
+Attaching to hellojava_web_1
+web_1  | =========================================================================
+web_1  | 
+web_1  |   JBoss Bootstrap Environment
+web_1  | 
+web_1  |   JBOSS_HOME: /opt/jboss/wildfly
+web_1  | 
+web_1  |   JAVA: /usr/lib/jvm/java/bin/java
+...
+```
+### Логи в режиме реального времени
+```sh
+chapter3/hellojava$ sudo docker-compose logs -f
+Attaching to hellojava_web_1
+web_1  | =========================================================================
+web_1  | 
+web_1  |   JBoss Bootstrap Environment
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## volume
+При использовании volume
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
 [Назад к docker](docker)
