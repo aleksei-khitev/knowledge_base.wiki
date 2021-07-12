@@ -188,4 +188,88 @@ Removing network travel_default
 ```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
+## Проекты
+По умолчаню, docker-compose использует имя каталога, в котором располагается, как часть имени сервисов<br/>
+```sh
+chapter3/hellojava$ cat docker-compose.yml 
+version: '3'
+services:
+  web:
+    image: jboss/wildfly
+    volumes:
+      - ~/deployments:/opt/jboss/wildfly/standalone/deployments
+    ports:
+      - 8080:8080
+
+chapter3/hellojava$ sudo docker-compose up -d
+Creating network "hellojava_default" with the default driver
+Creating hellojava_web_1 ... done
+```
+К примеру, тут `hellojava` - от имени каталога и `web` - имя сервиса
+Используя ключ `-p` можно создать изолированные среды
+```sh
+chapter3/hellojava$ sudo docker-compose -p myapp up -d
+Creating network "myapp_default" with the default driver
+Creating myapp_web_1 ... done
+```
+Но теперь `docker-compose ps` ничего не вернет, потому что будет искать контекст по умолчанию (по имени каталога)
+```sh
+hapter3/hellojava$ sudo docker-compose ps
+Name   Command   State   Ports
+------------------------------
+```
+Но если указать `-p`
+```sh
+chapter3/hellojava$ sudo docker-compose -p myapp ps
+   Name                  Command               State           Ports         
+-----------------------------------------------------------------------------
+myapp_web_1   /opt/jboss/wildfly/bin/sta ...   Up      0.0.0.0:8080->8080/tcp
+```
+И остановку сервисов тоже требует `-p`
+```sh
+chapter3/hellojava$ sudo docker-compose -p myapp down
+Stopping myapp_web_1 ... done
+Removing myapp_web_1 ... done
+Removing network myapp_default
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Переопределение
+Используя файл `docker-compose.override.yml` можно переопределить или расширить свойства, заданные в `docker-compose.yml`
+```sh
+chapter3/hellojava$ ll
+итого 16
+drwxrwxr-x 2 aleksei_khitev aleksei_khitev 4096 июл 12 15:10 ./
+drwxrwxr-x 5 aleksei_khitev aleksei_khitev 4096 июл 12 14:40 ../
+-rw-rw-r-- 1 aleksei_khitev aleksei_khitev   55 июл 12 15:10 docker-compose.override.yml
+-rw-rw-r-- 1 aleksei_khitev aleksei_khitev  161 июл 12 15:02 docker-compose.yml
+
+hapter3/hellojava$ more docker-compose.yml 
+version: '3'
+services:
+  web:
+    image: jboss/wildfly
+    volumes:
+      - ~/deployments:/opt/jboss/wildfly/standalone/deployments
+    ports:
+      - 8080:8080
+
+chapter3/hellojava$ more docker-compose.override.yml 
+version: "3"
+services:
+  web:
+   ports:
+     - 80:8080
+
+chapter3/hellojava$ sudo docker-compose up -d
+Creating network "hellojava_default" with the default driver
+Creating hellojava_web_1 ... done
+
+chapter3/hellojava$ sudo docker-compose ps
+     Name                    Command               State                      Ports                   
+------------------------------------------------------------------------------------------------------
+hellojava_web_1   /opt/jboss/wildfly/bin/sta ...   Up      0.0.0.0:80->8080/tcp,0.0.0.0:8080->8080/tcp
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
 [Назад к docker](docker)
