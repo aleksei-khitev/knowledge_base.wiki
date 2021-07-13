@@ -74,4 +74,18 @@ Swarm: active
 ```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
+## Закрытие (leave) Swarm
+```sh
+~$ sudo docker swarm leave
+[sudo] пароль для aleksei_khitev: 
+Error response from daemon: You are attempting to leave the swarm on a node that is participating as a manager. Removing the last manager erases all current state of the swarm. Use `--force` to ignore this message.
+```
+Но если попытаться сделать `leave` с ноды с менеджером, то возникнет ошибка.<br/>
+В этом случае нужно использовать аттрибут `--force`
+```sh
+~$ sudo docker swarm leave --force
+Node left the swarm.
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
 [Назад к docker](docker)
