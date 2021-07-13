@@ -1,0 +1,77 @@
+# Swarm Mode
+Введен в версии **1.12**<br/>
+Нативно управляемый кластер движков Docker-а<br/>
+При помози Docker CLI можно создавать swarm, разворачивать приложения в нем и управлять swarm-ом<br/>
+Swarm - опциональная фича и он должен быть включен<br/>
+
+## Справка
+```sh
+~$ sudo docker swarm --help
+
+Usage:  docker swarm COMMAND
+
+Manage Swarm
+
+Commands:
+  ca          Display and rotate the root CA
+  init        Initialize a swarm
+  join        Join a swarm as a node and/or manager
+  join-token  Manage join tokens
+  leave       Leave the swarm
+  unlock      Unlock swarm
+  unlock-key  Manage the unlock key
+  update      Update the swarm
+
+Run 'docker swarm COMMAND --help' for more information on a command.
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Инициализация Swarm
+```sh
+~$ sudo docker swarm init
+Swarm initialized: current node (imwnn40tterwda728n17i16q3) is now a manager.
+
+To add a worker to this swarm, run the following command:
+
+    docker swarm join --token SWMTKN-1-4me23telenzbzhmqu7ulzvzx0ihluls3x1s0mx136s7qszab4h-3h8akp81c4fk15vsivwjjer0v 192.168.1.28:2377
+
+To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
+```
+Для Windows нужно еще добавить `--advertise-addr <ip хоста>`<br/>
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Информация о Swarm в docker info
+```sh
+~$ sudo docker info
+...
+Swarm: active
+  NodeID: imwnn40tterwda728n17i16q3
+  Is Manager: true
+  ClusterID: z2n54wk3vvs3wmo8m4lyw7cbh
+  Managers: 1
+  Nodes: 1
+  Default Address Pool: 10.0.0.0/8  
+  SubnetSize: 24
+  Data Path Port: 4789
+  Orchestration:
+   Task History Retention Limit: 5
+  Raft:
+   Snapshot Interval: 10000
+   Number of Old Snapshots to Retain: 0
+   Heartbeat Tick: 1
+   Election Tick: 10
+  Dispatcher:
+   Heartbeat Period: 5 seconds
+  CA Configuration:
+   Expiry Duration: 3 months
+   Force Rotate: 0
+  Autolock Managers: false
+  Root Rotation In Progress: false
+  Node Address: 192.168.1.28
+  Manager Addresses:
+   192.168.1.28:2377
+...
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+[Назад к docker](docker)
