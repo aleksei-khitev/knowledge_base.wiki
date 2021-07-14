@@ -190,4 +190,43 @@ ma9e91n26i99   web.3     jboss/wildfly:latest   aleksei-PC   Running         Run
 ```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
+## Автоподъем новых реплик в случае проблем
+```sh
+~$ sudo docker service ls
+ID             NAME      MODE         REPLICAS   IMAGE                  PORTS
+d8s01vw5r06z   web       replicated   3/3        jboss/wildfly:latest   *:8080->8080/tcp
+
+~$ sudo docker service ps web
+ID             NAME      IMAGE                  NODE         DESIRED STATE   CURRENT STATE               ERROR     PORTS
+il8oxr48a6sd   web.1     jboss/wildfly:latest   aleksei-PC   Running         Running about an hour ago             
+0gvmcsov55q0   web.2     jboss/wildfly:latest   aleksei-PC   Running         Running about an hour ago             
+ma9e91n26i99   web.3     jboss/wildfly:latest   aleksei-PC   Running         Running about an hour ago
+
+~$ sudo docker container ls
+CONTAINER ID   IMAGE                  COMMAND                  CREATED             STATUS             PORTS      NAMES
+c031e9fd01cb   jboss/wildfly:latest   "/opt/jboss/wildfly/…"   About an hour ago   Up About an hour   8080/tcp   web.2.0gvmcsov55q0jf8c8qb373mu4
+e73256081a45   jboss/wildfly:latest   "/opt/jboss/wildfly/…"   About an hour ago   Up About an hour   8080/tcp   web.1.il8oxr48a6sdej8cxbpwphqvz
+4488b9817710   jboss/wildfly:latest   "/opt/jboss/wildfly/…"   About an hour ago   Up About an hour   8080/tcp   web.3.ma9e91n26i99t0623jsl0m1lk
+
+~$ sudo docker container rm -f e73256081a45
+e73256081a45
+
+~$ sudo docker service ls
+ID             NAME      MODE         REPLICAS   IMAGE                  PORTS
+d8s01vw5r06z   web       replicated   2/3        jboss/wildfly:latest   *:8080->8080/tcp
+
+~$ sudo docker service ls
+ID             NAME      MODE         REPLICAS   IMAGE                  PORTS
+d8s01vw5r06z   web       replicated   3/3        jboss/wildfly:latest   *:8080->8080/tcp
+
+~$ sudo docker service ps web
+ID             NAME        IMAGE                  NODE         DESIRED STATE   CURRENT STATE               ERROR                         PORTS
+raz52pwicvcm   web.1       jboss/wildfly:latest   aleksei-PC   Running         Running 33 seconds ago                                    
+il8oxr48a6sd    \_ web.1   jboss/wildfly:latest   aleksei-PC   Shutdown        Failed 38 seconds ago       "task: non-zero exit (137)"   
+0gvmcsov55q0   web.2       jboss/wildfly:latest   aleksei-PC   Running         Running about an hour ago                                 
+ma9e91n26i99   web.3       jboss/wildfly:latest   aleksei-PC   Running         Running about an hour ago
+```
+Новая реплика автоматически создалась, когда реплик стало 2/3<br/>
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
 [Назад к docker](docker)
