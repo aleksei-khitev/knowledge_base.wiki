@@ -104,8 +104,90 @@ tjjdyb9p1xjr   web       replicated   3/3        jboss/wildfly:latest
 ```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
-## Маршрутизация с помощью load balancer
+## Удаление сервиса
+```sh
+~$ sudo docker service ls
+ID             NAME      MODE         REPLICAS   IMAGE                  PORTS
+tjjdyb9p1xjr   web       replicated   3/3        jboss/wildfly:latest
 
+~$ sudo docker service rm tjjdyb9p1xjr
+tjjdyb9p1xjr
+
+~$ sudo docker service ls
+ID        NAME      MODE      REPLICAS   IMAGE     PORTS
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Создание сервиса с определенным портом
+```sh
+$ sudo docker service create --replicas 3 --name web -p 8080:8080 jboss/wildfly
+d8s01vw5r06zsy1xsps2jlvx1
+overall progress: 3 out of 3 tasks 
+1/3: running   [==================================================>] 
+2/3: running   [==================================================>] 
+3/3: running   [==================================================>] 
+verify: Service converged
+
+~$ sudo docker service ls
+ID             NAME      MODE         REPLICAS   IMAGE                  PORTS
+d8s01vw5r06z   web       replicated   3/3        jboss/wildfly:latest   *:8080->8080/tcp
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Получение подробной информации о сервисе
+```sh
+$ sudo docker service inspect web
+[
+    {
+        "ID": "d8s01vw5r06zsy1xsps2jlvx1",
+        "Version": {
+            "Index": 27
+        },
+        "CreatedAt": "2021-07-14T15:04:09.136017245Z",
+        "UpdatedAt": "2021-07-14T15:04:09.138790092Z",
+        "Spec": {
+...
+},
+        "Endpoint": {
+            "Spec": {
+                "Mode": "vip",
+                "Ports": [
+                    {
+                        "Protocol": "tcp",
+                        "TargetPort": 8080,
+                        "PublishedPort": 8080,
+                        "PublishMode": "ingress"
+                    }
+                ]
+            },
+            "Ports": [
+                {
+                    "Protocol": "tcp",
+                    "TargetPort": 8080,
+                    "PublishedPort": 8080,
+                    "PublishMode": "ingress"
+                }
+            ],
+            "VirtualIPs": [
+                {
+                    "NetworkID": "1659fmovi6bvxckewnszrhg49",
+                    "Addr": "10.0.0.3/24"
+                }
+            ]
+        }
+    }
+]
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Получение информации о репликах сервиса
+```sh
+~$ sudo docker service ps web
+ID             NAME      IMAGE                  NODE         DESIRED STATE   CURRENT STATE           ERROR     PORTS
+il8oxr48a6sd   web.1     jboss/wildfly:latest   aleksei-PC   Running         Running 4 minutes ago             
+0gvmcsov55q0   web.2     jboss/wildfly:latest   aleksei-PC   Running         Running 4 minutes ago             
+ma9e91n26i99   web.3     jboss/wildfly:latest   aleksei-PC   Running         Running 4 minutes ago
+```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
 [Назад к docker](docker)
