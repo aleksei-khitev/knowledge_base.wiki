@@ -27,6 +27,7 @@ _Полезные ссылки_
 * [Запуск конкретного теста в Maven](mavenSingleTestLuaunch)
 * [Добавление библиотек из локальных файлов](mvnAddLocalJars)
 * [Пример settings.xml с профилями, токенами и активацией профилей](mvnSettingsFileWithTockenProfiles)
+* [Выключение блокироваки maven для доступа к НЕ https репозиториям](MvnNotHttpsBlockingDisabling)
 
 ## JS
 * [NodeJS](NodeJS)
