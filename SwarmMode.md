@@ -88,4 +88,24 @@ Node left the swarm.
 ```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
+## Создание сервисов с несколькими репликами
+```sh
+~$ sudo docker service create --replicas 3 --name web jboss/wildfly
+tjjdyb9p1xjr56lzpufe2q2hg
+overall progress: 3 out of 3 tasks 
+1/3: running   [==================================================>] 
+2/3: running   [==================================================>] 
+3/3: running   [==================================================>] 
+verify: Service converged 
+
+~$ sudo docker service ls
+ID             NAME      MODE         REPLICAS   IMAGE                  PORTS
+tjjdyb9p1xjr   web       replicated   3/3        jboss/wildfly:latest
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Маршрутизация с помощью load balancer
+
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
 [Назад к docker](docker)
