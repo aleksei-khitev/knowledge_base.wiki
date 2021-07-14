@@ -26,6 +26,7 @@ _Полезные ссылки_
 * [Запуск сборки Maven без тестов](mavenSkipTests)
 * [Запуск конкретного теста в Maven](mavenSingleTestLuaunch)
 * [Добавление библиотек из локальных файлов](mvnAddLocalJars)
+* [Пример settings.xml с профилями, токенами и активацией профилей](mvnSettingsFileWithTockenProfiles)
 
 ## JS
 * [NodeJS](NodeJS)
