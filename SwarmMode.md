@@ -229,4 +229,80 @@ ma9e91n26i99   web.3       jboss/wildfly:latest   aleksei-PC   Running         R
 Новая реплика автоматически создалась, когда реплик стало 2/3<br/>
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
+## Скалирование реплик до определенного числа
+```sh
+~$ sudo docker service ls
+[sudo] пароль для aleksei_khitev: 
+ID             NAME      MODE         REPLICAS   IMAGE                  PORTS
+d8s01vw5r06z   web       replicated   3/3        jboss/wildfly:latest   *:8080->8080/tcp
+
+~$ sudo docker service scale web=6
+web scaled to 6
+overall progress: 6 out of 6 tasks 
+1/6: running   [==================================================>] 
+2/6: running   [==================================================>] 
+3/6: running   [==================================================>] 
+4/6: running   [==================================================>] 
+5/6: running   [==================================================>] 
+6/6: running   [==================================================>] 
+verify: Service converged
+
+~$ sudo docker service ls
+ID             NAME      MODE         REPLICAS   IMAGE                  PORTS
+d8s01vw5r06z   web       replicated   6/6        jboss/wildfly:latest   *:8080->8080/tcp
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Накатывание обновлений на реплики
+Пусть есть сервис с контейнерами из версии #1
+```sh
+~$ sudo docker service create --replicas 6 --name web -p 8080:8080 arungupta/wildfly-app:1
+26qnc8ewcj77ufqistmqf35xk
+overall progress: 6 out of 6 tasks 
+1/6: running   [==================================================>] 
+2/6: running   [==================================================>] 
+3/6: running   [==================================================>] 
+4/6: running   [==================================================>] 
+5/6: running   [==================================================>] 
+6/6: running   [==================================================>] 
+verify: Service converged
+
+~$ sudo docker service ls
+ID             NAME      MODE         REPLICAS   IMAGE                     PORTS
+26qnc8ewcj77   web       replicated   6/6        arungupta/wildfly-app:1   *:8080->8080/tcp
+
+~$ curl http://localhost:8080/app/index.jsp
+<html>
+<body style="background-color:green;">
+<h1>Simple Web Application - v1</h1>
+<table>
+<tr><td><b>Timestamp<b></td><td> Fri Jul 16 13:08:22 UTC 2021 </td></tr>
+<tr><td><b>Local address<b></td><td> 10.0.0.93 </td></tr>
+<tr><td><b>Host name<b></td><td> 53ec7ea5f907 </td></tr>
+</table>
+</body>
+</html>
+```
+При обновлении указываются:
+* `--image` - образ docker до которого нужно обновить
+* `--update-parallelism` - сколько реплик обновляется одновременно
+* `--update-delay` - сколько выждать между обновлениями реплик
+```sh
+~$ sudo docker service update web --image arungupta/wildfly-app:2 --update-parallelism 2 --update-delay 10s
+web
+overall progress: 6 out of 6 tasks 
+1/6: running   [==================================================>] 
+2/6: running   [==================================================>] 
+3/6: running   [==================================================>] 
+4/6: running   [==================================================>] 
+5/6: running   [==================================================>] 
+6/6: running   [==================================================>] 
+verify: Service converged
+
+~$ sudo docker service ls
+ID             NAME      MODE         REPLICAS   IMAGE                     PORTS
+26qnc8ewcj77   web       replicated   6/6        arungupta/wildfly-app:2   *:8080->8080/tcp
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
 [Назад к docker](docker)
