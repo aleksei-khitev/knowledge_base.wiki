@@ -305,4 +305,95 @@ ID             NAME      MODE         REPLICAS   IMAGE                     PORTS
 ```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
+## Работа с кластером
+Для работы с кластером используется
+```sh
+$ sudo docker stack --help
+
+Usage:  docker stack [OPTIONS] COMMAND
+
+Manage Docker stacks
+
+Options:
+      --orchestrator string   Orchestrator to use (swarm|kubernetes|all)
+
+Commands:
+  deploy      Deploy a new stack or update an existing stack
+  ls          List stacks
+  ps          List the tasks in the stack
+  rm          Remove one or more stacks
+  services    List the services in the stack
+
+Run 'docker stack COMMAND --help' for more information on a command.
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Деплой приложения в кластер
+```sh
+Деплой выполняется командой
+$ sudo docker stack deploy --help
+
+Usage:  docker stack deploy [OPTIONS] STACK
+
+Deploy a new stack or update an existing stack
+
+Aliases:
+  deploy, up
+
+Options:
+  -c, --compose-file strings   Path to a Compose file, or "-" to read from stdin
+      --orchestrator string    Orchestrator to use (swarm|kubernetes|all)
+      --prune                  Prune services that are no longer referenced
+      --resolve-image string   Query the registry to resolve image digest and supported platforms ("always"|"changed"|"never") (default "always")
+      --with-registry-auth     Send registry authentication details to Swarm agents
+```
+К примеру
+```sh
+$ ls
+docker-compose.yml
+
+$ sudo docker stack deploy --compose-file=docker-compose.yml webapp
+Creating network webapp_default
+Creating service webapp_web
+Creating service webapp_db
+
+$ sudo docker stack ls
+NAME      SERVICES   ORCHESTRATOR
+webapp    2          Swarm
+
+$ sudo docker service ls
+ID             NAME         MODE         REPLICAS   IMAGE                               PORTS
+62mzr8dmha7e   webapp_db    replicated   1/1        arungupta/couchbase:travel          *:8091-8093->8091-8093/tcp, *:11210->11210/tcp
+ub0vg8fi00t8   webapp_web   replicated   1/1        arungupta/couchbase-javaee:travel   *:8080->8080/tcp, *:9990->9990/tcp
+```
+Выполняться должно на `manager`-е, а не на `worker`-ах
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Удаление стэка из кластера
+```sh
+$ sudo docker stack rm webapp
+Removing service webapp_db
+Removing service webapp_web
+Removing network webapp_default
+
+$ sudo docker stack ls
+NAME      SERVICES   ORCHESTRATOR
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Просмотр логов сервиса
+```sh
+$ sudo docker service ls
+ID             NAME         MODE         REPLICAS   IMAGE                               PORTS
+62mzr8dmha7e   webapp_db    replicated   1/1        arungupta/couchbase:travel          *:8091-8093->8091-8093/tcp, *:11210->11210/tcp
+ub0vg8fi00t8   webapp_web   replicated   1/1        arungupta/couchbase-javaee:travel   *:8080->8080/tcp, *:9990->9990/tcp
+
+$ sudo docker service logs webapp_web
+webapp_web.1.stqmastz6e8g@aleksei-PC    | =========================================================================
+webapp_web.1.stqmastz6e8g@aleksei-PC    | 
+webapp_web.1.stqmastz6e8g@aleksei-PC    |   JBoss Bootstrap Environment
+...
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
 [Назад к docker](docker)
