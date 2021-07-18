@@ -410,4 +410,10 @@ sudo node update --availability pause <nodename>
 ```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
+## Вернуть активность
+```sh
+sudo node update --availability active <nodename>
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
 [Назад к docker](docker)
