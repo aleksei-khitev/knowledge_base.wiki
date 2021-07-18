@@ -396,4 +396,18 @@ webapp_web.1.stqmastz6e8g@aleksei-PC    |   JBoss Bootstrap Environment
 ```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
+## Выключить ноду из работы
+К примеру, для расширения памяти или замены диска
+```sh
+sudo node update --availability drain <nodename>
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Поставить ноду на паузу
+Для дебага к примеру
+```sh
+sudo node update --availability pause <nodename>
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
 [Назад к docker](docker)
