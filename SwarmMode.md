@@ -416,4 +416,23 @@ sudo node update --availability active <nodename>
 ```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
+## Создание сети
+```sh
+~$ sudo docker network create -d overlay couchbase
+[sudo] пароль для aleksei_khitev: 
+vrvx33w9w0l2gh0v24nijvval
+
+~$ sudo docker network ls
+NETWORK ID     NAME                DRIVER    SCOPE
+cfb13df764d9   bridge              bridge    local
+vrvx33w9w0l2   couchbase           overlay   swarm
+943181c6bb6b   docker_gwbridge     bridge    local
+0387e7365798   hellojava_default   bridge    local
+ee7a9450757b   host                host      local
+1659fmovi6bv   ingress             overlay   swarm
+add46023e1f0   none                null      local
+```
+`-d overlay` позволит узлам общаться между собой
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
 [Назад к docker](docker)
