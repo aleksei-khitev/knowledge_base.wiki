@@ -14,15 +14,19 @@ Options:
       --no-stream       Disable streaming stats and only pull the first result
       --no-trunc        Do not truncate output
 ```
-[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
-
-## 
 ```sh
 $ sudo docker container stats angry_mendel
 
 CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT    MEM %     NET I/O       BLOCK I/O         PIDS
 486afc392f77   angry_mendel   0.08%     302.9MiB / 7.78GiB   3.80%     5.02kB / 0B   13.5MB / 69.6kB   78
 
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Получение подробной статистики через сокет
+```sh
+$ sudo curl --unix-socket /var/run/docker.sock http://localhost/containers/angry_mendel/stats
+{"read":"2021-07-19T15:26:56.704982419Z","preread":"0001-01-01T00:00:00Z","pids_stats":{"current":78},"blkio_stats":{"io_service_bytes_recursive":[{"major":8,"minor":0,"op":"Read","value":13512704},{"major":8,"minor":0,"op":"Write","value":69632},{"major":8,"minor":0,"op":"Sync","value":13512704},{"major":8,"minor":0,"op":"Async","value":69632},{"major":8,"minor":0,"op":"Discard","value":0},{"major":8,"minor":0,"op":"Total","value":13582336}],"io_serviced_recursive":[{"major":8,"minor":0,"op":"Read","value":1149},{"major":8,"minor":0,"op":"Write","value":3},{"major":8,"minor":0,"op":"Sync","value":1149},{"major":8,"minor":0,"op":"Async","value":3},{"major":8,"minor":0,"op":"Discard","value":0},{"major":8,"minor":0,"op":"Total","value":1152}],"io_queue_recursive":[],"io_service_time_recursive":[],"io_wait_time_recursive":[],"io_merged_recursive":[],"io_time_recursive":[],"sectors_recursive":[]},"num_procs":0,"storage_stats":{},"cpu_stats":{"cpu_usage":{"total_usage":31345070986,"percpu_usage":[4645934073,4191192049,4204317095,3299996389,3903686779,3683388323,3958907234,3457649044,0,0,0,0,0,0,0,0],"usage_in_kernelmode":3350000000,"usage_in_usermode":25270000000},"system_cpu_usage":293904840000000,"online_cpus":8,"throttling_data":{"periods":0,"throttled_periods":0,"throttled_time":0}},"precpu_stats":{"cpu_usage":{"total_usage":0,"usage_in_kernelmode":0,"usage_in_usermode":0},"throttling_data":{"periods":0,"throttled_periods":0,"throttled_time":0}},"memory_stats":{"usage":332185600,"max_usage":347758592,"stats":{"active_anon":0,"active_file":1622016,"cache":13381632,"dirty":0,"hierarchical_memory_limit":9223372036854771712,"hierarchical_memsw_limit":9223372036854771712,"inactive_anon":312238080,"inactive_file":11083776,"mapped_file":0,"pgfault":110187,"pgmajfault":0,"pgpgin":105501,"pgpgout":25850,"rss":311967744,"rss_huge":0,"total_active_anon":0,"total_active_file":1622016,"total_cache":13381632,"total_dirty":0,"total_inactive_anon":312238080,"total_inactive_file":11083776,"total_mapped_file":0,"total_pgfault":110187,"total_pgmajfault":0,"total_pgpgin":105501,"total_pgpgout":25850,"total_rss":311967744,"total_rss_huge":0,"total_unevictable":0,"total_writeback":0,"unevictable":0,"writeback":0},"limit":8353234944},"name":"/angry_mendel","id":"486afc392f77c152cb98f941051add81ddcd8756fb1eef9baf7928562312fb21","networks":{"eth0":{"rx_bytes":176856,"rx_packets":477,"rx_errors":0,"rx_dropped":0,"tx_bytes":0,"tx_packets":0,"tx_errors":0,"tx_dropped":0}}}
 ```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
