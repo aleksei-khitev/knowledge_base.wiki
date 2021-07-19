@@ -432,7 +432,23 @@ ee7a9450757b   host                host      local
 1659fmovi6bv   ingress             overlay   swarm
 add46023e1f0   none                null      local
 ```
-`-d overlay` позволит узлам общаться между собой
+`-d overlay` позволит узлам общаться между собой<br/>
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+## Удаление сети
+```sh
+$ sudo docker network rm couchbase
+couchbase
+
+$ sudo docker network ls
+NETWORK ID     NAME                DRIVER    SCOPE
+cfb13df764d9   bridge              bridge    local
+943181c6bb6b   docker_gwbridge     bridge    local
+0387e7365798   hellojava_default   bridge    local
+ee7a9450757b   host                host      local
+1659fmovi6bv   ingress             overlay   swarm
+add46023e1f0   none                null      local
+```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
 [Назад к docker](docker)
