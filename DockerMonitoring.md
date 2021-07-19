@@ -16,4 +16,14 @@ Options:
 ```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
-[Назад к TechSkills](TechSkills)
+## 
+```sh
+$ sudo docker container stats angry_mendel
+
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT    MEM %     NET I/O       BLOCK I/O         PIDS
+486afc392f77   angry_mendel   0.08%     302.9MiB / 7.78GiB   3.80%     5.02kB / 0B   13.5MB / 69.6kB   78
+
+```
+[Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
+
+[Назад к docker](docker)
