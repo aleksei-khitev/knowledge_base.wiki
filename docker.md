@@ -4,6 +4,7 @@
 * [Образ Docker](DockerImage)
 * [Docker Compose](DockerCompose)
 * [Swarm Mode](SwarmMode)
+* [Monitoring](DockerMonitoring)
 
 # Docker Compose
 ## Строение Dockerfile
