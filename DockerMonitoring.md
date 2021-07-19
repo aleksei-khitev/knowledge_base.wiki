@@ -30,4 +30,18 @@ $ sudo curl --unix-socket /var/run/docker.sock http://localhost/containers/angry
 ```
 [Курс Docker for Java Developers](https://www.linkedin.com/learning/docker-for-java-developers/docker-cli?u=2113185)
 
+## Отслеживание системных событий докера
+```sh
+$ sudo docker system events
+
+```
+Ничего не выводится, пока не произойдут события к примеру запуск контейнера.<br/>
+После запуска контейнера в другом терминале, появился вывод
+```sh
+$ sudo docker system events
+2021-07-19T18:40:54.242829857+03:00 container create 8094cf93396ffb1c07a3d9420da99f368a3cf83b91bf0ae8fd6255f3d5aef0b3 (image=jboss/wildfly, name=inspiring_gagarin, org.label-schema.build-date=20200809, org.label-schema.license=GPLv2, org.label-schema.name=CentOS Base Image, org.label-schema.schema-version=1.0, org.label-schema.vendor=CentOS, org.opencontainers.image.created=2020-08-09 00:00:00+01:00, org.opencontainers.image.licenses=GPL-2.0-only, org.opencontainers.image.title=CentOS Base Image, org.opencontainers.image.vendor=CentOS)
+2021-07-19T18:40:54.244524925+03:00 container attach 8094cf93396ffb1c07a3d9420da99f368a3cf83b91bf0ae8fd6255f3d5aef0b3 (image=jboss/wildfly, name=inspiring_gagarin, org.label-schema.build-date=20200809, org.label-schema.license=GPLv2, org.label-schema.name=CentOS Base Image, org.label-schema.schema-version=1.0, org.label-schema.vendor=CentOS, org.opencontainers.image.created=2020-08-09 00:00:00+01:00, org.opencontainers.image.licenses=GPL-2.0-only, org.opencontainers.image.title=CentOS Base Image, org.opencontainers.image.vendor=CentOS)
+2021-07-19T18:40:54.262445599+03:00 network connect cfb13df764d9776342d05f4e3658a10dcc786001e03b9a099e5afe7a35346b4b (container=8094cf93396ffb1c07a3d9420da99f368a3cf83b91bf0ae8fd6255f3d5aef0b3, name=bridge, type=bridge)
+2021-07-19T18:40:54.516548589+03:00 container start 8094cf93396ffb1c07a3d9420da99f368a3cf83b91bf0ae8fd6255f3d5aef0b3 (image=jboss/wildfly, name=inspiring_gagarin, org.label-schema.build-date=20200809, org.label-schema.license=GPLv2, org.label-schema.name=CentOS Base Image, org.label-schema.schema-version=1.0, org.label-schema.vendor=CentOS, org.opencontainers.image.created=2020-08-09 00:00:00+01:00, org.opencontainers.image.licenses=GPL-2.0-only, org.opencontainers.image.title=CentOS Base Image, org.opencontainers.image.vendor=CentOS)
+```
 [Назад к docker](docker)
