@@ -15,4 +15,8 @@
 
 [Курс на LinkedIn](https://www.linkedin.com/learning/learning-kubernetes/kubernetes-features-2?u=2113185)
 
+## Pod
+
+**добавить ссылку**
+
 [Назад к TechSkills](TechSkills)
