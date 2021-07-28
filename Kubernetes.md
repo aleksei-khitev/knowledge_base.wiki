@@ -16,7 +16,26 @@
 [Курс на LinkedIn](https://www.linkedin.com/learning/learning-kubernetes/kubernetes-features-2?u=2113185)
 
 ## Pod
+* Минимальная единица развертывания
+* Имеет один или небольшое число контейнеров
+* Несколько контейнеров в сети и файловом хранилище
+* Обычно, один контейнер на pod
 
-**добавить ссылку**
+### Простейший пример Pod
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+    name: greeting-pod
+    labels:
+        app: greeting
+spec:
+    containers:
+        name: greeting-container
+        image: arunpupta/greeting
+```
+`kind` определяет схему<br/>
+В `metadata` `name` является единственным обязательным<br/>
+[https://www.linkedin.com/learning/kubernetes-for-java-developers/applying-java-skills-to-kubernetes?u=2113185](LinkedIn: Kubernetes for Java Developers)
 
 [Назад к TechSkills](TechSkills)
