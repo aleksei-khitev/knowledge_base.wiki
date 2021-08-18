@@ -87,6 +87,11 @@ eipp.log.xz  history.log  term.log
 [...@... ~]$ find /var/log -name "history.*"
 /var/log/apt/history.log
 ```
+#### Поиск папок
+````bash
+find /some/path -type d -name "Some Name" 
+```
+
 ### Поиск текста
 `grep "some string" file` - поиск строк со вхождением искомого текста в указанном файле<br/>
 `grep "some string" -R path` - поиск строк со вхождением искомого текста во всех файлах в указанном каталоге
