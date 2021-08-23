@@ -39,6 +39,8 @@ _Полезные ссылки_
 * [Диаграммы С4](C4Diagram)
 * [Диаграмма вариантов использования](UsageOptionsDiagram)
 
+## [Code Quality](CodeQuality)
+
 ## Administarting, DevOpsing
 * [Linux](linux)
 * [Сеть](Net)
