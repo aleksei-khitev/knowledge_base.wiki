@@ -38,4 +38,13 @@ spec:
 В `metadata` `name` является единственным обязательным<br/>
 [https://www.linkedin.com/learning/kubernetes-for-java-developers/applying-java-skills-to-kubernetes?u=2113185](LinkedIn: Kubernetes for Java Developers)
 
+### Container Orchestrator
+* Control Plane
+* * Cluster Manager
+* 4eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeewwwwwwwwwwwwwwwssssssssssssssssssssssssssssssssssssssssse* Scheduler
+
+
+[https://www.linkedin.com/learning/kubernetes-for-java-developers/applying-java-skills-to-kubernetes?u=2113185](LinkedIn: Kubernetes for Java Developers)
+
+
 [Назад к TechSkills](TechSkills)
