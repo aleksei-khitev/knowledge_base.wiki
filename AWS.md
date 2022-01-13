@@ -34,3 +34,7 @@
 В списке инстансов AWS можно задать имя инстанса<br/>
 Нажав на `Connect to instance`, чтоб получить данные для подключения к инстансу<br/>
 [AWS Essential Training for Developers](https://www.linkedin.com/learning/aws-essential-training-for-developers/what-is-the-best-way-to-use-aws?u=2113185)
+
+## Типы нистансов EC2
+В окне `Step 2. Choose Instance Type` (`Launch Instance` and after `1. Choose an Amazon Machine Image`) можно выбрать тип в фильтре `All instance types`<br/>
+[AWS Essential Training for Developers](https://www.linkedin.com/learning/aws-essential-training-for-developers/what-is-the-best-way-to-use-aws?u=2113185)
