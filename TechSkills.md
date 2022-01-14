@@ -29,6 +29,7 @@ _Полезные ссылки_
 * [Добавление библиотек из локальных файлов](mvnAddLocalJars)
 * [Пример settings.xml с профилями, токенами и активацией профилей](mvnSettingsFileWithTockenProfiles)
 * [Выключение блокироваки maven для доступа к НЕ https репозиториям](MvnNotHttpsBlockingDisabling)
+* [Обновление версии в maven проекте](mavenProjectVersionUpdate)
 
 ## JS
 * [NodeJS](NodeJS)
