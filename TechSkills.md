@@ -89,6 +89,7 @@ _Полезные ссылки_
 * [push локальной ветки на сервер](gitLocalBranchPush)
 * [Локальный merge](gitLocalMerge)
 * [Просмотреть неза-push-енные commit-ы и различия](gitUnPushedCommitsAndDiffs)
+* [Работа с тегами](gitTags)
 ***
 
 * [Шаблоны и примеры](TemplatesAndExamples)
