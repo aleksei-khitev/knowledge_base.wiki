@@ -23,6 +23,9 @@ _Полезные ссылки_
 * [Актуальные руководства](kotlinlang.org/docs/tutorials)
 * [Онлайн полигон](try.kotl.in)
 
+## BDD
+* [Feature Description](BDDFeatureDescription)
+
 ## Build Tools
 * [Запуск сборки Maven без тестов](mavenSkipTests)
 * [Запуск конкретного теста в Maven](mavenSingleTestLuaunch)
