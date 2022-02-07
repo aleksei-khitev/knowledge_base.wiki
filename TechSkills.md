@@ -24,7 +24,7 @@ _Полезные ссылки_
 * [Онлайн полигон](try.kotl.in)
 
 ## BDD
-* [Feature Description](BDDFeatureDescription)
+* [Features, Stories, Acceptance criteria Description](BDDFeatureDescription)
 
 ## Build Tools
 * [Запуск сборки Maven без тестов](mavenSkipTests)
