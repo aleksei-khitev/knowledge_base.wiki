@@ -35,11 +35,12 @@ I want **something**<br/>
 _BDD in Action, p.36_
 
 ## Stories to Acceptance criteria
-> Given **a context**
-When **something happens**
-Then **you expect some outcome**
+> Given **a context**<br/>
+When **something happens**<br/>
+Then **you expect some outcome**<br/>
 
-_BDD in Action, p.39_
+Given подходят для инициализации базы данных и подготовки всего. Но в описании шага **не должно быть технических деталей!**<br/>
+_BDD in Action, p.39б 122_
 
 ## Feature file в Gherkin (Cucumber)
 ```feature
@@ -90,5 +91,51 @@ public class ConversionCalculatorStepDefinitions {
 ```
 Можно использовать так же `and` и `but`<br/>
 _BDD in Action, p.120-123_
+
+## Таблицы с примерами в feature-файлах
+```feature
+Feature: Конверсия из проведенных пробных уроков в оплату
+
+  Как PM
+  Я хочу посчитать конверсию из проведенных пробных уроков в оплату
+  Чтобы предоставить метрику руководству
+
+  Scenario Outline: Считать конверсию, имея все данные
+    Given Имея <passed_trials> проведенных пробных уроков и <payments> оплат
+    When Я считаю конверсию
+    Then Я получаю результат: <result>
+  Examples:
+    | passed_trials | payments | result | notes |
+    | 25            | 5        | "Из проведенного пробного в оплату = 5.0/25.0*100 = 20.0%" | без дробной части |
+    | 23            | 5        | "Из проведенного пробного в оплату = 5.0/23.0*100 = 21.7%" | с дробной частью |
+```
+Чтобы не copy/paste-ить, схожие сценарии можно объединить с выделением таблицы с примерами.<br/>
+По тексту сценария ставятся placeholder-ы и в разделе `Examples` описываются их значения.<br/>
+При этом, `Scenario` нужно заменить на `Scenario Outline`<br/>
+В таблице могут быть поля, не используемые в сценарии. К примеру, `notes`
+```java
+public class ConversionCalculatorStepDefinitions {
+    private ConversionCalculator conversionService = new ConversionCalculator();
+    private String actualResult;
+
+    @Given("Имея {word} проведенных пробных уроков и {word} оплат")
+    public void givenPassedTrialAndPayments(String passedTrials, String payments) {
+        conversionService
+                .passedTrials(passedTrials)
+                .payments(payments);
+    }
+
+    @When("Я считаю конверсию")
+    public void whenCalculateConversion() {
+        actualResult = conversionService.calculate();
+    }
+
+    @Then("Я получаю результат:")
+    public void thenCheckingMultilineResult(String expectedResult) {
+        assertEquals(expectedResult, actualResult);
+    }
+}
+```
+_BDD in Action, p.125_
 
 [Назад к TechSkills](TechSkills)
