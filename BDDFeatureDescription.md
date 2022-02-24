@@ -61,6 +61,34 @@ Feature: Все конверсии сразу
     Из записи на пробное в проведенное пробное = 40.0/77.0*100 = 51.9%
     """
 ```
-_BDD in Action, p.120_
+Сохраняется в файл с расширением `.feature`<br/>
+В Java, эта фича может быть представлена так
+```java
+public class ConversionCalculatorStepDefinitions {
+    private ConversionCalculator conversionService = new ConversionCalculator();
+    private String actualResult;
+
+    @Given("Имея {word} целевых лидов, {word} записей на пробные, {word} состоявшихся пробных, {word} оплат")
+    public void givenAll(String targetLeads, String signUpsForTrial, String passedTrials, String payments) {
+        conversionService
+                .targetLeads(targetLeads)
+                .signUpsForTrials(signUpsForTrial)
+                .passedTrials(passedTrials)
+                .payments(payments);
+    }
+
+    @When("Я считаю конверсию")
+    public void whenCalculateConversion() {
+        actualResult = conversionService.calculate();
+    }
+
+    @Then("Я получаю результат: {string}")
+    public void thenCheckingResult(String expectedResult) {
+        assertEquals(expectedResult, actualResult);
+    }
+}
+```
+Можно использовать так же `and` и `but`<br/>
+_BDD in Action, p.120-123_
 
 [Назад к TechSkills](TechSkills)
