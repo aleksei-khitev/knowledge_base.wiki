@@ -34,6 +34,26 @@ I want to encourage travelers to fly with Flying High rather than with a rival c
 
 _Bdd in Action, p.69-70_
 
-## 
+## Impact Mapping для определения stakeholder-ов, capabilities и фич из бизнес целей
+Impact Mapping - это построение mind map, включающей в себя ответ на вопросы:
+* Why?
+* Who?
+* How?
+* What?
+
+В **Why** можно поставить бизнес цель<br/>
+В **Who** нужно определить тех, кого затронет бизнес-цель (пользователи продукта, заказчики, персонал и т.д.)<br/>
+В **How** следует подумать о том, как система может помочь stakeholder-ам в достижении бизнес цели<br/>
+В *What* описываются конкретные фичи приложения
+
+![](https://github.com/aleksei-khitev/knowledge_base/blob/master/bdd/feature_impact.png)<br/>
+В итоге, при помощи этой mind map можно пройти от бизнес цели до конкретных фич<br/>
+_Bdd in Action, p.76-84_
+
+## От фич до Executable Specification
+![](https://drek4537l1klr.cloudfront.net/smart/Figures/010fig01_alt.jpg)<br/>
+Имея список фич, нужно определить конкретные примеры, которые лягут в основу исполняемой спецификации.<br/>
+Если фича большая, ее можно разбить на story и epic-и<br/>
+_Bdd in Action, p.90_
 
 [Назад к TechSkills](TechSkills)
