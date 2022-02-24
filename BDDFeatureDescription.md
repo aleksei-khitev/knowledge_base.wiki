@@ -40,7 +40,7 @@ When **something happens**<br/>
 Then **you expect some outcome**<br/>
 
 Given подходят для инициализации базы данных и подготовки всего. Но в описании шага **не должно быть технических деталей!**<br/>
-_BDD in Action, p.39б 122_
+_BDD in Action, p.39, 122, 129-133_
 
 ## Feature file в Gherkin (Cucumber)
 ```feature
