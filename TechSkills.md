@@ -24,6 +24,7 @@ _Полезные ссылки_
 * [Онлайн полигон](try.kotl.in)
 
 ## BDD
+* [From Vision to Executable Specification](BDDFromVisionToExecutableSpecification)
 * [Features, Stories, Acceptance criteria Description](BDDFeatureDescription)
 
 ## Build Tools
