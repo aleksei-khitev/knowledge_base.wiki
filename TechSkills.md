@@ -28,6 +28,7 @@ _Полезные ссылки_
 * [Features, Stories, Acceptance criteria Description](BDDFeatureDescription)
 
 ## Build Tools
+* [Maven](maven)
 * [Запуск сборки Maven без тестов](mavenSkipTests)
 * [Запуск конкретного теста в Maven](mavenSingleTestLuaunch)
 * [Добавление библиотек из локальных файлов](mvnAddLocalJars)
