@@ -38,3 +38,36 @@ org.slf4j.simpleLogger.log.org.apache.maven.wagon.providers.http.httpclient=off
 org.slf4j.simpleLogger.log.org.apache.maven.wagon.providers.http.httpclient.wire=off
 ```
 _Balaji Varanasi. Introducing Maven. A Build Tool for Today's Java Developers. Second Edition. page 13_
+
+## Задача параметров JVM глобально для maven
+Чтоб задать JVM параметры (память, к примеру), можно задать переменную среды `MAVEN_OPTS`<br/>
+_Balaji Varanasi. Introducing Maven. A Build Tool for Today's Java Developers. Second Edition. page 14_
+
+## Секции settings.xml
+Скелет `settings.xml` выглядет так
+```xml
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+    <localRepository/>
+    <interactiveMode/>
+    <offline/>
+    <pluginGroups/>
+    <servers/>
+    <mirrors/>
+    <proxies/>
+    <profiles/>
+    <activeProfiles/>
+</settings>
+```
+
+| Элемент | Описание |
+| --- | --- |
+| localRepository | можно изменить путь к репозторию (по умолчанию `~/.m2/repository`) |
+| interactiveMode | Задает, будет ли интерактивность с пользователем? По умолчанию `true` |
+| offline | Подключаться к сети или нет. По умолчанию `false` |
+| servers | Можно определить креды и другие данные серверов git, build, repo |
+| mirrors | Можно задать альтернативные расположения репозиториев для загрузки зависимостей |
+| proxies | Можно задать данные для подключения к Интернету |
+
+_Balaji Varanasi. Introducing Maven. A Build Tool for Today's Java Developers. Second Edition. page 17-18_
