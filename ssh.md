@@ -50,6 +50,10 @@ Host docker
         Port 2222
         IdentityFile ~/.ssh/some_key
 ```
+После этого, можно подключаться просто по имени
+```sh
+ssh docker
+```
 
 ## Proxy через bastion или другой сервер
 ```conf
