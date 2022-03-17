@@ -1,12 +1,12 @@
 # ssh
 ## Генерация ключей ssh
 ```sh
-ssh-keygen
+$ ssh-keygen
 ```
 По умолчанию, ключи будут сохранены в `~/.ssh`
 ### Указание метода шифрования
 ```sh
-ssh-keygen -t rsa
+$ ssh-keygen -t rsa
 ```
 ### Ключи с заданным именем
 ```sh
@@ -24,22 +24,23 @@ $ ll .local
 
 ## Загрузка публичного ключа на сервер
 ```sh
-ssh-copy-id user@host
+$ ssh-copy-id user@host
 ```
 ### Задача конкретного порта
 ```sh
-ssh-copy-id user@host -p 2222
+$ ssh-copy-id user@host -p 2222
 ```
 ### Задача файла с ключами
 ```sh
-ssh-copy-id user@host -i ~/.ssh/mykey
+$ ssh-copy-id user@host -i ~/.ssh/mykey
 ```
 При этом, на сервер отправлен будет файл `mukey.pub`
 
 ## Доступы для ключей и конфига ssh
 ```sh
-chmod 400 ~/.ssh/some_key
-chmode 644 ~/.ssh/config
+$ chmod 400 ~/.ssh/some_key
+$ chmod 400 ~/.ssh/some_key.pub
+$ chmode 644 ~/.ssh/config
 ```
 
 ## Задача сервера ssh в конфиге
@@ -52,7 +53,7 @@ Host docker
 ```
 После этого, можно подключаться просто по имени
 ```sh
-ssh docker
+$ ssh docker
 ```
 
 ## Proxy через bastion или другой сервер
