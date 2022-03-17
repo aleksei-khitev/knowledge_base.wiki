@@ -71,3 +71,29 @@ _Balaji Varanasi. Introducing Maven. A Build Tool for Today's Java Developers. S
 | proxies | Можно задать данные для подключения к Интернету |
 
 _Balaji Varanasi. Introducing Maven. A Build Tool for Today's Java Developers. Second Edition. page 17-18_
+
+## Шифрование паролей для сокрытия в settings.xml
+### Создание master password
+```sh
+> mvn -emp somepassword
+{svHfHS5kBZIHlQJLk4LURBvMZiN87hO2UAgjM1TcrwE=}
+```
+Полученный зашифрованный пароль нужно положить в `settings-security.xml` в каталоге `.m2` (если его нет, то создать его)
+```xml
+<settingsSecurity>
+    <master>{svHfHS5kBZIHlQJLk4LURBvMZiN87hO2UAgjM1TcrwE=}</master>
+</settingsSecurity>
+```
+Если этого не сделать, шифрование паролей упадет с ошибкой
+```sh
+[ERROR] Error executing Maven.
+[ERROR] java.io.FileNotFoundException: C:\Users\Aleksei_Khitev\.m2\settings-security.xml (The system cannot find the file specified)
+[ERROR] Caused by: C:\Users\Aleksei_Khitev\.m2\settings-security.xml (The system cannot find the file specified)
+```
+### Шифрование нужных паролей
+```sh
+> mvn -ep someconnectionpassword
+{0+ujuJpz2wAHs3VOyyKr0/RGOlWpnjtp+hqm4L3uS5BPEUMKh/L9DSmPIbZJ3Ty2}
+```
+Полученный шифрованный пароль можно вставлять в `settings.xml` вместо пароля<br/>
+_Balaji Varanasi. Introducing Maven. A Build Tool for Today's Java Developers. Second Edition. page 20_
