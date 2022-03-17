@@ -1,5 +1,6 @@
 # Linux
 * [Основные команды](MainTerminalCommands)
+* [ssh](ssh)
 * [Рекурсивная автозамена и исключением каталогов](replacementInCatalogsWithExclusion)
 * [Смена темы Midnight Commander](MidnightCommanderThemes)
 * [Nano Editor](Nano)
