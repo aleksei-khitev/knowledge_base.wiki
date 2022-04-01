@@ -3,7 +3,7 @@ type - получение типа команды
 
 ```bash
 $ type ls
-ls is aliased to `ls --color=auto'
+ls is aliased to `ls --color=auto`
 $ type cd
 cd is a shell builtin
 $ type service
