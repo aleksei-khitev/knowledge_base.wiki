@@ -1,5 +1,6 @@
 # Linux
 * [Разные варианты получения информации о командах/программах](linuxCmdProgramInfo)
+* [Работа с псевдонимами](linuxAlias)
 ----
 * [Основные команды](MainTerminalCommands)
 * [ssh](ssh)
