@@ -1,4 +1,6 @@
 # Linux
+* [Разные варианты получения информации о командах/программах](linuxCmdProgramInfo)
+----
 * [Основные команды](MainTerminalCommands)
 * [ssh](ssh)
 * [Рекурсивная автозамена и исключением каталогов](replacementInCatalogsWithExclusion)
