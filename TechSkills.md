@@ -58,6 +58,7 @@ _Полезные ссылки_
 
 ## Python
 * [Основы](PythonBasics)
+* [Строки](PythonStrings)
 * [Ввод/Вывод](PythonIO)
 * [Коллекции](PythonCollection)
 * [Скрипт в Linux/UNIX](LinuxUnitPythonScript)
