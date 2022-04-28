@@ -1,4 +1,34 @@
 # Основы Python
+## Выход из терминальной сессии Python
+Чтобы закрыть терминал python нужно нажать `Ctrl` + `Z` и после `Enter`<br/>
+_Eric Matthes, Python Crash Course, 2nd Edition, p.6_
+
+## Выполнение скрипта python из системной консоли
+```sh
+$ python hello_world.py
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.12_
+
+## Выполнение python из Sublime Text
+`Ctrl` + `B` или `Tools` -> `Build`<br/>
+_Eric Matthes, Python Crash Course, 2nd Edition, p.10_
+
+## Если при выполнении в Sublime Text ошибка
+`Tools` -> `Build System` -> `New Build System`<br/>
+В появившемся окне нужно удалить все и написать
+```
+{
+    "cmd": ["python", "-u", "$file"],
+}
+```
+Если в системе используется команда вызова `python3`, то
+```
+{
+    "cmd": ["python3", "-u", "$file"],
+}
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.10_
+
 ## Конец оператора
 Рекомендуется **НЕ ставить** `;` в конце строки.<br/>
 Однако, можно записать несколько операторов в строке, разделив их `;`
