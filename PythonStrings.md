@@ -37,6 +37,7 @@ _Eric Matthes, Python Crash Course, 2nd Edition, p.20_
 >>> print("{} {}".format(first_name.title(), last_name.title()))
 Aleksei K
 ```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.22_
 
 ## f-strings
 ```python
