@@ -30,6 +30,17 @@ _Eric Matthes, Python Crash Course, 2nd Edition, p.10_
 И сохранить как `Python3.sublime-build` в папке, которая откроется<br/>
 _Eric Matthes, Python Crash Course, 2nd Edition, p.10_
 
+## Правила именования переменных
+* буквы,
+* цифры,
+* знак подчеркивания
+
+_Eric Matthes, Python Crash Course, 2nd Edition, p.17_
+
+## Кавычки для создания строк
+Для создания строк можно использовать и `'`, и `"`<br/>
+_Eric Matthes, Python Crash Course, 2nd Edition, p.19_
+
 ## Конец оператора
 Рекомендуется **НЕ ставить** `;` в конце строки.<br/>
 Однако, можно записать несколько операторов в строке, разделив их `;`
