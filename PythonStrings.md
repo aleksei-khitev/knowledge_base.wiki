@@ -30,6 +30,14 @@ Something from Somewhere
 ```
 _Eric Matthes, Python Crash Course, 2nd Edition, p.20_
 
+## Форматированный вывод
+```python
+>>> first_name = "aleksei"
+>>> last_name = "k"
+>>> print("{} {}".format(first_name.title(), last_name.title()))
+Aleksei K
+```
+
 ## f-strings
 ```python
 >>> first_name = "aleksei"
