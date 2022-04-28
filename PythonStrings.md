@@ -49,4 +49,22 @@ Aleksei K
 ```
 _Eric Matthes, Python Crash Course, 2nd Edition, p.21_
 
+## whitespace-ы
+whitespace - все непечатаемые символы, как пробелы, табуляции, символы конца строки
+_Eric Matthes, Python Crash Course, 2nd Edition, p.22_
+
+## rstrip(), lstrip(), strip() - удаление whitespace-ов справа, слева, с обеих сторон
+```python
+>>> some_text_with_whitespaces = " something with whitespaces "
+>>> some_text_with_whitespaces
+' something with whitespaces '
+>>> some_text_with_whitespaces.rstrip()
+' something with whitespaces'
+>>> some_text_with_whitespaces.lstrip()
+'something with whitespaces '
+>>> some_text_with_whitespaces.strip()
+'something with whitespaces'
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.23_
+
 [Назад к TechSkills](TechSkills)
