@@ -27,6 +27,7 @@ _Eric Matthes, Python Crash Course, 2nd Edition, p.10_
     "cmd": ["python3", "-u", "$file"],
 }
 ```
+И сохранить как `Python3.sublime-build` в папке, которая откроется<br/>
 _Eric Matthes, Python Crash Course, 2nd Edition, p.10_
 
 ## Конец оператора
