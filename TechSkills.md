@@ -23,6 +23,16 @@ _Полезные ссылки_
 * [Актуальные руководства](kotlinlang.org/docs/tutorials)
 * [Онлайн полигон](try.kotl.in)
 
+## Python
+* [Основы](PythonBasics)
+* [Строки](PythonStrings)
+* [Числа](PythonNumbers)
+* [Ввод/Вывод](PythonIO)
+* [Коллекции](PythonCollection)
+* [Скрипт в Linux/UNIX](LinuxUnitPythonScript)
+* [IDLE](IDLE)
+* [Документация](PythonDocumentation)
+
 ## BDD
 * [From Vision to Executable Specification](BDDFromVisionToExecutableSpecification)
 * [Features, Stories, Acceptance criteria Description](BDDFeatureDescription)
@@ -55,16 +65,6 @@ _Полезные ссылки_
 * [Docker](docker)
 * [Kubernetes](Kubernetes)
 * [Tomcat](Tomcat)
-
-## Python
-* [Основы](PythonBasics)
-* [Строки](PythonStrings)
-* [Числа](PythonNumbers)
-* [Ввод/Вывод](PythonIO)
-* [Коллекции](PythonCollection)
-* [Скрипт в Linux/UNIX](LinuxUnitPythonScript)
-* [IDLE](IDLE)
-* [Документация](PythonDocumentation)
 
 ## PL/SQL
 * [PL/SQL Введение](PLSQLIntro)
