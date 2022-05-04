@@ -29,6 +29,7 @@ _Полезные ссылки_
 * [Числа](PythonNumbers)
 * [Ввод/Вывод](PythonIO)
 * [Коллекции](PythonCollection)
+* [Условия](PythonCOnditions)
 * [Скрипт в Linux/UNIX](LinuxUnitPythonScript)
 * [IDLE](IDLE)
 * [Документация](PythonDocumentation)
