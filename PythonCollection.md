@@ -15,6 +15,27 @@ _Eric Matthes, Python Crash Course, 2nd Edition, p.34_
 ```
 _Eric Matthes, Python Crash Course, 2nd Edition, p.50_
 
+## Проверка того, что список не пустой (но не существование переменной!)
+```python
+>>> characters = []
+>>> if characters: print("список не пустой")
+...
+>>> characters = ["эмеон", "эндемеон"]
+>>> if characters: print("список не пустой")
+...
+список не пустой
+```
+Однако, если этой переменной нет, то будет ошибка
+```python
+>>> del characters
+>>> if characters: print("список не пустой")
+...
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'characters' is not defined
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.87_
+
 ## Получение элемента списка
 ```python
 >>> characters
