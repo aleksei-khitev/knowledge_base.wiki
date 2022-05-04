@@ -7,6 +7,14 @@
 ```
 _Eric Matthes, Python Crash Course, 2nd Edition, p.34_
 
+## Вывод списка
+```python
+>>> characters = ["эмеон","зантар","филеон"]
+>>> print(characters)
+['эмеон', 'зантар', 'филеон']
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.50_
+
 ## Получение элемента списка
 ```python
 >>> characters
@@ -170,6 +178,79 @@ _Eric Matthes, Python Crash Course, 2nd Edition, p.45_
 6
 ```
 _Eric Matthes, Python Crash Course, 2nd Edition, p.45_
+
+## range() - создание нумерованного списка
+```python
+for value in range(3,9): print(value)
+```
+3
+4
+5
+6
+7
+8
+```
+Диапазон создается включая левое значение и не включая правую границу<br/>
+_Eric Matthes, Python Crash Course, 2nd Edition, p.57_
+
+## range() с определенным шагом
+3-ий аргумент отвечает за шаг при создании диапазона
+```python
+>>> for value in range(3,9,2): print(value)
+...
+3
+5
+7
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.58_
+
+## min(), max(), sum() - агрегация над списком чисел
+```python
+>>> digits = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]
+>>> min(digits)
+0
+>>> max(digits)
+9
+>>> sum(digits)
+45
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.59_
+
+## Создание списка с помощью генератора
+```python
+>>> doubled = [value*2 for value in range(1,9)]
+>>> doubled
+[2, 4, 6, 8, 10, 12, 14, 16]
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.60_
+
+## Срезы списка
+```python
+>>> characters = ["эмеон","зантар","филеон","каснер","леон","меладан"]
+>>> characters[0:3]
+['эмеон', 'зантар', 'филеон']
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.61_
+
+## Срез с пропуском левой или правой границы
+Если не указать левую границу, python начнет с начала списка<br/>
+Если не указать правую границу, python выберет до последнего элемента
+```python
+>>> characters = ["эмеон","зантар","филеон","каснер","леон","меладан"]
+>>> characters[:3]
+['эмеон', 'зантар', 'филеон']
+>>> characters[3:]
+['каснер', 'леон', 'меладан']
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.61-62_
+
+## Срез последних n-элементов списка
+```python
+>>> characters = ["эмеон","зантар","филеон","каснер","леон","меладан"]
+>>> characters[-2:]
+['леон', 'меладан']
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.62_
 
 ## Итератор
 В python3
