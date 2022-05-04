@@ -252,6 +252,73 @@ _Eric Matthes, Python Crash Course, 2nd Edition, p.61-62_
 ```
 _Eric Matthes, Python Crash Course, 2nd Edition, p.62_
 
+## Копирование списка
+```python
+>>> characters = ["эмеон","зантар","филеон","каснер","леон","меладан"]
+>>> copy = characters[:]
+>>> copy.sort()
+>>> copy
+['зантар', 'каснер', 'леон', 'меладан', 'филеон', 'эмеон']
+>>> characters
+['эмеон', 'зантар', 'филеон', 'каснер', 'леон', 'меладан']
+```
+Если этого не сделать, переменные будут ссылаться на один и тот же список в памяти
+```python
+>>> characters
+['эмеон', 'зантар', 'филеон', 'каснер', 'леон', 'меладан']
+>>> wrong_copy = characters
+>>> characters.reverse()
+>>> characters
+['меладан', 'леон', 'каснер', 'филеон', 'зантар', 'эмеон']
+>>> wrong_copy
+['меладан', 'леон', 'каснер', 'филеон', 'зантар', 'эмеон']
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.63_
+
+## Tuples (Кортежи). Неизменяемые списки
+Определяется как список, но вместо `[` и `]` идут `(` и `)`
+```python
+>>> dimentions = (800, 600)
+>>> dimentions
+(800, 600)
+>>> dimentions[0] = 1200
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'tuple' object does not support item assignment
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.65-66_
+
+## Tuples из одного элемента
+Чтобы сделать кортеж из одного элемента, нужно обязательно поставить запятую, так как python определяет, что перед ним кортеж именно по наличию запятой в круглых скобках
+```python
+>>> one_element_tuple = (5,)
+>>> one_element_tuple
+(5,)
+>>> one_element = (5)
+>>> one_element
+5
+>>> for value in one_element_tuple: print(value)
+...
+5
+>>> for value in one_element: print(value)
+...
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'int' object is not iterable
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.66_
+
+## Перезапись кортежа
+Изменить значения в кортеже можно только пересоздав его
+```python
+>>> dimentions
+(800, 600)
+>>> dimentions = (1200, 800)
+>>> dimentions
+(1200, 800)
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.67_
+
 ## Итератор
 В python3
 ```python3
