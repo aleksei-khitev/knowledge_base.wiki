@@ -19,6 +19,15 @@ _Eric Matthes, Python Crash Course, 2nd Edition, p.26_
 В Python все числа с плавающей точкой - `float`<br/>
 _Eric Matthes, Python Crash Course, 2nd Edition, p.26_
 
+## Остаток от деления
+```python
+>>> 4 % 3
+1
+>>> 6 % 3
+0
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.116_
+
 ## Нижнее подчеркивание в числе для наглядности
 ```python
 >>> 3 + 10_123_800
