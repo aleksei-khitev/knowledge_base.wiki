@@ -106,21 +106,6 @@ TypeError: '>=' not supported between instances of 'str' and 'int'
 ```
 _Eric Matthes, Python Crash Course, 2nd Edition, p.115_
 
-## cast типов в python
-```python
->>> age
-'35'
->>> int(age)
-35
->>> float(age)
-35.0
->>> str(11)
-'11'
->>> type(age)
-<class 'str'>
-```
-_Eric Matthes, Python Crash Course, 2nd Edition, p.115_
-
 ## Аргументы
 Аргументы можно получить через `sys.argv`.<br/>
 Нулевым будет путь к файлу, а с 1-го аргументы<br/>
