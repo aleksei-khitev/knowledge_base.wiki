@@ -30,6 +30,7 @@ _Полезные ссылки_
 * [Ввод/Вывод](PythonIO)
 * [Коллекции](PythonCollection)
 * [Условия](PythonCOnditions)
+* [Циклы](PythonLoops)
 * [Скрипт в Linux/UNIX](LinuxUnitPythonScript)
 * [IDLE](IDLE)
 * [Документация](PythonDocumentation)
