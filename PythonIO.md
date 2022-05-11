@@ -89,6 +89,38 @@ percents = for_calculation_count * 100 / overall_count
 ```
 _Прохоренок Н.А. Python. Самое необходимое. Стр.20_
 
+## Как python результат ввода
+При использовании `input()`, python интерпретирует все, что пользователь вводит как `string`<br/>
+Для использования введенных значений, как чисел, нужно делать их cast
+```python
+>>> age = input('введите возраст ')
+введите возраст 35
+>>> if (age >= 18 and age < 65): print('возраст трудоспособен')
+...
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: '>=' not supported between instances of 'str' and 'int'
+>>> if (int(age) >= 18 and int(age) < 65): print('возраст трудоспособен')
+...
+возраст трудоспособен
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.115_
+
+## cast типов в python
+```python
+>>> age
+'35'
+>>> int(age)
+35
+>>> float(age)
+35.0
+>>> str(11)
+'11'
+>>> type(age)
+<class 'str'>
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.115_
+
 ## Аргументы
 Аргументы можно получить через `sys.argv`.<br/>
 Нулевым будет путь к файлу, а с 1-го аргументы<br/>
