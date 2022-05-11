@@ -123,8 +123,19 @@ _Eric Matthes, Python Crash Course, 2nd Edition, p.39_
 ['эндемеон', 'филеон']
 ```
 Метод `remove()` удаляет только первый найденный элемент в списке<br/>
-Для удаления всех вхождений, нужно использовать цикл<br/>
-_Eric Matthes, Python Crash Course, 2nd Edition, p.41-42_
+Для удаления всех вхождений, нужно использовать цикл
+```python
+>>> characters
+['эндемеон', 'филеон', 'леон', 'филеон', 'зантар', 'филеон']
+>>> characters.remove('филеон')
+>>> characters
+['эндемеон', 'леон', 'филеон', 'зантар', 'филеон']
+>>> while 'филеон' in characters: characters.remove('филеон')
+...
+>>> characters
+['эндемеон', 'леон', 'зантар']
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.41-42, 125_
 
 ## Вытягивание последнего элемента (получение и удаление) из списка
 ```python
