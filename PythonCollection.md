@@ -340,6 +340,183 @@ _Eric Matthes, Python Crash Course, 2nd Edition, p.66_
 ```
 _Eric Matthes, Python Crash Course, 2nd Edition, p.67_
 
+## Словари
+Хранилище записей ключ-значение
+```python
+DEFAULT_STATS = {
+	VITALITY: 100,
+	PHISICAL_MIGHT: 100,
+	AGILITY: 100,
+	WILL: 100,
+	PROTOCULTURE_MIGHT: 0,
+	MENTAL_MIGHT: 0,
+	FORCE_MIGHT: 0
+}
+```
+Простейший словарь состоит из одной пары ключ-значение
+```python
+invid = {'will': -20}
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.92_
+
+## Получение данных из словаря
+```python
+>>> fleet = {"isd": 1, "vsd": 2, "Neb-B": 4, "Crv": 10}
+>>> fleet
+{'isd': 1, 'vsd': 2, 'Neb-B': 4, 'Crv': 10}
+>>> fleet['vsd']
+2
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.93_
+
+## Получение элемента словаря со значением по умолчанию
+Если искомого ключа в словаре нет, то при запросе вида `dict[key]` будет получена ошибка.<br/>
+Чтобы этого избежать, можно использовать метод `get()`, в котором можно задать значение по умолчанию на случай, если ключа в словаре нет
+```python
+>>> fleet
+{'isd': 1, 'vsd': 3, 'Neb-B': 4, 'Crv': 10}
+>>> fleet['lancer']
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+KeyError: 'lancer'
+>>> fleet.get('lancer', 0)
+0
+>>> fleet['lancer'] = 1
+>>> fleet.get('lancer', 0)
+1
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.98_
+
+## Использование метода словаря get без значения по умолчанию
+Если нет значения по умолчанию, `get` возвращает `None`
+```python
+>>> fleet
+{'isd': 1, 'vsd': 3, 'Neb-B': 4, 'Crv': 10, 'lancer': 1}
+>>> fleet.get('lancer')
+1
+>>> del fleet['lancer']
+>>> fleet.get('lancer')
+>>> print(fleet.get('lancer'))
+None
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.99_
+
+## Итерация через словарь
+```python
+>>> for key,value in fleet.items():
+...     print(f"Класс: {key}\nКоличество: {value}\n")
+...
+Класс: isd
+Количество: 1
+
+Класс: vsd
+Количество: 3
+
+Класс: Neb-B
+Количество: 4
+
+Класс: Crv
+Количество: 10
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.100_
+
+## Итерация через отсортированный словарь
+```python
+>>> for key,value in sorted(fleet.items()): print(f"{key}: {value}")
+...
+Crv: 10
+Neb-B: 4
+isd: 1
+vsd: 3
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.103_
+
+## Итерация через ключи словаря
+```python
+>>> for key in fleet.keys(): print(key)
+...
+isd
+vsd
+Neb-B
+Crv
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.103_
+
+## Итерация через значения словаря
+Для исключения дубликатов, значения нужно обернуть в `set`
+```python
+>>> fleet
+{'isd': 1, 'vsd': 1, 'Neb-B': 4, 'Crv': 10}
+>>> for value in fleet.values(): print(value)
+...
+1
+1
+4
+10
+>>> for value in set(fleet.values()): print(value)
+...
+1
+10
+4
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.104_
+
+## Добавление значений в словарь
+```python
+>>> fleet
+{'isd': 1, 'vsd': 2, 'Neb-B': 4, 'Crv': 10}
+>>> fleet["Dreadnaught"] = 2
+>>> fleet
+{'isd': 1, 'vsd': 2, 'Neb-B': 4, 'Crv': 10, 'Dreadnaught': 2}
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.93_
+
+## Изменение значений в словаре
+```python
+>>> fleet
+{'isd': 1, 'vsd': 2, 'Neb-B': 4, 'Crv': 10, 'Dreadnaught': 2}
+>>> fleet['vsd'] = 3
+>>> fleet
+{'isd': 1, 'vsd': 3, 'Neb-B': 4, 'Crv': 10, 'Dreadnaught': 2}
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.95_
+
+## Удаление значений из словаря
+```python
+>>> fleet
+{'isd': 1, 'vsd': 3, 'Neb-B': 4, 'Crv': 10, 'Dreadnaught': 2}
+>>> del fleet['Dreadnaught']
+>>> fleet
+{'isd': 1, 'vsd': 3, 'Neb-B': 4, 'Crv': 10}
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.96_
+
+## Пустой словарь
+```python
+>>> invaders = {}
+>>> invaders
+{}
+>>> invaders['cruiser'] = 2
+>>> invaders
+{'cruiser': 2}
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.94_
+
+## Порядок элементов в словаре
+Словарь в python сохраняет порядок добавления элементов
+```python
+>>> fleet
+{'isd': 1, 'vsd': 2, 'Neb-B': 4, 'Crv': 10, 'Dreadnaught': 2}
+>>> for key,value in fleet.items(): print(key)
+...
+isd
+vsd
+Neb-B
+Crv
+Dreadnaught
+```
+_Eric Matthes, Python Crash Course, 2nd Edition, p.94_
+
 ## Итератор
 В python3
 ```python3
