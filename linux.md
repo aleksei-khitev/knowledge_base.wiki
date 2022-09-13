@@ -23,6 +23,17 @@ sudo apt-get update
 sudo apt-get upgrade
 ```
 
+## Выключение логина через plex
+В файле `/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Preferences.xml` добавить `allowedNetworks`
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Preferences 
+	allowedNetworks="192.168.1.0/255.255.255.0" 
+	...
+/>
+```
+[Статья](https://support.plex.tv/articles/200890058-authentication-for-local-network-access/)
+
 ## Отслючение wifi
 ```sh
 sudo iwconfig wlan0 txpower off
