@@ -9,6 +9,7 @@
 * [Kotlin](Kotlin)
 * [Средства профилирования, снятия и анализа heap/thread dump Java](HeapThreadDumpAnalyzersProfilers)
 * [Spring](Spring)
+* [querydsl](querydsl)
 
 _Проблемы и решения_
 * [В Idea, "...so lombok will not work and has been disabled"](DisabledLombokIdea)
