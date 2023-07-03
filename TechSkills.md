@@ -58,6 +58,7 @@ _Полезные ссылки_
 ## Архитектура
 * [Диаграммы С4](C4Diagram)
 * [Диаграмма вариантов использования](UsageOptionsDiagram)
+* [Событийно-управляемые микросервисы](EventDrivenMicroservices)
 
 ## [Code Quality](CodeQuality)
 
