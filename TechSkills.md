@@ -6,7 +6,6 @@
 * Java Enterprise Edition 8 (**перемещено в код**)
 * [Java 9](Java9)
 * [Java 11](Java11)
-* [Kotlin](Kotlin)
 * [Средства профилирования, снятия и анализа heap/thread dump Java](HeapThreadDumpAnalyzersProfilers)
 * [Spring](Spring)
 * [querydsl](querydsl)
