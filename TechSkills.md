@@ -2,8 +2,8 @@
 ## Java
 * Java 8 (**перемещено в код**)
 * [JavaFX](JavaFX)
-* [Java 8 Refactorings](Java8Refactorings)
-* [Java Enterprise Edition 8](JEE8)
+* Java 8 Refactorings (**перемещено в код**)
+* Java Enterprise Edition 8 (**перемещено в код**)
 * [Java 9](Java9)
 * [Java 11](Java11)
 * [Kotlin](Kotlin)
