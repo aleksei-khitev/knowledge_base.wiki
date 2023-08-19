@@ -1,5 +1,8 @@
 # Soft Skills
 * [Стратегии принятия решений](DecisionMakingStrategies)
-* [Time Management](TimeManagement)
+
+-----
+
+Остальное перенесено в репозиторий
 
 [Домой](Home)
