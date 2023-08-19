@@ -54,11 +54,6 @@ _Полезные ссылки_
 * [AngularJS 1.7](AngularJS)
 * [HTML5 File API в Chrome](Html5FileApiChrome)
 
-## Архитектура
-* [Диаграммы С4](C4Diagram)
-* [Диаграмма вариантов использования](UsageOptionsDiagram)
-* [Событийно-управляемые микросервисы](EventDrivenMicroservices)
-
 ## [Code Quality](CodeQuality)
 
 ## Administarting, DevOpsing
