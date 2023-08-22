@@ -5,7 +5,7 @@
 * Java 8 Refactorings (**перемещено в код**)
 * Java Enterprise Edition 8 (**перемещено в код**)
 * Java 9 (**перемещено в код**)
-* [Java 11](Java11)
+* Java 11 (**перемещено в код**)
 * [Средства профилирования, снятия и анализа heap/thread dump Java](HeapThreadDumpAnalyzersProfilers)
 * [Spring](Spring)
 * [querydsl](querydsl)
