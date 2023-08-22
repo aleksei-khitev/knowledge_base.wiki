@@ -36,9 +36,7 @@
 * [XSD](XSD)
 
 ## SQL Data Bases
-* [sql](sql)
-* [mariadb](mariadb)
-* [Смена пароля у пользователя в Oracle](OracleUserChangePwd)
+**перемещено в код**
 
 ### PL/SQL
 * [PL/SQL Введение](PLSQLIntro)
@@ -50,7 +48,7 @@
 * [Исключения](PLSQLExceptions)
 
 ## NoSQL Data Bases
-* [mongoDB](mongodb)
+**перемещено в код**
 
 ## Облака
 * [Принципы архитектуры cloud-native](PrinciplesForCloudNativeArchitecture)
