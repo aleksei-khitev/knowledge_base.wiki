@@ -21,8 +21,6 @@
 ## JS
 **перемещено в код**
 
-## [Code Quality](CodeQuality)
-
 ## Administarting, DevOpsing
 * [Linux](linux)
 * [Сеть](Net)
