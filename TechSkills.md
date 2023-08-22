@@ -8,7 +8,7 @@
 * Java 11 (**перемещено в код**)
 * Средства профилирования, снятия и анализа heap/thread dump Java (**перемещено в код**)
 * [Spring](Spring)
-* [querydsl](querydsl)
+* querydsl (**перемещено в код**)
 
 _Проблемы и решения_
 * [В Idea, "...so lombok will not work and has been disabled"](DisabledLombokIdea)
