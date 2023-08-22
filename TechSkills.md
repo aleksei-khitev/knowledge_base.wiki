@@ -3,16 +3,7 @@
 **перемещено в код**
 
 ## Python
-* [Основы](PythonBasics)
-* [Строки](PythonStrings)
-* [Числа](PythonNumbers)
-* [Ввод/Вывод](PythonIO)
-* [Коллекции](PythonCollection)
-* [Условия](PythonCOnditions)
-* [Циклы](PythonLoops)
-* [Скрипт в Linux/UNIX](LinuxUnitPythonScript)
-* [IDLE](IDLE)
-* [Документация](PythonDocumentation)
+**перемещено в код**
 
 ## BDD
 * [From Vision to Executable Specification](BDDFromVisionToExecutableSpecification)
