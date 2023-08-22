@@ -19,10 +19,7 @@
 * [Обновление версии в maven проекте](mavenProjectVersionUpdate)
 
 ## JS
-* [NodeJS](NodeJS)
-* [ReactJS](ReactJS)
-* [AngularJS 1.7](AngularJS)
-* [HTML5 File API в Chrome](Html5FileApiChrome)
+**перемещено в код**
 
 ## [Code Quality](CodeQuality)
 
