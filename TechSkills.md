@@ -1,7 +1,7 @@
 # Tech Skills
 ## Java
 * Java 8 (**перемещено в код**)
-* [JavaFX](JavaFX)
+* JavaFX (**перемещено в код**)
 * Java 8 Refactorings (**перемещено в код**)
 * Java Enterprise Edition 8 (**перемещено в код**)
 * [Java 9](Java9)
