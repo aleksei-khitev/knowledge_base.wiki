@@ -29,10 +29,7 @@
 * [Tomcat](Tomcat)
 
 ## XML, XSL(T), XPath, XQuery
-* [Язык XSL(T)](XSLTLang)
-* [XPath](XPath)
-* [DTD](DTD)
-* [XSD](XSD)
+**перемещено в код**
 
 ## SQL Data Bases
 **перемещено в код**
