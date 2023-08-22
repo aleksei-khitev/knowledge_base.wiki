@@ -39,13 +39,7 @@
 **перемещено в код**
 
 ### PL/SQL
-* [PL/SQL Введение](PLSQLIntro)
-* [SQL*Plus](SqlPlus)
-* [Базовые операции PL/SQL](PLSQLBasicOps)
-* [Основы язык PL/SQL](PLSQLLangFundamentals)
-* [Условия и переходы в PL/SQL](PLSQLConditionsAndGoTo)
-* [Циклы](PLSQLLoops)
-* [Исключения](PLSQLExceptions)
+**перемещено в код**
 
 ## NoSQL Data Bases
 **перемещено в код**
