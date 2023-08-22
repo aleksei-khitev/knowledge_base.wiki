@@ -15,14 +15,6 @@ _Проблемы и решения_
 * [В xml log4j определить специфический уровень для пакета](log4jXmlSpecificFotPackage)
 * [Полезные регулярные выражения](UsefulRegExps)
 
-## Kotlin
-* [Основные черты](KotlinMainIdeas)
-* [Основы Kotlin](KotlinBasics)
-
-_Полезные ссылки_
-* [Актуальные руководства](kotlinlang.org/docs/tutorials)
-* [Онлайн полигон](try.kotl.in)
-
 ## Python
 * [Основы](PythonBasics)
 * [Строки](PythonStrings)
