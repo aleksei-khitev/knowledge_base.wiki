@@ -10,11 +10,6 @@
 * [Spring](Spring)
 * querydsl (**перемещено в код**)
 
-_Проблемы и решения_
-* [В Idea, "...so lombok will not work and has been disabled"](DisabledLombokIdea)
-* [В xml log4j определить специфический уровень для пакета](log4jXmlSpecificFotPackage)
-* [Полезные регулярные выражения](UsefulRegExps)
-
 ## Python
 * [Основы](PythonBasics)
 * [Строки](PythonStrings)
