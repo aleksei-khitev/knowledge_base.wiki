@@ -6,8 +6,7 @@
 **перемещено в код**
 
 ## BDD
-* [From Vision to Executable Specification](BDDFromVisionToExecutableSpecification)
-* [Features, Stories, Acceptance criteria Description](BDDFeatureDescription)
+**перемещено в код**
 
 ## Build Tools
 * [Maven](maven)
