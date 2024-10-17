@@ -9,13 +9,7 @@
 **перемещено в код**
 
 ## Build Tools
-* [Maven](maven)
-* [Запуск сборки Maven без тестов](mavenSkipTests)
-* [Запуск конкретного теста в Maven](mavenSingleTestLuaunch)
-* [Добавление библиотек из локальных файлов](mvnAddLocalJars)
-* [Пример settings.xml с профилями, токенами и активацией профилей](mvnSettingsFileWithTockenProfiles)
-* [Выключение блокироваки maven для доступа к НЕ https репозиториям](MvnNotHttpsBlockingDisabling)
-* [Обновление версии в maven проекте](mavenProjectVersionUpdate)
+**перемещено в код**
 
 ## JS
 **перемещено в код**
