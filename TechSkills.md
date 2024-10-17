@@ -21,12 +21,9 @@
 **перемещено в код**
 
 ## Administarting, DevOpsing
-* [Linux](linux)
-* [Сеть](Net)
-* [WildFly](wildfly)
 * [Docker](docker)
 * [Kubernetes](Kubernetes)
-* [Tomcat](Tomcat)
+**остальное перемещено в код**
 
 ## XML, XSL(T), XPath, XQuery
 **перемещено в код**
