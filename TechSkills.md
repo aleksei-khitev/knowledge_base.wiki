@@ -23,6 +23,7 @@
 ## Administarting, DevOpsing
 * [Docker](docker)
 * [Kubernetes](Kubernetes)
+
 **остальное перемещено в код**
 
 ## XML, XSL(T), XPath, XQuery
